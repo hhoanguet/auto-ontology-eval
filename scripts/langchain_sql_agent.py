@@ -119,11 +119,17 @@ def build_agent(
         """Input is an empty string, output is a comma-separated list of tables in the database."""
         with connect() as c:
             rows = c.execute(
-                "select table_schema || '.' || table_name from information_schema.tables "
+                "select table_schema || '.' || table_name, "
+                "obj_description(format('%%I.%%I', table_schema, table_name)::regclass, 'pg_class') "
+                "from information_schema.tables "
                 "where table_type = 'BASE TABLE' and table_schema <> all(%s) order by 1",
                 (list(SYSTEM_SCHEMAS),),
             ).fetchall()
-        return ", ".join(r[0] for r in rows)
+        # Without table comments this is the tutorial's comma-separated list; with
+        # them, one table per line followed by its comment (COMMENT ON TABLE).
+        if not any(d for _, d in rows):
+            return ", ".join(t for t, _ in rows)
+        return "\n".join(f"{t}: {' '.join(d.split())}" if d else t for t, d in rows)
 
     @tool
     def sql_db_schema(table_names: str) -> str:
@@ -132,20 +138,32 @@ def build_agent(
         with connect() as c:
             for name in [t.strip() for t in table_names.split(",") if t.strip()]:
                 schema, _, table = name.rpartition(".")
+                # Column and table comments (COMMENT ON) are shown as SQL
+                # comments; a table without any renders exactly as before.
                 cols = c.execute(
-                    "select column_name, data_type, is_nullable from information_schema.columns "
-                    "where table_name = %s and (%s = '' or table_schema = %s) "
-                    "and table_schema <> all(%s) order by ordinal_position",
+                    "select c.column_name, c.data_type, c.is_nullable, "
+                    "col_description(a.attrelid, a.attnum), "
+                    "obj_description(format('%%I.%%I', c.table_schema, c.table_name)::regclass, 'pg_class') "
+                    "from information_schema.columns c "
+                    "left join pg_attribute a on a.attrelid = format('%%I.%%I', c.table_schema, c.table_name)::regclass "
+                    "and a.attname = c.column_name "
+                    "where c.table_name = %s and (%s = '' or c.table_schema = %s) "
+                    "and c.table_schema <> all(%s) order by c.ordinal_position",
                     (table, schema, schema, list(SYSTEM_SCHEMAS)),
                 ).fetchall()
                 if not cols:
                     out.append(f"Error: table_names {{'{name}'}} not found in database")
                     continue
-                ddl = ",\n".join(
+                ddl = "\n".join(
                     f"\t{n} {t}{'' if nul == 'YES' else ' NOT NULL'}"
-                    for n, t, nul in cols
+                    f"{',' if i < len(cols) - 1 else ''}"
+                    f"{' -- ' + ' '.join(cm.split()) if cm else ''}"
+                    for i, (n, t, nul, cm, _) in enumerate(cols)
                 )
-                block = f"CREATE TABLE {name} (\n{ddl}\n)"
+                table_comment = cols[0][4]
+                block = (f"-- {' '.join(table_comment.split())}\n" if table_comment else "") + (
+                    f"CREATE TABLE {name} (\n{ddl}\n)"
+                )
                 try:
                     qualified = ".".join(f'"{p}"' for p in name.split("."))
                     cur = c.execute(f"select * from {qualified} limit 3")
