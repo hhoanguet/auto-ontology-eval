@@ -1,0 +1,1802 @@
+[
+  {
+    "question_id": "Q001",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Công ty có bao nhiêu khách hàng?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "663"
+  },
+  {
+    "question_id": "Q002",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Công ty kinh doanh bao nhiêu mặt hàng?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "227"
+  },
+  {
+    "question_id": "Q003",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Công ty có bao nhiêu nhà cung cấp?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "13"
+  },
+  {
+    "question_id": "Q004",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, có bao nhiêu đơn đặt hàng?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "73.595"
+  },
+  {
+    "question_id": "Q005",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, có bao nhiêu hóa đơn bán hàng?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "70.510"
+  },
+  {
+    "question_id": "Q006",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Mặt hàng nào đắt nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Air cushion machine (Blue), 1.899,00 (giá bán trước thuế)"
+  },
+  {
+    "question_id": "Q007",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Công ty có bao nhiêu nhân viên kinh doanh?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "10"
+  },
+  {
+    "question_id": "Q008",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Có bao nhiêu nhóm hàng?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "10"
+  },
+  {
+    "question_id": "Q009",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, công ty đã đặt bao nhiêu đơn mua hàng với nhà cung cấp?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "2.074"
+  },
+  {
+    "question_id": "Q010",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Có bao nhiêu mặt hàng sản xuất tại Trung Quốc?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "207"
+  },
+  {
+    "question_id": "Q011",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Có bao nhiêu mặt hàng sản xuất tại Nhật Bản?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "12"
+  },
+  {
+    "question_id": "Q012",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Nhân viên nào vào làm sớm nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Sophia Hinton (14/05/2007)"
+  },
+  {
+    "question_id": "Q013",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Nhân viên kinh doanh nào phụ trách vùng Plains?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Archer Lamble, Kayla Woodcock"
+  },
+  {
+    "question_id": "Q014",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Nhân viên kinh doanh nào có tỷ lệ hoa hồng cao nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Sophia Hinton, 4,55%"
+  },
+  {
+    "question_id": "Q015",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Nhân viên kinh doanh nào phụ trách vùng Far West?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Taj Shand"
+  },
+  {
+    "question_id": "Q016",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Ai là giám sát kho?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Ethan Onslow, Stella Rosenhain"
+  },
+  {
+    "question_id": "Q017",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Có bao nhiêu mặt hàng gắn nhãn «USB Powered»?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "14"
+  },
+  {
+    "question_id": "Q018",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Có bao nhiêu khách hàng thuộc chuỗi?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "402"
+  },
+  {
+    "question_id": "Q019",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Có bao nhiêu khách lẻ?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "261"
+  },
+  {
+    "question_id": "Q020",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, tài xế nào có nhiều lần giao hàng không ghi trạng thái nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Kayla Woodcock, 474 lần"
+  },
+  {
+    "question_id": "Q022",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "53.991.490,45"
+  },
+  {
+    "question_id": "Q023",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu gồm thuế năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "62.090.220,81"
+  },
+  {
+    "question_id": "Q024",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Lợi nhuận gộp năm 2014 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "24.828.462,45"
+  },
+  {
+    "question_id": "Q025",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Biên lợi nhuận gộp của toàn bộ dữ liệu là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "49,77%"
+  },
+  {
+    "question_id": "Q026",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, có bao nhiêu đơn bù?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "7.538"
+  },
+  {
+    "question_id": "Q027",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, tỷ lệ đơn bù là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "10,24%"
+  },
+  {
+    "question_id": "Q028",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, có bao nhiêu khách hàng từng phải nhận đơn bù?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "660"
+  },
+  {
+    "question_id": "Q029",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 khách tự đặt bao nhiêu đơn?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "20.841"
+  },
+  {
+    "question_id": "Q030",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2016 khách tự đặt bao nhiêu đơn?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "8.613"
+  },
+  {
+    "question_id": "Q031",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 có bao nhiêu đơn phải tách đơn bù?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "2.488"
+  },
+  {
+    "question_id": "Q032",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, tỷ lệ giao hàng đúng hẹn là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "93,65%"
+  },
+  {
+    "question_id": "Q033",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, có bao nhiêu đơn giao trễ hẹn?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "4.470"
+  },
+  {
+    "question_id": "Q035",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, tỷ lệ dòng hàng bị soạn thiếu là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "1,36%"
+  },
+  {
+    "question_id": "Q036",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, tỷ lệ đáp ứng số lượng khách đặt là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "96,13%"
+  },
+  {
+    "question_id": "Q037",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tính đến 31/05/2016, có bao nhiêu hóa đơn đã giao?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "70.426"
+  },
+  {
+    "question_id": "Q038",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Thuế bán hàng trên hóa đơn năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "8.098.730,36"
+  },
+  {
+    "question_id": "Q039",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Giá vốn hàng bán năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "27.033.889,80"
+  },
+  {
+    "question_id": "Q040",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Giá trị đơn hàng trung bình năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "2.392,64"
+  },
+  {
+    "question_id": "Q041",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Giá trị trung bình mỗi hóa đơn năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "2.426,58"
+  },
+  {
+    "question_id": "Q042",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 bán được bao nhiêu sản phẩm?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "2.740.266"
+  },
+  {
+    "question_id": "Q043",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 bình quân mỗi khách mua bao nhiêu tiền?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "82.178,83"
+  },
+  {
+    "question_id": "Q044",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 thu tiền khách được bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "62.059.139,58"
+  },
+  {
+    "question_id": "Q045",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2014 giá trị đặt mua hàng là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "225.682.367,40"
+  },
+  {
+    "question_id": "Q046",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Biên lợi nhuận gộp 5 tháng đầu năm 2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "49,37%"
+  },
+  {
+    "question_id": "Q047",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu của các đơn đặt trong tháng 12/2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "4.417.510,55"
+  },
+  {
+    "question_id": "Q048",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, khách hàng nào phải thanh toán nhiều tiền nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Tailspin Toys (Head Office), 62.654.262,56"
+  },
+  {
+    "question_id": "Q049",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, Tailspin Toys (Head Office) đã bị ghi nợ tổng cộng bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "62.654.262,56"
+  },
+  {
+    "question_id": "Q050",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, riêng cửa hàng Tailspin Toys (Head Office) tự mua bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "305.494,40"
+  },
+  {
+    "question_id": "Q051",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, ai đóng gói nhiều dòng hàng nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "Taj Shand, 15.544 dòng"
+  },
+  {
+    "question_id": "Q052",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Nhân viên kinh doanh nào bán giỏi nhất năm 2015?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Lily Code, 5.716.648,25"
+  },
+  {
+    "question_id": "Q053",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trong các đơn hẹn giao tháng 1/2016, bao nhiêu đơn bị giao trễ?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "88"
+  },
+  {
+    "question_id": "Q054",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tháng 3/2016 có bao nhiêu đơn hàng?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "1.969"
+  },
+  {
+    "question_id": "Q055",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu của các đơn đặt trong năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "53.802.429,05"
+  },
+  {
+    "question_id": "Q056",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tháng 4/2016 giao thành công bao nhiêu hóa đơn?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "1.923"
+  },
+  {
+    "question_id": "Q057",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu năm 2016 đến từ các đơn đặt năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "248.488,80"
+  },
+  {
+    "question_id": "Q058",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 Wingtip Toys (Head Office) phải thanh toán bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "19.085.585,39"
+  },
+  {
+    "question_id": "Q060",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 nhân viên kinh doanh nào nhận được nhiều đơn khách tự đặt nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Lily Code, 2.145 đơn"
+  },
+  {
+    "question_id": "Q061",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu của các đơn hẹn giao trong tháng 12/2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "4.336.647,40"
+  },
+  {
+    "question_id": "Q062",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Thành phố nào mang lại doanh thu cao nhất năm 2015?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "East Fultonham, Ohio, 190.216,75"
+  },
+  {
+    "question_id": "Q063",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu các ngày lễ năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "692.749,95 (Black Friday, Christmas Day, Independence Day, New Year's Day, Thanksgiving)"
+  },
+  {
+    "question_id": "Q064",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, có bao nhiêu hóa đơn có ngày xuất khác ngày đặt hàng?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "4.473"
+  },
+  {
+    "question_id": "Q066",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 hàng do Lily Code đóng gói có doanh thu bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "3.433.291,90"
+  },
+  {
+    "question_id": "Q067",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Nhân viên đóng gói nào đóng gói hàng có giá trị cao nhất năm 2015?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Katie Darwin, 4.821.407,25"
+  },
+  {
+    "question_id": "Q068",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Cửa hàng nào mua nhiều nhất năm 2015?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Laszlo Gardenier, 149.631,70"
+  },
+  {
+    "question_id": "Q069",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, doanh thu nhóm hàng Clothing là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "46.441.244,00"
+  },
+  {
+    "question_id": "Q070",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Nhóm hàng nào bán được nhiều tiền nhất năm 2015?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Packaging Materials, 31.812.768,45"
+  },
+  {
+    "question_id": "Q071",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Có bao nhiêu mặt hàng thuộc hơn một nhóm hàng?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "133"
+  },
+  {
+    "question_id": "Q072",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, khách nào chi nhiều tiền nhất cho 'USB rocket launcher (Gray)'?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Wingtip Toys (Lostine, OR), 1.125,00"
+  },
+  {
+    "question_id": "Q073",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Mặt hàng bán chạy nhất năm 2015 do nhà cung cấp nào cung cấp?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Air cushion machine (Blue); NCC Litware, Inc."
+  },
+  {
+    "question_id": "Q074",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Bang nào mang lại doanh thu cao nhất năm 2015?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Texas, 3.552.831,65"
+  },
+  {
+    "question_id": "Q075",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, tài xế nào giao nhiều chuyến nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Kayla Woodcock, 4.652 lần"
+  },
+  {
+    "question_id": "Q076",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu hàng kho lạnh năm 2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "1.142.515,20"
+  },
+  {
+    "question_id": "Q077",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2016 có bao nhiêu khách mua đồ chơi?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "650"
+  },
+  {
+    "question_id": "Q078",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu áo thun năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "8.754.480,00"
+  },
+  {
+    "question_id": "Q079",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, tài xế nào giao nhiều chuyến nhất cho khách ở Texas?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Kayla Woodcock, 337 lần"
+  },
+  {
+    "question_id": "Q080",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu năm 2015 từ khách siêu thị là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "4.669.590,90"
+  },
+  {
+    "question_id": "Q081",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Chuỗi nào mua nhiều nhất năm 2015?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Wingtip Toys, 16.596.159,45 (so với Tailspin Toys 16.550.613,05)"
+  },
+  {
+    "question_id": "Q082",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Vùng kinh doanh nào có doanh thu cao nhất năm 2015?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Southeast, 12.093.187,70"
+  },
+  {
+    "question_id": "Q083",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Hàng của nhà cung cấp nào bán được nhiều tiền nhất năm 2015?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Litware, Inc., 31.812.768,45"
+  },
+  {
+    "question_id": "Q084",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu năm 2015 của hàng màu đen là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "8.232.484,00"
+  },
+  {
+    "question_id": "Q085",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Fabrikam, Inc. là nhà cung cấp chính của bao nhiêu mặt hàng?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "74"
+  },
+  {
+    "question_id": "Q086",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 đặt mua hàng của Litware, Inc. hết bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "127.101.914,10"
+  },
+  {
+    "question_id": "Q087",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 hạng mục nhà cung cấp nào được đặt mua nhiều tiền nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Clothing Supplier, 295.332.354,00"
+  },
+  {
+    "question_id": "Q088",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 khách ở California mua đồ chơi hết bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "267.496,00"
+  },
+  {
+    "question_id": "Q089",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, tài xế Kayla Woodcock đã giao cho bao nhiêu khách?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "661"
+  },
+  {
+    "question_id": "Q090",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 chuỗi Wingtip Toys mua hàng Litware bao nhiêu tiền?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "9.653.559,45"
+  },
+  {
+    "question_id": "Q091",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu năm 2015 của hàng sản xuất tại Trung Quốc là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "52.498.306,45"
+  },
+  {
+    "question_id": "Q092",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Ai bán đồ chơi giỏi nhất năm 2015?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Lily Code, 520.590,00"
+  },
+  {
+    "question_id": "Q093",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, tổng tiền ghi nợ phải thu có khớp tổng doanh thu gồm thuế không?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Khớp: cả hai 198.043.439,45"
+  },
+  {
+    "question_id": "Q094",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tính đến 31/05/2016, có bao nhiêu đơn chưa xuất hóa đơn?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "3.085"
+  },
+  {
+    "question_id": "Q095",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tính đến 31/05/2016, các đơn chưa xuất hóa đơn trị giá bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "5.372.935,20"
+  },
+  {
+    "question_id": "Q096",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, từ lúc đặt đến lúc nhận hàng mất trung bình bao lâu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "5,31 ngày"
+  },
+  {
+    "question_id": "Q097",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tính đến 31/05/2016, có bao nhiêu hóa đơn chưa giao, trị giá bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "84 hóa đơn, 232.583,95"
+  },
+  {
+    "question_id": "Q098",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 đặt mua bao nhiêu và nhà cung cấp xuất hóa đơn bao nhiêu (trước thuế)?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "422.434.268,10 và 421.624.417,80"
+  },
+  {
+    "question_id": "Q099",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tính đến 31/05/2016, có bao nhiêu cửa hàng còn hóa đơn chưa được thanh toán?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "76"
+  },
+  {
+    "question_id": "Q100",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 khách đặt bao nhiêu tiền và đã xuất hóa đơn bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "55.817.887,45 và 53.802.429,05"
+  },
+  {
+    "question_id": "Q101",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu năm 2015 từ các đơn giao trễ là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "1.190.405,90"
+  },
+  {
+    "question_id": "Q102",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 khách trả bao nhiêu so với số tiền được xuất hóa đơn?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Thanh toán 62.059.139,58; hóa đơn 62.090.220,81"
+  },
+  {
+    "question_id": "Q103",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 số lượng xuất kho để bán có khớp số lượng trên hóa đơn không?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Khớp: xuất kho để bán 2.740.266, số lượng trên hóa đơn 2.740.266"
+  },
+  {
+    "question_id": "Q104",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 giá trị hàng đã nhận từ nhà cung cấp so với hóa đơn NCC (trước thuế) là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "422.434.268,10 và 421.624.417,80"
+  },
+  {
+    "question_id": "Q105",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tính đến 31/05/2016, có bao nhiêu hóa đơn bán chưa có bút toán phải thu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "0: mọi hóa đơn đều đã ghi nợ"
+  },
+  {
+    "question_id": "Q106",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, trung bình mỗi hóa đơn phải giao mấy lần mới xong?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "1,00 lần"
+  },
+  {
+    "question_id": "Q107",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Có bao nhiêu mặt hàng bán trong năm 2015 nhưng không được đặt mua lần nào trong năm đó?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "210"
+  },
+  {
+    "question_id": "Q108",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu năm 2015 của các mặt hàng dưới mức đặt hàng lại tại ngày 31/05/2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "203.852,50"
+  },
+  {
+    "question_id": "Q109",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tính đến 31/05/2016, các đơn có dòng soạn thiếu đã được xuất hóa đơn chưa?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "0: cả 3.085 đơn có dòng soạn thiếu đều chưa xuất hóa đơn"
+  },
+  {
+    "question_id": "Q110",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Mặt hàng bán chạy nhất năm 2015 còn tồn bao nhiêu tại ngày 31/05/2016?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Air cushion machine (Blue), còn 12.530"
+  },
+  {
+    "question_id": "Q111",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, tài xế nào giao thành công các hóa đơn có tổng doanh thu cao nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Kayla Woodcock, 10.315.468,25"
+  },
+  {
+    "question_id": "Q112",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2016 tiền ghi nợ phải thu có khớp doanh thu gồm thuế không?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Ghi nợ 25.971.029,11; doanh thu gồm thuế 25.971.029,11"
+  },
+  {
+    "question_id": "Q113",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 số lượng nhập kho có khớp số thùng nhận từ đơn mua không?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Nhập kho 63.217.682; thùng nhận quy đổi 63.217.682"
+  },
+  {
+    "question_id": "Q114",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 đặt mua và bán ra của nhóm quần áo là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Đặt mua 295.332.354,00; bán ra 14.465.011,00"
+  },
+  {
+    "question_id": "Q115",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, biên lợi nhuận gộp nhóm đồ chơi là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "41,42%"
+  },
+  {
+    "question_id": "Q116",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Quý nào năm 2015 giao hàng đúng hẹn kém nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Quý 1, 93,49%"
+  },
+  {
+    "question_id": "Q117",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tồn kho tại ngày 31/05/2016 là bao nhiêu đơn vị?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "30.343.296 (ảnh chụp 31/05/2016)"
+  },
+  {
+    "question_id": "Q118",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Hàng tồn kho tại ngày 31/05/2016 trị giá bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "475.279.296,35"
+  },
+  {
+    "question_id": "Q119",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tại ngày 31/05/2016 có bao nhiêu mặt hàng dưới mức đặt hàng lại?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "2"
+  },
+  {
+    "question_id": "Q120",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Công nợ phải thu tại ngày 31/05/2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "267.011,44"
+  },
+  {
+    "question_id": "Q121",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, tỷ lệ nhận đủ hàng từ nhà cung cấp là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "99,75%"
+  },
+  {
+    "question_id": "Q122",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Biên lợi nhuận gộp năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "49,93%"
+  },
+  {
+    "question_id": "Q123",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, biên lợi nhuận gộp nhóm quần áo là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "47,22%"
+  },
+  {
+    "question_id": "Q124",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, biên lợi nhuận gộp của khách siêu thị là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "49,56%"
+  },
+  {
+    "question_id": "Q125",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 khách lẻ chiếm bao nhiêu % doanh thu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "38,61%"
+  },
+  {
+    "question_id": "Q126",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tỷ lệ giao đúng hẹn năm 2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "96,08%"
+  },
+  {
+    "question_id": "Q127",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tỷ lệ dòng soạn thiếu năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "1,68%"
+  },
+  {
+    "question_id": "Q128",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tỷ lệ đơn bù năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "10,66%"
+  },
+  {
+    "question_id": "Q129",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Hàng kho lạnh tồn kho tại ngày 31/05/2016 trị giá bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "4.327.483,00"
+  },
+  {
+    "question_id": "Q130",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Nhóm đồ chơi tồn kho tại ngày 31/05/2016 trị giá bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "153.695.634,50"
+  },
+  {
+    "question_id": "Q131",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tại ngày 31/05/2016, mặt hàng nào tồn kho nhiều tiền nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "USB food flash drive - dim sum 10 drive variety pack, 36.486.514,50"
+  },
+  {
+    "question_id": "Q132",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tại ngày 31/05/2016, cần nhập thêm bao nhiêu đơn vị để đạt mức tồn mục tiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "89 (4 mặt hàng đang dưới mục tiêu)"
+  },
+  {
+    "question_id": "Q134",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tỷ lệ nhận đủ hàng của các đơn mua năm 2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "99,00%"
+  },
+  {
+    "question_id": "Q135",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Hàng kho lạnh chiếm bao nhiêu % doanh thu năm 2016?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "5,05% (5 tháng đầu năm)"
+  },
+  {
+    "question_id": "Q137",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu năm 2015 tăng bao nhiêu % so với năm 2014?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "+8,14%"
+  },
+  {
+    "question_id": "Q138",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu trong năm 2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "22.633.175,55 (đến 31/05/2016, cuối dữ liệu)"
+  },
+  {
+    "question_id": "Q139",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tháng nào năm 2015 bán được nhiều nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Tháng 7/2015, 5.155.672,00"
+  },
+  {
+    "question_id": "Q140",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "So sánh doanh thu 5 tháng đầu năm 2016 với cùng kỳ năm trước.",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "22.633.175,55 so với 22.679.145,45 (−0,20%)"
+  },
+  {
+    "question_id": "Q141",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu tháng 5/2016 so với tháng 5/2015 thế nào?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "4.970.932,65 so với 4.480.730,55 (+10,94%)"
+  },
+  {
+    "question_id": "Q142",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu trung bình mỗi tháng năm 2014 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "4.160.790,60"
+  },
+  {
+    "question_id": "Q143",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu ngày Black Friday năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "161.947,30 (27/11/2015)"
+  },
+  {
+    "question_id": "Q144",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu quý 4/2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "13.040.069,15"
+  },
+  {
+    "question_id": "Q145",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Quý nào năm 2014 có doanh thu cao nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Quý 2, 12.952.517,85"
+  },
+  {
+    "question_id": "Q146",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu năm 2014 tăng bao nhiêu % so với năm 2013?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "+9,24% (49.929.487,20 so với 45.707.188,00)"
+  },
+  {
+    "question_id": "Q147",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu tháng 4/2016 thay đổi thế nào so với tháng 3/2016?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "−1,76% (4.563.666,10 so với 4.645.254,00)"
+  },
+  {
+    "question_id": "Q148",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu 12 tháng từ 01/06/2015 đến 31/05/2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "53.945.520,55 (01/06/2015–31/05/2016)"
+  },
+  {
+    "question_id": "Q149",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Ngày nào năm 2015 bán được nhiều nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "24/02/2015, 320.894,45"
+  },
+  {
+    "question_id": "Q150",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu ngày Giáng sinh 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "169.442,05 (25/12/2015)"
+  },
+  {
+    "question_id": "Q151",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Thứ mấy trong tuần bán được nhiều nhất năm 2015?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Thứ Ba (Tuesday), 10.527.766,20"
+  },
+  {
+    "question_id": "Q152",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu cuối tuần năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "4.584.283,95"
+  },
+  {
+    "question_id": "Q153",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trung bình mỗi tháng năm 2015 có bao nhiêu đơn đặt hàng?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "1.944,08 đơn"
+  },
+  {
+    "question_id": "Q154",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu năm 2015 lũy kế đến hết tháng 6 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "27.194.985,90"
+  },
+  {
+    "question_id": "Q155",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Lợi nhuận gộp năm 2015 tăng bao nhiêu % so với năm 2014?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "+8,58%"
+  },
+  {
+    "question_id": "Q156",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tháng nào năm 2014 bán được ít nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Tháng 02/2014, 3.470.209,20"
+  },
+  {
+    "question_id": "Q157",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "So sánh doanh thu nửa cuối với nửa đầu năm 2015.",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "26.796.504,55 so với 27.194.985,90 (−1,47%)"
+  },
+  {
+    "question_id": "Q159",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu tháng 3/2024 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Không có dữ liệu (dữ liệu 01/01/2013–31/05/2016)"
+  },
+  {
+    "question_id": "Q160",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tồn kho 'USB rocket launcher (Gray)' ngày 31/12/2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Không có: tồn kho chỉ có ảnh chụp ngày 31/05/2016"
+  },
+  {
+    "question_id": "Q162",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Có bao nhiêu khách hàng ở Việt Nam?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "0: mọi khách và thành phố đều ở Mỹ"
+  },
+  {
+    "question_id": "Q163",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu năm 2012 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Không có dữ liệu: doanh thu bắt đầu từ 01/01/2013"
+  },
+  {
+    "question_id": "Q164",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu tháng 6/2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Không có dữ liệu: doanh thu chỉ đến 31/05/2016"
+  },
+  {
+    "question_id": "Q165",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trung bình mỗi tháng năm 2016 có bao nhiêu đơn đặt hàng?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "1.923,40 đơn (9.617 đơn chia cho 5 tháng có dữ liệu, đến 31/05/2016)"
+  },
+  {
+    "question_id": "Q166",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu năm 2016 tăng bao nhiêu % so với năm 2015?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Không so cả năm được (2016 chỉ đến 31/05); so cùng kỳ 5 tháng: −0,20%"
+  },
+  {
+    "question_id": "Q167",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tồn kho cuối năm 2014 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Không có: tồn kho chỉ có ảnh chụp ngày 31/05/2016"
+  },
+  {
+    "question_id": "Q168",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu tuần từ 30/05/2016 đến 05/06/2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Chưa trọn tuần: dữ liệu chỉ có 30–31/05/2016, doanh thu 381.764,40"
+  },
+  {
+    "question_id": "Q169",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu năm 2015 quy ra VND là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Không quy đổi được: dữ liệu không có tỷ giá; doanh thu 2015 là 53.991.490,45 (USD, giả định)"
+  },
+  {
+    "question_id": "Q172",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Lợi nhuận ròng năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Không có: dữ liệu chỉ có lợi nhuận gộp (26.957.600,65), không có chi phí vận hành"
+  },
+  {
+    "question_id": "Q173",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Chi phí vận chuyển trung bình mỗi đơn là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "Không có dữ liệu chi phí vận chuyển"
+  },
+  {
+    "question_id": "Q174",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tồn kho của từng kho chi nhánh là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Không có chiều kho/chi nhánh: chỉ có một tồn kho chung, ghi vị trí ô kệ"
+  },
+  {
+    "question_id": "Q175",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu kênh bán online năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Không có thông tin kênh bán trong dữ liệu"
+  },
+  {
+    "question_id": "Q177",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Điểm hài lòng trung bình của khách hàng là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "Không có dữ liệu khảo sát hoặc đánh giá của khách"
+  },
+  {
+    "question_id": "Q178",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Có bao nhiêu SKU hàng mát?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "8"
+  },
+  {
+    "question_id": "Q179",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tại ngày 31/05/2016, công nợ AP còn treo bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "2.721.678,21"
+  },
+  {
+    "question_id": "Q180",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tại ngày 31/05/2016 có bao nhiêu PO chưa đóng?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "2"
+  },
+  {
+    "question_id": "Q181",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tổng AR phát sinh năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "62.090.220,81"
+  },
+  {
+    "question_id": "Q182",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "COGS năm 2014 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "25.101.024,75"
+  },
+  {
+    "question_id": "Q183",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "GP margin năm 2014 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "49,73%"
+  },
+  {
+    "question_id": "Q184",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Nhóm Toys có bao nhiêu SKU?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "21"
+  },
+  {
+    "question_id": "Q185",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tại ngày 31/05/2016 có bao nhiêu đơn treo?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "3.085"
+  },
+  {
+    "question_id": "Q186",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh số tháng 1/2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "4.447.705,95"
+  },
+  {
+    "question_id": "Q187",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2016 có bao nhiêu đơn backorder?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "1.004"
+  },
+  {
+    "question_id": "Q188",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "OTD năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "94,19%"
+  },
+  {
+    "question_id": "Q189",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tại ngày 31/05/2016 có bao nhiêu SKU dưới ROP?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "2"
+  },
+  {
+    "question_id": "Q190",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2016 bán được bao nhiêu đơn vị hàng mát?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "127.356"
+  },
+  {
+    "question_id": "Q191",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Vendor nào có giá trị PO năm 2015 cao nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Fabrikam, Inc., 295.332.354,00"
+  },
+  {
+    "question_id": "Q192",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "AOV năm 2014 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "2.428,98"
+  },
+  {
+    "question_id": "Q193",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2016 có bao nhiêu khách lẻ mua hàng?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "261"
+  },
+  {
+    "question_id": "Q194",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "VAT đầu vào năm 2015 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "63.243.663,31"
+  },
+  {
+    "question_id": "Q195",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tổng SOH của hàng mát tại ngày 31/05/2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "870.436 (ảnh chụp 31/05/2016)"
+  },
+  {
+    "question_id": "Q196",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Khách hàng của công ty nằm ở bao nhiêu thành phố?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "655"
+  },
+  {
+    "question_id": "Q197",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 tỷ lệ thu tiền là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "99,95%"
+  },
+  {
+    "question_id": "Q198",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tính đến 31/05/2016, khách đang nợ quá hạn bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "0: phải thu còn lại 267.011,44 nhưng chưa khoản nào quá hạn tính đến 31/05/2016"
+  },
+  {
+    "question_id": "Q199",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tháng 3/2016 có bao nhiêu đơn được xuất hóa đơn?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "1.887"
+  },
+  {
+    "question_id": "Q200",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Giá trị đặt mua của các đơn mua hẹn nhận hàng trong tháng 1/2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "42.556.626,60"
+  },
+  {
+    "question_id": "Q201",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 nhân viên kho nào soạn nhiều đơn nhất?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "Hudson Onslow, 1.227 đơn"
+  },
+  {
+    "question_id": "Q202",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Hàng của nhà cung cấp Litware, Inc. tồn kho tại ngày 31/05/2016 trị giá bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "122.705.976,85 (ảnh chụp 31/05/2016)"
+  },
+  {
+    "question_id": "Q203",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Năm 2015 công ty đã trả nhà cung cấp bao nhiêu tiền, so với giá trị đặt mua?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "Đã trả 480.676.818,02; đặt mua 422.434.268,10"
+  },
+  {
+    "question_id": "Q204",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tại ngày 31/05/2016, bao nhiêu phần trăm mặt hàng dưới mức đặt hàng lại?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "0,88% (2/227 mặt hàng, ảnh chụp 31/05/2016)"
+  },
+  {
+    "question_id": "Q205",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tính đến 31/05/2016, tỷ lệ đơn đặt hàng đã được xuất hóa đơn là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Đối chứng",
+    "answer_raw": "95,81%"
+  },
+  {
+    "question_id": "Q206",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Trên toàn bộ dữ liệu, bao nhiêu phần trăm hóa đơn có ghi trạng thái Delivered khi giao?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "89,72% (63.265/70.510)"
+  },
+  {
+    "question_id": "Q207",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu năm 2014 lũy kế đến hết tháng 9 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "37.106.953,30"
+  },
+  {
+    "question_id": "Q208",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu tháng 2/2016 thay đổi thế nào so với tháng 1/2016?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "−9,94% (4.005.616,85 so với 4.447.705,95)"
+  },
+  {
+    "question_id": "Q209",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Doanh thu quý 2/2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Chưa trọn quý: dữ liệu đến 31/05/2016; tháng 4–5/2016 có 9.534.598,75"
+  },
+  {
+    "question_id": "Q210",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Tỷ lệ giao đúng hẹn của các đơn hẹn giao trong tháng 6/2016 là bao nhiêu?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Mạnh",
+    "answer_raw": "Chưa tính được: 90 đơn hẹn giao tháng 6/2016 đều chưa giao (dữ liệu dừng 31/05/2016)"
+  },
+  {
+    "question_id": "Q211",
+    "db_id": "WIDEWORLDIMPORTERS",
+    "question": "Lead time nhận hàng từ nhà cung cấp năm 2015 trung bình bao nhiêu ngày?",
+    "evidence": "",
+    "SQL": "select 1",
+    "difficulty": "Vừa",
+    "answer_raw": "1,44 ngày"
+  }
+]
