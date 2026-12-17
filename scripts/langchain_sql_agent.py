@@ -1,0 +1,296 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#     "langchain>=1.5",
+#     "langgraph>=1.3",
+#     "langchain-openai>=1.3",
+#     "psycopg[binary]>=3.2",
+# ]
+# ///
+"""LangChain SQL agent baseline: an agent with tools and data access, no ontology.
+
+The agent is the one in LangChain's SQL agent tutorial
+(https://docs.langchain.com/oss/python/langchain/sql-agent): ``create_agent``
+with four tools (list tables, show schema with sample rows, run a query, check
+a query with the model) and the tutorial's system prompt. The only changes are
+the ones Postgres needs: tables are schema-qualified, the dialect is
+PostgreSQL, and queries run read-only with a statement timeout.
+
+It runs standalone with its own dependencies, so the project's pinned
+LangChain stack (via Auto Ontology) is left alone:
+
+    uv run --script scripts/langchain_sql_agent.py \\
+        --dataset datasets/wwi_vn200/evaluation.json \\
+        --database wideworldimporters --out output/wwi-vn75/langchain.json
+
+The model and its endpoint come from ``.env`` (GYM_MODEL, GYM_MODEL_URL,
+DEFAULT_MODELS_API_KEY), so this arm uses the same model as the other two.
+The output maps each question id to the agent's final answer, every query it
+ran, and the last query that succeeded.
+"""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import json
+import time
+from pathlib import Path
+from typing import Any
+
+import psycopg
+from langchain.agents import create_agent
+from langchain.tools import tool
+from langchain_core.callbacks import get_usage_metadata_callback
+from langchain_openai import ChatOpenAI
+
+# The tutorial's default. It suits chat answers; questions that want a full
+# list (every customer, every month) need it raised with --top-k.
+TOP_K = 5
+DIALECT = "PostgreSQL"
+QUERY_TIMEOUT = "60s"
+MAX_RESULT_CHARS = 4000
+SYSTEM_SCHEMAS = ("pg_catalog", "information_schema", "pg_toast")
+
+# The tutorial's system prompt, formatted with the dialect and top_k.
+SYSTEM_PROMPT_TEMPLATE = """
+You are an agent designed to interact with a SQL database.
+Given an input question, create a syntactically correct {dialect} query to run,
+then look at the results of the query and return the answer. Unless the user
+specifies a specific number of examples they wish to obtain, always limit your
+query to at most {top_k} results.
+
+You can order the results by a relevant column to return the most interesting
+examples in the database. Never query for all the columns from a specific table,
+only ask for the relevant columns given the question.
+
+You MUST double check your query before executing it. If you get an error while
+executing a query, rewrite the query and try again.
+
+DO NOT make any DML statements (INSERT, UPDATE, DELETE, DROP etc.) to the
+database.
+
+To start you should ALWAYS look at the tables in the database to see what you
+can query. Do NOT skip this step.
+
+Then you should query the schema of the most relevant tables.
+"""
+
+# The tutorial's query-checker prompt.
+QUERY_CHECKER = """
+{query}
+Double check the {dialect} query above for common mistakes, including:
+- Using NOT IN with NULL values
+- Using UNION when UNION ALL should have been used
+- Using BETWEEN for exclusive ranges
+- Data type mismatch in predicates
+- Properly quoting identifiers
+- Using the correct number of arguments for functions
+- Casting to the correct data type
+- Using the proper columns for joins
+
+If there are any of the above mistakes, rewrite the query. If there are no mistakes,
+just reproduce the original query.
+
+Output the final SQL query only.
+"""
+
+
+def read_env(path: Path) -> dict[str, str]:
+    env = {}
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            env[k.strip()] = v.strip()
+    return env
+
+
+def build_agent(
+    dsn: dict[str, Any], model: ChatOpenAI, log: list[dict], top_k: int = TOP_K
+):
+    """The tutorial's agent over one Postgres database; ``log`` records each query."""
+
+    def connect():
+        return psycopg.connect(**dsn, autocommit=False)
+
+    @tool
+    def sql_db_list_tables() -> str:
+        """Input is an empty string, output is a comma-separated list of tables in the database."""
+        with connect() as c:
+            rows = c.execute(
+                "select table_schema || '.' || table_name from information_schema.tables "
+                "where table_type = 'BASE TABLE' and table_schema <> all(%s) order by 1",
+                (list(SYSTEM_SCHEMAS),),
+            ).fetchall()
+        return ", ".join(r[0] for r in rows)
+
+    @tool
+    def sql_db_schema(table_names: str) -> str:
+        """Input to this tool is a comma-separated list of tables, output is the schema and sample rows for those tables. Be sure that the tables actually exist by calling sql_db_list_tables first! Example Input: table1, table2, table3"""
+        out = []
+        with connect() as c:
+            for name in [t.strip() for t in table_names.split(",") if t.strip()]:
+                schema, _, table = name.rpartition(".")
+                cols = c.execute(
+                    "select column_name, data_type, is_nullable from information_schema.columns "
+                    "where table_name = %s and (%s = '' or table_schema = %s) "
+                    "and table_schema <> all(%s) order by ordinal_position",
+                    (table, schema, schema, list(SYSTEM_SCHEMAS)),
+                ).fetchall()
+                if not cols:
+                    out.append(f"Error: table_names {{'{name}'}} not found in database")
+                    continue
+                ddl = ",\n".join(
+                    f"\t{n} {t}{'' if nul == 'YES' else ' NOT NULL'}"
+                    for n, t, nul in cols
+                )
+                block = f"CREATE TABLE {name} (\n{ddl}\n)"
+                try:
+                    qualified = ".".join(f'"{p}"' for p in name.split("."))
+                    cur = c.execute(f"select * from {qualified} limit 3")
+                    header = "\t".join(d.name for d in cur.description)
+                    sample = "\n".join(
+                        "\t".join(str(v) for v in r) for r in cur.fetchall()
+                    )
+                    block += (
+                        f"\n\n/*\n3 rows from {name} table:\n{header}\n{sample}\n*/"
+                    )
+                except Exception as e:
+                    c.rollback()
+                    block += (
+                        f"\n\n/* sample rows unavailable: {str(e).splitlines()[0]} */"
+                    )
+                out.append(block)
+        return "\n\n".join(out)
+
+    @tool
+    def sql_db_query(query: str) -> str:
+        """Input to this tool is a detailed and correct SQL query, output is a result from the database. If the query is not correct, an error message will be returned. If an error is returned, rewrite the query, check the query, and try again."""
+        entry: dict[str, Any] = {"sql": query}
+        try:
+            with connect() as c:
+                c.execute("set transaction read only")
+                c.execute(f"set local statement_timeout = '{QUERY_TIMEOUT}'")
+                cur = c.execute(query)
+                rows = cur.fetchall() if cur.description else []
+                c.rollback()
+            entry["ok"] = True
+            text = str([tuple(r) for r in rows])
+            if len(text) > MAX_RESULT_CHARS:
+                text = text[:MAX_RESULT_CHARS] + f"... (truncated, {len(rows)} rows)"
+            return text
+        except Exception as e:
+            entry["ok"] = False
+            entry["error"] = str(e).splitlines()[0]
+            return f"Error: {e}"
+        finally:
+            log.append(entry)
+
+    @tool
+    def sql_db_query_checker(query: str) -> str:
+        """Use this tool to double check if your query is correct before executing it. Always use this tool before executing a query with sql_db_query!"""
+        response = model.invoke(QUERY_CHECKER.format(query=query, dialect=DIALECT))
+        return response.text.strip()
+
+    tools = [sql_db_list_tables, sql_db_schema, sql_db_query, sql_db_query_checker]
+    system_prompt = SYSTEM_PROMPT_TEMPLATE.format(dialect=DIALECT, top_k=top_k)
+    return create_agent(model, tools, system_prompt=system_prompt)
+
+
+def answer(
+    item: dict, dsn: dict, model: ChatOpenAI, recursion_limit: int, top_k: int
+) -> dict:
+    log: list[dict] = []
+    agent = build_agent(dsn, model, log, top_k)
+    question = item["question"]
+    if item.get("evidence"):
+        question += f"\n\nHint: {item['evidence']}"
+    started = time.monotonic()
+    result: dict[str, Any] = {"question": item["question"]}
+    # Token usage of every model call in the episode, query checker included.
+    with get_usage_metadata_callback() as usage:
+        try:
+            state = agent.invoke(
+                {"messages": [{"role": "user", "content": question}]},
+                {"recursion_limit": recursion_limit},
+            )
+            messages = state["messages"]
+            result["answer"] = messages[-1].text
+            result["tool_calls"] = [
+                tc["name"]
+                for m in messages
+                for tc in (getattr(m, "tool_calls", None) or [])
+            ]
+        except Exception as e:
+            result["answer"] = None
+            result["error"] = f"{type(e).__name__}: {str(e)[:300]}"
+    result["usage"] = usage.usage_metadata
+    ok = [q["sql"] for q in log if q.get("ok")]
+    result["queries"] = log
+    result["last_sql"] = ok[-1] if ok else None
+    result["seconds"] = round(time.monotonic() - started, 1)
+    return result
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--dataset", required=True, type=Path, help="evaluation.json")
+    p.add_argument("--database", required=True, help="source database name")
+    p.add_argument("--out", required=True, type=Path)
+    p.add_argument("--env", default=Path(".env"), type=Path)
+    p.add_argument("--workers", type=int, default=6)
+    p.add_argument("--recursion-limit", type=int, default=50)
+    p.add_argument(
+        "--top-k",
+        type=int,
+        default=TOP_K,
+        help="row cap the system prompt asks for when a question names none "
+        f"(tutorial default {TOP_K})",
+    )
+    p.add_argument("--only", nargs="*", help="question ids to run")
+    args = p.parse_args()
+
+    env = read_env(args.env)
+    dsn = dict(
+        host=env["POSTGRES_HOST"],
+        port=int(env.get("POSTGRES_PORT", 5432)),
+        user=env["POSTGRES_USER"],
+        password=env["POSTGRES_PASSWORD"],
+        dbname=args.database,
+    )
+    model = ChatOpenAI(
+        model=env["GYM_MODEL"],
+        base_url=env["GYM_MODEL_URL"],
+        api_key=env["DEFAULT_MODELS_API_KEY"],
+        max_retries=5,
+        timeout=180,
+    )
+
+    items = json.loads(args.dataset.read_text())
+    if args.only:
+        items = [i for i in items if str(i["question_id"]) in set(args.only)]
+    results: dict[str, dict] = {}
+    with cf.ThreadPoolExecutor(args.workers) as ex:
+        futures = {
+            ex.submit(answer, i, dsn, model, args.recursion_limit, args.top_k): str(
+                i["question_id"]
+            )
+            for i in items
+        }
+        for n, f in enumerate(cf.as_completed(futures), start=1):
+            qid = futures[f]
+            results[qid] = f.result()
+            r = results[qid]
+            print(
+                f"[{n}/{len(items)}] {qid}: {len(r['queries'])} queries, "
+                f"{r['seconds']}s{' ERROR ' + r['error'] if r.get('error') else ''}",
+                flush=True,
+            )
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    ordered = {str(i["question_id"]): results[str(i["question_id"])] for i in items}
+    args.out.write_text(json.dumps(ordered, ensure_ascii=False, indent=1, default=str))
+
+
+if __name__ == "__main__":
+    main()
