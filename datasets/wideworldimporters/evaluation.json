@@ -2,9 +2,9 @@
   {
     "question_id": 1,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "what is the average order value of orders with promotions and without promotions on 2024's black friday?",
+    "question": "what is the average order value of orders with and without a special-deal promotion in the first quarter of 2016? return a true/false flag for whether the order had a promotion, and the average order value",
     "evidence": "",
-    "SQL": "with blackfridayorders as (\n    select \n        o.orderid,\n        o.orderdate,\n        sum(ol.quantity * ol.unitprice) as ordervalue,\n        case when sd.specialdealid is not null then 'with promotion' else 'without promotion' end as promotionstatus\n    from sales.orders o\n    left join sales.orderlines ol on o.orderid = ol.orderid\n    left join sales.specialdeals sd on ol.stockitemid = sd.stockitemid\n    where o.orderdate = '2024-11-29'\n    group by o.orderid, o.orderdate, promotionstatus\n)\nselect \n    promotionstatus,\n    avg(ordervalue) as averageordervalue\nfrom blackfridayorders\ngroup by promotionstatus;",
+    "SQL": "with \npromo_lines as (\n    select o.orderid, o.orderdate, o.customerid, ol.orderlineid, ol.quantity, ol.unitprice,\n           sd.specialdealid, sd.dealdescription, sd.discountpercentage\n    from sales.orders o\n    join sales.orderlines ol on ol.orderid = o.orderid\n    join sales.customers c on c.customerid = o.customerid\n    join warehouse.stockitemstockgroups sisg on sisg.stockitemid = ol.stockitemid\n    join sales.specialdeals sd\n      on sd.buyinggroupid = c.buyinggroupid\n     and sd.stockgroupid = sisg.stockgroupid\n     and o.orderdate between sd.startdate and sd.enddate\n),\norder_values as (\n  select o.orderid, sum(ol.quantity * ol.unitprice) as ordervalue,\n         exists (select 1 from promo_lines p where p.orderid = o.orderid) as haspromotion\n  from sales.orders o join sales.orderlines ol on ol.orderid = o.orderid\n  where o.orderdate between '2016-01-01' and '2016-03-31' group by o.orderid)\nselect haspromotion, avg(ordervalue) as averageordervalue from order_values group by haspromotion;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -12,9 +12,9 @@
   {
     "question_id": 2,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "which is the single earliest opened account name, select 1 if multiple accounts share the same date",
+    "question": "which customer account was opened earliest? if several share that date, return the one with the lowest customer id",
     "evidence": "",
-    "SQL": "select\n  customername,\n  accountopeneddate\nfrom\n  sales.customers\norder by\n  accountopeneddate asc\nlimit\n  1;",
+    "SQL": "select customername from sales.customers order by accountopeneddate asc, customerid limit 1;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -32,9 +32,9 @@
   {
     "question_id": 4,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "calculate the average transaction amount per customer",
+    "question": "calculate the average invoice amount excluding tax for each customer id",
     "evidence": "",
-    "SQL": "select \n    c.customername as customername, \n    ct.customerid as customerid,\n    avg(ct.transactionamount) as averagetransactionamount\nfrom \n    sales.customertransactions ct\nleft join \n    sales.customers c \n    on ct.customerid = c.customerid\nwhere \n    ct.isfinalized = true\ngroup by \n    c.customername;",
+    "SQL": "with invoice_totals as (\n  select i.invoiceid, i.customerid, sum(il.extendedprice) as total_incl_tax, sum(il.quantity * il.unitprice) as total_excl_tax\n  from sales.invoices i join sales.invoicelines il on il.invoiceid = i.invoiceid group by i.invoiceid, i.customerid)\nselect customerid, avg(total_excl_tax) as averageinvoiceamount from invoice_totals group by customerid;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -42,9 +42,9 @@
   {
     "question_id": 5,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "calculate the average completed successfully transaction amount",
+    "question": "calculate the average finalized customer invoice amount",
     "evidence": "",
-    "SQL": "select \n    avg(transactionamount) as averagetransactionamount\nfrom \n    sales.customertransactions\nwhere \n    isfinalized = true;",
+    "SQL": "select avg(ct.transactionamount) as averagetransactionamount\nfrom sales.customertransactions ct join application.transactiontypes tt on tt.transactiontypeid = ct.transactiontypeid\nwhere ct.isfinalized = true and tt.transactiontypename = 'Customer Invoice';",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -52,7 +52,7 @@
   {
     "question_id": 6,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "calculate the average quantity sold for each stock item",
+    "question": "calculate the average quantity ordered per order line for each stock item",
     "evidence": "",
     "SQL": "select \n    si.stockitemname, \n    avg(ol.quantity) as averagequantity\nfrom \n    sales.orderlines ol\njoin \n    warehouse.stockitems si on ol.stockitemid = si.stockitemid\ngroup by \n    si.stockitemname\norder by \n    averagequantity desc;",
     "difficulty": "",
@@ -62,9 +62,9 @@
   {
     "question_id": 7,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "What was the total revenue generated in the first quarter of 2013?",
+    "question": "what was the total invoiced revenue, excluding tax, in the first quarter of 2013?",
     "evidence": "",
-    "SQL": "select\n  sum(\n    ol.quantity * ol.unitprice * (1 - sd.discountamount)\n  ) as total_revenue\nfrom\n  sales.orders o\n  join sales.orderlines ol on o.orderid = ol.orderid\n  join sales.specialdeals sd on ol.stockitemid = sd.stockitemid\nwhere\n  o.orderdate between '2013-01-01' and '2013-03-31';",
+    "SQL": "select sum(il.quantity * il.unitprice) as total_revenue\nfrom sales.invoices i join sales.invoicelines il on il.invoiceid = i.invoiceid\nwhere i.invoicedate between '2013-01-01' and '2013-03-31';",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -74,7 +74,7 @@
     "db_id": "WIDEWORLDIMPORTERS",
     "question": "how many customers had backorders?",
     "evidence": "",
-    "SQL": "select \n    count(distinct customerid) as numberofcustomerswithbackorders\nfrom \n    sales.orders\nwhere \n    isundersupplybackordered = true;",
+    "SQL": "select count(distinct customerid) as numberofcustomerswithbackorders\nfrom sales.orders where backorderorderid is not null;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -84,7 +84,7 @@
     "db_id": "WIDEWORLDIMPORTERS",
     "question": "how many customers had backorders? please break that by year, starting from 2000 to 2020?",
     "evidence": "",
-    "SQL": "select\n  extract(year from o.orderdate)::int as year,\n  count(distinct o.customerid) as numberofcustomerswithbackorders\nfrom\n  sales.orders o\nwhere\n  o.isundersupplybackordered = true\n  and extract(year from o.orderdate) between 2000 and 2020\ngroup by\n  extract(year from o.orderdate)\norder by\n  year;",
+    "SQL": "select extract(year from o.orderdate)::int as year, count(distinct o.customerid) as numberofcustomerswithbackorders\nfrom sales.orders o where o.backorderorderid is not null\n  and extract(year from o.orderdate) between 2000 and 2020\ngroup by 1 order by year;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -92,9 +92,9 @@
   {
     "question_id": 10,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "Identify the top 10 brands by stock count",
+    "question": "which brand has the most stock items?",
     "evidence": "",
-    "SQL": "select brand, count(*) as stock_count\nfrom warehouse.stockitems\ngroup by brand\norder by stock_count desc\nlimit 10;",
+    "SQL": "select brand, count(*) as stock_count from warehouse.stockitems where brand is not null\ngroup by brand order by stock_count desc limit 1;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -104,7 +104,7 @@
     "db_id": "WIDEWORLDIMPORTERS",
     "question": "who is the biggest consumer of 'Northwind' brand?",
     "evidence": "",
-    "SQL": "with brandstockitems as (\n    select\n        stockitemid\n    from warehouse.stockitems_archive\n    where brand = 'Northwind'\n),\ncustomerpurchases as (\n    select\n        o.customerid,\n        sum(ol.quantity) as totalquantity\n    from sales.orderlines ol\n    join sales.orders o on ol.orderid = o.orderid\n    where ol.stockitemid in (select stockitemid from brandstockitems)\n    group by o.customerid\n)\nselect\n    c.customername,\n    cp.totalquantity\nfrom customerpurchases cp\njoin sales.customers c on cp.customerid = c.customerid\norder by cp.totalquantity desc\nlimit 1;",
+    "SQL": "select c.customername from sales.orderlines ol join sales.orders o on o.orderid = ol.orderid\njoin warehouse.stockitems si on si.stockitemid = ol.stockitemid join sales.customers c on c.customerid = o.customerid\nwhere si.brand = 'Northwind' group by c.customerid, c.customername order by sum(ol.quantity) desc limit 1;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -112,9 +112,9 @@
   {
     "question_id": 12,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "list all orders from 01 november 2013?",
+    "question": "list the ids of all orders placed on 01 november 2013",
     "evidence": "",
-    "SQL": "select \n    orderid, \n    orderdate\nfrom \n    sales.orders\nwhere \n    orderdate >= '2013-11-01'\norder by \n    orderdate;",
+    "SQL": "select orderid from sales.orders where orderdate = '2013-11-01';",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -124,7 +124,7 @@
     "db_id": "WIDEWORLDIMPORTERS",
     "question": "what is the average order value by customer category?",
     "evidence": "",
-    "SQL": "select \n    cc.customercategoryname, \n    avg(ct.transactionamount) as averageordervalue\nfrom \n    sales.customertransactions ct\njoin \n    sales.customers cu on ct.customerid = cu.customerid\njoin \n    sales.customercategories cc on cu.customercategoryid = cc.customercategoryid\ngroup by \n    cc.customercategoryname\norder by \n    averageordervalue desc;",
+    "SQL": "with order_values as (\n  select o.orderid, c.customercategoryid, sum(ol.quantity * ol.unitprice) as ordervalue\n  from sales.orders o join sales.orderlines ol on ol.orderid = o.orderid\n  join sales.customers c on c.customerid = o.customerid group by o.orderid, c.customercategoryid)\nselect cc.customercategoryname, avg(ov.ordervalue) as averageordervalue\nfrom order_values ov join sales.customercategories cc on cc.customercategoryid = ov.customercategoryid\ngroup by cc.customercategoryname order by averageordervalue desc;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -132,8 +132,8 @@
   {
     "question_id": 14,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "what are the 5 top cities with the highest delay time in delivery?",
-    "evidence": "Uses DELIVERYCITYID instead of city name, which may not match the question's intent.",
+    "question": "what are the 5 customer delivery cities with the highest average number of days from order date to picking completion, and what is that average?",
+    "evidence": "",
     "SQL": "with city_delays as (\n    select\n        c2.cityid as cityid,\n        c2.cityname as cityname,\n        avg(o.pickingcompletedwhen::date - o.orderdate::date) as avgdelaydays\n    from\n        sales.orders o\n    join sales.customers c\n        on o.customerid = c.customerid\n    join application.cities c2\n        on c.deliverycityid = c2.cityid\n    where\n        o.pickingcompletedwhen > o.orderdate\n    group by\n        c2.cityid,\n        c2.cityname\n)\nselect\n    cityname,\n    avgdelaydays\nfrom\n    city_delays\norder by\n    avgdelaydays desc \nlimit 5;",
     "difficulty": "",
     "answer_raw": "",
@@ -142,9 +142,9 @@
   {
     "question_id": 15,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "how many customers bought with discount in 2024?",
+    "question": "how many customers bought items covered by an active special deal?",
     "evidence": "",
-    "SQL": "select \n    count(distinct o.customerid) as numberofcustomerswithdiscount\nfrom \n    sales.orders o\njoin \n    sales.orderlines ol on o.orderid = ol.orderid\njoin \n    sales.specialdeals sd on ol.stockitemid = sd.stockitemid\nwhere \n    o.orderdate between '2024-01-01' and '2024-12-31';",
+    "SQL": "with \npromo_lines as (\n    select o.orderid, o.orderdate, o.customerid, ol.orderlineid, ol.quantity, ol.unitprice,\n           sd.specialdealid, sd.dealdescription, sd.discountpercentage\n    from sales.orders o\n    join sales.orderlines ol on ol.orderid = o.orderid\n    join sales.customers c on c.customerid = o.customerid\n    join warehouse.stockitemstockgroups sisg on sisg.stockitemid = ol.stockitemid\n    join sales.specialdeals sd\n      on sd.buyinggroupid = c.buyinggroupid\n     and sd.stockgroupid = sisg.stockgroupid\n     and o.orderdate between sd.startdate and sd.enddate\n)\nselect count(distinct customerid) as numberofcustomerswithdiscount from promo_lines;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -162,7 +162,7 @@
   {
     "question_id": 17,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "list top 5 suppliers by how many items they sold?",
+    "question": "list the top 5 suppliers by the total quantity of their stock items ordered by customers, with that quantity",
     "evidence": "",
     "SQL": "select \n    s.suppliername, \n    sum(ol.quantity) as totalitemssold\nfrom \n    sales.orderlines ol\njoin \n    warehouse.stockitems si on ol.stockitemid = si.stockitemid\njoin \n    purchasing.suppliers s on si.supplierid = s.supplierid\ngroup by \n    s.suppliername\norder by \n    totalitemssold desc\nlimit 5;",
     "difficulty": "",
@@ -202,9 +202,9 @@
   {
     "question_id": 21,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "top 6 search terms the stock items are being searched by?",
+    "question": "what are the 5 most common tags on stock items?",
     "evidence": "",
-    "SQL": "select \n    searchdetails, \n    count(*) as search_count\nfrom \n    warehouse.stockitems\ngroup by \n    searchdetails\norder by \n    search_count desc\nlimit 6;",
+    "SQL": "select t.tag from warehouse.stockitems si\ncross join lateral jsonb_array_elements_text(coalesce(si.tags, '[]')::jsonb) as t(tag)\ngroup by t.tag order by count(*) desc limit 5;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -212,9 +212,9 @@
   {
     "question_id": 22,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "top 5 cities with the highest number of suppliers?",
+    "question": "which city has the most suppliers?",
     "evidence": "",
-    "SQL": "select \n    c.cityname, \n    count(s.supplierid) as suppliercount\nfrom \n    application.cities c\njoin \n    purchasing.suppliers s on c.cityid = s.deliverycityid\ngroup by \n    c.cityname\norder by \n    suppliercount desc\nlimit 5;",
+    "SQL": "select c.cityname from application.cities c join purchasing.suppliers s on c.cityid = s.deliverycityid\ngroup by c.cityname order by count(s.supplierid) desc limit 1;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -222,9 +222,9 @@
   {
     "question_id": 23,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "top 5 ratio of population of a city to the suppliers in it?",
+    "question": "which 5 cities have the highest ratio of population to number of suppliers based there?",
     "evidence": "",
-    "SQL": "with citysuppliercount as (\n    select\n        c.cityname,\n        c.latestrecordedpopulation,\n        count(s.supplierid) as suppliercount\n    from application.cities as c\n    left join purchasing.suppliers as s\n        on c.cityid = s.deliverycityid\n    group by c.cityname, c.latestrecordedpopulation\n)\nselect\n    cityname,\n    latestrecordedpopulation,\n    suppliercount,\n    latestrecordedpopulation / nullif(suppliercount, 0) as populationtosupplierratio\nfrom citysuppliercount\norder by populationtosupplierratio desc\nlimit 5;",
+    "SQL": "select c.cityname from application.cities c join purchasing.suppliers s on c.cityid = s.deliverycityid\ngroup by c.cityid, c.cityname, c.latestrecordedpopulation\norder by c.latestrecordedpopulation::numeric / count(s.supplierid) desc nulls last limit 5;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -234,7 +234,7 @@
     "db_id": "WIDEWORLDIMPORTERS",
     "question": "what was the most successful special deal?",
     "evidence": "",
-    "SQL": "select \n    sd.dealdescription, \n    sum(ol.quantity * ol.unitprice * (1 - sd.discountamount)) as total_revenue\nfrom \n    sales.orderlines ol\njoin \n    sales.specialdeals sd \n    on ol.stockitemid = sd.stockitemid\ngroup by \n    sd.dealdescription\norder by \n    total_revenue desc\nlimit 1;",
+    "SQL": "with \npromo_lines as (\n    select o.orderid, o.orderdate, o.customerid, ol.orderlineid, ol.quantity, ol.unitprice,\n           sd.specialdealid, sd.dealdescription, sd.discountpercentage\n    from sales.orders o\n    join sales.orderlines ol on ol.orderid = o.orderid\n    join sales.customers c on c.customerid = o.customerid\n    join warehouse.stockitemstockgroups sisg on sisg.stockitemid = ol.stockitemid\n    join sales.specialdeals sd\n      on sd.buyinggroupid = c.buyinggroupid\n     and sd.stockgroupid = sisg.stockgroupid\n     and o.orderdate between sd.startdate and sd.enddate\n)\nselect dealdescription from promo_lines group by dealdescription order by sum(quantity * unitprice) desc limit 1;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -244,7 +244,7 @@
     "db_id": "WIDEWORLDIMPORTERS",
     "question": "what day was the highest number of items ordered by customers?",
     "evidence": "",
-    "SQL": "select\n  o.orderdate,\n  sum(ol.quantity) as total_packages\nfrom sales.orders as o\njoin sales.orderlines as ol\n  on o.orderid = ol.orderid\ngroup by o.orderdate\norder by total_packages desc\nlimit 1;",
+    "SQL": "select o.orderdate from sales.orders o join sales.orderlines ol on o.orderid = ol.orderid\ngroup by o.orderdate order by sum(ol.quantity) desc limit 1;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -252,7 +252,7 @@
   {
     "question_id": 26,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "calc top 3 geographical area that a company targets?",
+    "question": "which 3 countries have the most customers, based on each customer's postal city, and how many customers does each have?",
     "evidence": "",
     "SQL": "select c.countryname as geographicalarea, count(cust.customerid) as targetcount\nfrom application.countries c\njoin application.stateprovinces sp on c.countryid = sp.countryid\njoin application.cities ci on sp.stateprovinceid = ci.stateprovinceid\njoin sales.customers cust on ci.cityid = cust.postalcityid\ngroup by c.countryname\norder by targetcount desc\nlimit 3;",
     "difficulty": "",
@@ -262,9 +262,9 @@
   {
     "question_id": 27,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "what are the 4 best sellers in \"North America\"?",
+    "question": "what are the names of the 4 best-selling stock items by quantity invoiced to customers in north america?",
     "evidence": "",
-    "SQL": "with northamericacountries as (    select      countryid    from      application.countries    where      continent = 'North America'  ),  northamericacustomers as (    select      customers.customerid    from      sales.customers      join application.cities on customers.deliverycityid = cities.cityid      join application.stateprovinces on cities.stateprovinceid = stateprovinces.stateprovinceid    where      stateprovinces.countryid in (        select          countryid        from          northamericacountries      )  ),  northamericasales as (    select      invoicelines.stockitemid,      sum(invoicelines.quantity) as total_quantity    from      sales.invoicelines      join sales.invoices on invoicelines.invoiceid = invoices.invoiceid    where      invoices.customerid in (        select          customerid        from          northamericacustomers      )    group by      invoicelines.stockitemid  )select  northamericasales.stockitemid,  northamericasales.total_quantityfrom  northamericasalesorder by  northamericasales.total_quantity desclimit  4;",
+    "SQL": "select si.stockitemname from sales.invoicelines il\njoin sales.invoices i on i.invoiceid = il.invoiceid join sales.customers cu on cu.customerid = i.customerid\njoin application.cities ci on ci.cityid = cu.deliverycityid join application.stateprovinces sp on sp.stateprovinceid = ci.stateprovinceid\njoin application.countries co on co.countryid = sp.countryid join warehouse.stockitems si on si.stockitemid = il.stockitemid\nwhere co.continent = 'North America' group by si.stockitemid, si.stockitemname order by sum(il.quantity) desc limit 4;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -272,7 +272,7 @@
   {
     "question_id": 28,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "find the month with the highest sale transactions",
+    "question": "find the year and month with the most invoices, and the number of invoices in it",
     "evidence": "",
     "SQL": "with monthlytransactioncounts as (\n    select \n        extract(year from i.invoicedate)::int as year, \n        extract(month from i.invoicedate)::int as month, \n        count(i.invoiceid) as transactioncount\n    from sales.invoices i\n    group by extract(year from i.invoicedate), extract(month from i.invoicedate)\n)\nselect \n    year, \n    month, \n    transactioncount\nfrom monthlytransactioncounts\norder by transactioncount desc\nlimit 1;",
     "difficulty": "",
@@ -284,7 +284,7 @@
     "db_id": "WIDEWORLDIMPORTERS",
     "question": "which customers order more than 130 times?",
     "evidence": "",
-    "SQL": "select c.customername, count(o.orderid) as ordercount\nfrom sales.customers c\njoin sales.orders o on c.customerid = o.customerid\ngroup by c.customerid, c.customername\nhaving count(o.orderid) > 130;",
+    "SQL": "select c.customername from sales.customers c join sales.orders o on c.customerid = o.customerid\ngroup by c.customerid, c.customername having count(o.orderid) > 130;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -292,9 +292,9 @@
   {
     "question_id": 30,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "calculate the annual supplier purchase totals for 2014?",
+    "question": "calculate each supplier's total purchase order value (ordered outers times expected unit price per outer) for orders placed in 2014, by supplier name",
     "evidence": "",
-    "SQL": "select\n  extract(year from po.orderdate)::int as year,\n  s.suppliername,\n  sum(pol.expectedunitpriceperouter * pol.receivedouters) as total_purchased\nfrom purchasing.purchaseorders po\njoin purchasing.suppliers s on po.supplierid = s.supplierid\njoin purchasing.purchaseorderlines pol on po.purchaseorderid = pol.purchaseorderid\nwhere extract(year from po.orderdate) = 2014\ngroup by extract(year from po.orderdate), s.suppliername\norder by s.suppliername;",
+    "SQL": "select s.suppliername, sum(pol.orderedouters * pol.expectedunitpriceperouter) as total_purchased\nfrom purchasing.purchaseorders po join purchasing.suppliers s on s.supplierid = po.supplierid\njoin purchasing.purchaseorderlines pol on pol.purchaseorderid = po.purchaseorderid\nwhere po.orderdate between '2014-01-01' and '2014-12-31' group by s.suppliername;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -312,7 +312,7 @@
   {
     "question_id": 32,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "list the recorded temperatures in the cold room, including the timestamp and temperature values",
+    "question": "list the cold room temperature readings with their reading id, recorded timestamp and temperature",
     "evidence": "",
     "SQL": "select\n  crt.coldroomtemperatureid,\n  crt.recordedwhen,\n  crt.temperature\nfrom\n  warehouse.coldroomtemperatures crt;",
     "difficulty": "",
@@ -332,9 +332,9 @@
   {
     "question_id": 34,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "calculate monthly summary of total sales by aggregating the total chiller and dry items sold, grouped by invoice date",
+    "question": "calculate the monthly total of chiller and dry items sold, by invoice month written as yyyy-mm text",
     "evidence": "",
-    "SQL": "select \n    to_char(i.invoicedate, 'yyyy-mm') as month, \n    sum(i.totalchilleritems) + sum(i.totaldryitems) as totalsales\nfrom \n    sales.invoices i\ngroup by \n    to_char(i.invoicedate, 'yyyy-mm')\norder by \n    month;",
+    "SQL": "select to_char(invoicedate, 'yyyy-mm') as month, sum(totalchilleritems) + sum(totaldryitems) as totalsales\nfrom sales.invoices group by to_char(invoicedate, 'yyyy-mm');",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -342,7 +342,7 @@
   {
     "question_id": 35,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "list the order details with customer names?",
+    "question": "list the order id, order date and customer name for every order",
     "evidence": "",
     "SQL": "select \n    o.orderid, \n    o.orderdate, \n    c.customername\nfrom \n    sales.orders o\ninner join \n    sales.customers c on o.customerid = c.customerid;",
     "difficulty": "",
@@ -354,7 +354,7 @@
     "db_id": "WIDEWORLDIMPORTERS",
     "question": "calculates the total discount amount given for each deal description?",
     "evidence": "",
-    "SQL": "select \n    sd.dealdescription, \n    sum(ol.quantity * ol.unitprice * sd.discountamount) as total_discount\nfrom \n    sales.orderlines ol\njoin \n    sales.specialdeals sd \n    on ol.stockitemid = sd.stockitemid\ngroup by \n    sd.dealdescription;",
+    "SQL": "with \npromo_lines as (\n    select o.orderid, o.orderdate, o.customerid, ol.orderlineid, ol.quantity, ol.unitprice,\n           sd.specialdealid, sd.dealdescription, sd.discountpercentage\n    from sales.orders o\n    join sales.orderlines ol on ol.orderid = o.orderid\n    join sales.customers c on c.customerid = o.customerid\n    join warehouse.stockitemstockgroups sisg on sisg.stockitemid = ol.stockitemid\n    join sales.specialdeals sd\n      on sd.buyinggroupid = c.buyinggroupid\n     and sd.stockgroupid = sisg.stockgroupid\n     and o.orderdate between sd.startdate and sd.enddate\n)\nselect dealdescription, sum(quantity * unitprice * discountpercentage / 100) as total_discount\nfrom promo_lines group by dealdescription;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -362,9 +362,9 @@
   {
     "question_id": 37,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "calculates the average transaction amount including tax for each customer?",
+    "question": "calculates the average invoice amount including tax for each customer?",
     "evidence": "",
-    "SQL": "select c.customername, avg(ct.transactionamount + ct.taxamount) as avg_transaction_amount_with_tax\nfrom sales.customertransactions ct\njoin sales.customers c\non ct.customerid = c.customerid\ngroup by c.customername;",
+    "SQL": "with invoice_totals as (\n  select i.invoiceid, i.customerid, sum(il.extendedprice) as total_incl_tax, sum(il.quantity * il.unitprice) as total_excl_tax\n  from sales.invoices i join sales.invoicelines il on il.invoiceid = i.invoiceid group by i.invoiceid, i.customerid)\nselect c.customername, avg(it.total_incl_tax) as avg_invoice_amount_with_tax\nfrom invoice_totals it join sales.customers c on c.customerid = it.customerid group by c.customername;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -372,9 +372,9 @@
   {
     "question_id": 38,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "What are the top 100 customers based on the highest cumulative transaction amounts?",
+    "question": "what are the top 100 customers by total invoiced amount including tax? return the customer id, customer name and total",
     "evidence": "",
-    "SQL": "select\n  c.customerid,\n  c.customername,\n  sum(ct.transactionamount) as total_transactions\nfrom\n  sales.customers c\n  join sales.customertransactions ct on c.customerid = ct.customerid\ngroup by\n  c.customerid,\n  c.customername\norder by\n  total_transactions desc\nlimit\n  100;",
+    "SQL": "with invoice_totals as (\n  select i.invoiceid, i.customerid, sum(il.extendedprice) as total_incl_tax, sum(il.quantity * il.unitprice) as total_excl_tax\n  from sales.invoices i join sales.invoicelines il on il.invoiceid = i.invoiceid group by i.invoiceid, i.customerid)\nselect c.customerid, c.customername, sum(it.total_incl_tax) as totalinvoicedamount\nfrom invoice_totals it join sales.customers c on c.customerid = it.customerid\ngroup by c.customerid, c.customername order by totalinvoicedamount desc limit 100;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
@@ -382,7 +382,7 @@
   {
     "question_id": 39,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "list the supplier transactions with supplier names?",
+    "question": "list the transaction id, transaction date and supplier name for every supplier transaction",
     "evidence": "",
     "SQL": "select \n    st.suppliertransactionid, \n    st.transactiondate, \n    s.suppliername\nfrom \n    purchasing.suppliertransactions st\ninner join \n    purchasing.suppliers s on st.supplierid = s.supplierid;",
     "difficulty": "",
@@ -392,7 +392,7 @@
   {
     "question_id": 40,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "list the order details with stock item names?",
+    "question": "list the order id, order date, order line id and stock item name for every order line",
     "evidence": "",
     "SQL": "select \n    o.orderid, \n    o.orderdate, \n    ol.orderlineid, \n    si.stockitemname\nfrom \n    sales.orders o\njoin \n    sales.orderlines ol on o.orderid = ol.orderid\njoin \n    warehouse.stockitems si on ol.stockitemid = si.stockitemid;",
     "difficulty": "",
@@ -402,9 +402,9 @@
   {
     "question_id": 41,
     "db_id": "WIDEWORLDIMPORTERS",
-    "question": "list the order details with special deals?",
+    "question": "list the order id, order date, deal description and discount percentage for order lines covered by a special deal",
     "evidence": "",
-    "SQL": "select \n    o.orderid, \n    o.orderdate, \n    sd.dealdescription, \n    sd.discountamount\nfrom \n    sales.orders o\ninner join \n    sales.orderlines ol on o.orderid = ol.orderid\ninner join \n    sales.specialdeals sd on ol.stockitemid = sd.stockitemid;",
+    "SQL": "with \npromo_lines as (\n    select o.orderid, o.orderdate, o.customerid, ol.orderlineid, ol.quantity, ol.unitprice,\n           sd.specialdealid, sd.dealdescription, sd.discountpercentage\n    from sales.orders o\n    join sales.orderlines ol on ol.orderid = o.orderid\n    join sales.customers c on c.customerid = o.customerid\n    join warehouse.stockitemstockgroups sisg on sisg.stockitemid = ol.stockitemid\n    join sales.specialdeals sd\n      on sd.buyinggroupid = c.buyinggroupid\n     and sd.stockgroupid = sisg.stockgroupid\n     and o.orderdate between sd.startdate and sd.enddate\n)\nselect orderid, orderdate, dealdescription, discountpercentage from promo_lines;",
     "difficulty": "",
     "answer_raw": "",
     "answer": ""
