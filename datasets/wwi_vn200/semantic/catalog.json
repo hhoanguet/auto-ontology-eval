@@ -1,0 +1,1750 @@
+{
+ "source": "datasets/wwi_vn200/semantic/source",
+ "stock_group_note": "Lọc theo nhóm hàng: f.stock_item_id IN (SELECT b.stock_item_id FROM gold.bridge_stock_item_stock_group b JOIN gold.dim_stock_group g ON g.stock_group_id = b.stock_group_id WHERE g.stock_group_name = '...'); một mặt hàng có thể thuộc nhiều nhóm.",
+ "metrics": {
+  "active_customer_count": {
+   "model": "star_doanhthu",
+   "label": "Số khách có mua",
+   "description": "Số khách có ít nhất một hóa đơn trong kỳ",
+   "synonyms": [],
+   "unit": "khách",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE(DISTINCTCOUNT(fact_invoice_line[customer_id]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(DISTINCT f.customer_id) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "aov": {
+   "model": "star_dathang",
+   "label": "Giá trị đơn trung bình",
+   "description": "Giá trị bình quân một đơn, trước thuế.",
+   "synonyms": [
+    "AOV",
+    "giá trị đơn bình quân"
+   ],
+   "unit": "USD/đơn",
+   "status": "certified",
+   "concepts": [
+    "Đơn đặt hàng"
+   ],
+   "dmp_expr": "DIVIDE([order_value_ex_tax], [order_count])",
+   "base": "gold.fact_order",
+   "date": "order_date",
+   "join": "",
+   "note": "Giá trị đặt bình quân mỗi đơn, trước thuế.",
+   "sql": "SELECT SUM(f.order_value_ex_tax) / NULLIF(COUNT(DISTINCT f.order_id), 0) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "ap_invoiced_amount_inc_tax": {
+   "model": "star_congno",
+   "label": "Phải trả phát sinh",
+   "description": "Tổng hóa đơn NCC gồm thuế",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Bút toán phải trả"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_supplier_txn[transaction_amount]), fact_supplier_txn[transaction_type_id] = 5)",
+   "base": "gold.fact_supplier_txn",
+   "date": "transaction_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.transaction_amount) FILTER (WHERE f.transaction_type_id = 5) FROM gold.fact_supplier_txn f WHERE f.transaction_date BETWEEN :start AND :end"
+  },
+  "ap_open_balance": {
+   "model": "star_congno",
+   "label": "Phải trả còn lại",
+   "description": "Số phải trả chưa tất toán tại cuối dữ liệu.",
+   "synonyms": [
+    "AP còn treo",
+    "công nợ phải trả còn lại"
+   ],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Bút toán phải trả"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_supplier_txn[outstanding_balance]), fact_supplier_txn[is_finalized] = FALSE())",
+   "base": "gold.fact_supplier_txn",
+   "date": "transaction_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.outstanding_balance) FILTER (WHERE NOT f.is_finalized) FROM gold.fact_supplier_txn f WHERE f.transaction_date BETWEEN :start AND :end"
+  },
+  "ap_payment_issued": {
+   "model": "star_congno",
+   "label": "Tiền đã trả",
+   "description": "Tổng tiền đã thanh toán cho NCC",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Bút toán phải trả"
+   ],
+   "dmp_expr": "SUM(fact_supplier_txn[payment_issued_amount])",
+   "base": "gold.fact_supplier_txn",
+   "date": "transaction_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.payment_issued_amount) FROM gold.fact_supplier_txn f WHERE f.transaction_date BETWEEN :start AND :end"
+  },
+  "ap_purchase_amount_ex_tax": {
+   "model": "star_congno",
+   "label": "Giá trị hóa đơn NCC (trước thuế)",
+   "description": "Tổng giá trị hóa đơn NCC trước thuế",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Bút toán phải trả"
+   ],
+   "dmp_expr": "SUM(fact_supplier_txn[purchase_amount_ex_tax])",
+   "base": "gold.fact_supplier_txn",
+   "date": "transaction_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.purchase_amount_ex_tax) FROM gold.fact_supplier_txn f WHERE f.transaction_date BETWEEN :start AND :end"
+  },
+  "ar_invoiced_amount": {
+   "model": "star_congno",
+   "label": "Phải thu phát sinh",
+   "description": "Tổng tiền ghi nợ phải thu từ hóa đơn bán hàng, gồm thuế. Gắn với khách nhận hóa đơn (bill-to): trụ sở chuỗi với khách thuộc chuỗi, chính khách đó với khách lẻ; không phải cửa hàng mua. Từ đồng nghĩa: AR phát sinh, ghi nợ phải thu, phải thu phát sinh.",
+   "synonyms": [
+    "AR phát sinh",
+    "ghi nợ phải thu"
+   ],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Bút toán phải thu"
+   ],
+   "dmp_expr": "SUM(fact_customer_txn[invoiced_amount])",
+   "base": "gold.fact_customer_txn",
+   "date": "transaction_date",
+   "join": "",
+   "note": "Gắn với khách nhận hóa đơn: fact_customer_txn.customer_id là khách nhận hóa đơn (bill-to).",
+   "sql": "SELECT SUM(f.invoiced_amount) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end"
+  },
+  "ar_net_movement": {
+   "model": "star_congno",
+   "label": "Biến động phải thu ròng",
+   "description": "Phát sinh trừ tiền đã thu trong kỳ",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Bút toán phải thu"
+   ],
+   "dmp_expr": "SUM(fact_customer_txn[transaction_amount])",
+   "base": "gold.fact_customer_txn",
+   "date": "transaction_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.transaction_amount) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end"
+  },
+  "ar_open_balance": {
+   "model": "star_congno",
+   "label": "Phải thu còn lại",
+   "description": "Số phải thu chưa tất toán tại cuối dữ liệu.",
+   "synonyms": [
+    "AR còn lại",
+    "công nợ phải thu hiện tại"
+   ],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Bút toán phải thu"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_customer_txn[outstanding_balance]), fact_customer_txn[is_finalized] = FALSE())",
+   "base": "gold.fact_customer_txn",
+   "date": "transaction_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.outstanding_balance) FILTER (WHERE NOT f.is_finalized) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end"
+  },
+  "ar_payment_received": {
+   "model": "star_congno",
+   "label": "Tiền đã thu",
+   "description": "Tổng tiền khách đã trả",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Bút toán phải thu"
+   ],
+   "dmp_expr": "SUM(fact_customer_txn[payment_received_amount])",
+   "base": "gold.fact_customer_txn",
+   "date": "transaction_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.payment_received_amount) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end"
+  },
+  "attempt_count": {
+   "model": "star_giaohang",
+   "label": "Số lần giao",
+   "description": "Tổng số lần giao hàng",
+   "synonyms": [],
+   "unit": "lần",
+   "status": "certified",
+   "concepts": [
+    "Hóa đơn"
+   ],
+   "dmp_expr": "SUM(fact_delivery[attempt_count])",
+   "base": "gold.fact_delivery",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.attempt_count) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "attempts_per_shipment": {
+   "model": "star_giaohang",
+   "label": "Số lần giao / hóa đơn",
+   "description": "Số lần giao bình quân cho mỗi hóa đơn",
+   "synonyms": [],
+   "unit": "lần / hóa đơn",
+   "status": "certified",
+   "concepts": [
+    "Hóa đơn"
+   ],
+   "dmp_expr": "DIVIDE([attempt_count], [shipment_count])",
+   "base": "gold.fact_delivery",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.attempt_count)::numeric / NULLIF(COUNT(DISTINCT f.invoice_id), 0) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "avg_daily_out": {
+   "model": "star_kho",
+   "label": "Lượng xuất bình quân / ngày",
+   "description": "Lượng xuất chia số ngày trong kỳ có biến động",
+   "synonyms": [],
+   "unit": "đơn vị hàng / ngày",
+   "status": "certified",
+   "concepts": [
+    "Biến động kho"
+   ],
+   "dmp_expr": "DIVIDE([quantity_out], DATEDIFF(MIN(fact_stock_movement[movement_date]), MAX(fact_stock_movement[movement_date]), DAY) + 1)",
+   "base": "gold.fact_stock_movement",
+   "date": "movement_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.quantity_out)::numeric / NULLIF(MAX(f.movement_date) - MIN(f.movement_date) + 1, 0) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end"
+  },
+  "avg_delay_days": {
+   "model": "star_dathang",
+   "label": "Chênh lệch ngày giao bình quân",
+   "description": "Trung bình (ngày giao thực tế − ngày hẹn) trên mọi đơn đã giao, gồm cả đơn đúng hẹn (0) và giao sớm (âm). Không phải độ trễ của riêng đơn trễ.",
+   "synonyms": [],
+   "unit": "ngày",
+   "status": "certified",
+   "concepts": [
+    "Đơn đặt hàng"
+   ],
+   "dmp_expr": "AVERAGE(fact_order[delivery_delay_days])",
+   "base": "gold.fact_order",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT AVG(f.delivery_delay_days) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "avg_po_value": {
+   "model": "star_muahang",
+   "label": "Giá trị đơn mua bình quân",
+   "description": "Giá trị bình quân một đơn mua",
+   "synonyms": [],
+   "unit": "USD / đơn mua",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn mua"
+   ],
+   "dmp_expr": "DIVIDE([expected_amount_ex_tax], [po_count])",
+   "base": "gold.fact_purchase_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.expected_amount_ex_tax) / NULLIF(COUNT(DISTINCT f.purchase_order_id), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "avg_promo_discount_rate": {
+   "model": "star_doanhthu",
+   "label": "Mức giảm bình quân của khuyến mãi",
+   "description": "Mức giảm danh nghĩa bình quân trên doanh thu khuyến mãi",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Dòng bán có khuyến mãi"
+   ],
+   "dmp_expr": "DIVIDE([nominal_discount], [promoted_revenue]) * 100",
+   "base": "gold.fact_promoted_sale",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT 100.0 * SUM(f.nominal_discount) / NULLIF(SUM(f.revenue_ex_tax), 0) FROM gold.fact_promoted_sale f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "avg_ready_to_delivered_hours": {
+   "model": "star_giaohang",
+   "label": "Thời gian giao bình quân",
+   "description": "Thời gian bình quân từ sẵn sàng đến giao",
+   "synonyms": [],
+   "unit": "giờ",
+   "status": "certified",
+   "concepts": [
+    "Hóa đơn"
+   ],
+   "dmp_expr": "AVERAGE(fact_delivery[ready_to_delivered_hours])",
+   "base": "gold.fact_delivery",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT AVG(EXTRACT(EPOCH FROM (f.delivered_at - f.ready_at)) / 3600) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "avg_receipt_lead_days": {
+   "model": "star_muahang",
+   "label": "Thời gian nhận hàng bình quân",
+   "description": "Số ngày bình quân từ đặt mua đến nhận hàng",
+   "synonyms": [],
+   "unit": "ngày",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn mua"
+   ],
+   "dmp_expr": "CALCULATE(AVERAGE(fact_purchase_order_line[receipt_lead_days]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_purchase_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT AVG(f.last_receipt_date - f.order_date) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "avg_selling_price": {
+   "model": "star_doanhthu",
+   "label": "Giá bán bình quân",
+   "description": "Doanh thu bình quân trên mỗi đơn vị bán",
+   "synonyms": [],
+   "unit": "USD / đơn vị hàng",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "DIVIDE([revenue], [quantity_sold])",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.revenue_ex_tax) / NULLIF(SUM(f.quantity), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "backorder_rate": {
+   "model": "star_dathang",
+   "label": "Tỷ lệ đơn phải tách đơn bù",
+   "description": "Tỷ lệ đơn gốc phải tách đơn bù trên tổng số đơn (gồm cả đơn bù). Mỗi đơn gốc tách đúng một đơn bù nên con số bằng tỷ lệ đơn bù.",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Đơn đặt hàng"
+   ],
+   "dmp_expr": "DIVIDE([backordered_order_count], [order_count]) * 100",
+   "base": "gold.fact_order",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.has_backorder) / NULLIF(COUNT(DISTINCT f.order_id), 0) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "backordered_order_count": {
+   "model": "star_dathang",
+   "label": "Số đơn phải tách đơn bù",
+   "description": "Số đơn gốc không giao đủ một lần, phải tạo đơn bù",
+   "synonyms": [],
+   "unit": "đơn",
+   "status": "certified",
+   "concepts": [
+    "Đơn đặt hàng"
+   ],
+   "dmp_expr": "CALCULATE(COUNTROWS(fact_order), dim_order[has_backorder] = TRUE())",
+   "base": "gold.fact_order",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(*) FILTER (WHERE f.has_backorder) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "below_reorder_rate": {
+   "model": "star_kho",
+   "label": "Tỷ lệ mặt hàng dưới mức đặt lại",
+   "description": "Phần mặt hàng cần bổ sung trên tổng mặt hàng",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Tồn kho (ảnh chụp)"
+   ],
+   "dmp_expr": "CALCULATE(DIVIDE([items_below_reorder], COUNTROWS(snap_stock_holding)), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id]))) * 100",
+   "base": "gold.snap_stock_holding",
+   "date": "snapshot_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.is_below_reorder_level) / NULLIF(COUNT(*), 0) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end"
+  },
+  "collection_rate": {
+   "model": "star_congno",
+   "label": "Tỷ lệ thu tiền",
+   "description": "Tiền đã thu trên tiền đã xuất hóa đơn",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Bút toán phải thu"
+   ],
+   "dmp_expr": "DIVIDE([ar_payment_received], [ar_invoiced_amount]) * 100",
+   "base": "gold.fact_customer_txn",
+   "date": "transaction_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT 100.0 * SUM(f.payment_received_amount) / NULLIF(SUM(f.invoiced_amount), 0) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end"
+  },
+  "cost_of_sales": {
+   "model": "star_doanhthu",
+   "label": "Giá vốn hàng bán",
+   "description": "Tổng giá vốn của hàng đã bán.",
+   "synonyms": [
+    "COGS",
+    "giá vốn"
+   ],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_invoice_line[cost_of_sales]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.cost_of_sales) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "delivered_count": {
+   "model": "star_giaohang",
+   "label": "Số hóa đơn đã giao",
+   "description": "Số hóa đơn có xác nhận giao",
+   "synonyms": [],
+   "unit": "hóa đơn",
+   "status": "certified",
+   "concepts": [
+    "Hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE(COUNTROWS(fact_delivery), fact_delivery[is_delivered] = TRUE())",
+   "base": "gold.fact_delivery",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(*) FILTER (WHERE f.is_delivered) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "delivered_with_status_count": {
+   "model": "star_giaohang",
+   "label": "Số hóa đơn có ghi Delivered",
+   "description": "Số hóa đơn có sự kiện mang status Delivered",
+   "synonyms": [],
+   "unit": "hóa đơn",
+   "status": "certified",
+   "concepts": [
+    "Hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE(COUNTROWS(fact_delivery), fact_delivery[has_delivered_status] = TRUE())",
+   "base": "gold.fact_delivery",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(*) FILTER (WHERE f.has_delivered_status) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "delivered_within_1day_rate": {
+   "model": "star_giaohang",
+   "label": "Tỷ lệ giao trong 1 ngày",
+   "description": "Tỷ lệ hóa đơn giao xong trong vòng 1 ngày sau ngày hóa đơn",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Hóa đơn"
+   ],
+   "dmp_expr": "DIVIDE(CALCULATE(COUNTROWS(fact_delivery), fact_delivery[days_invoice_to_delivery] <= 1), [delivered_count]) * 100",
+   "base": "gold.fact_delivery",
+   "date": "invoice_date",
+   "join": "",
+   "note": "Chỉ tính hóa đơn đã giao (DAX coi ô trống <= 1 là đúng; ở đây bỏ hóa đơn chưa giao khỏi tử số).",
+   "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.delivered_at::date - f.invoice_date <= 1) / NULLIF(COUNT(*) FILTER (WHERE f.is_delivered), 0) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "delivery_success_rate": {
+   "model": "star_giaohang",
+   "label": "Tỷ lệ giao thành công",
+   "description": "Tỷ lệ hóa đơn đã giao xong",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Hóa đơn"
+   ],
+   "dmp_expr": "DIVIDE([delivered_count], [shipment_count]) * 100",
+   "base": "gold.fact_delivery",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.is_delivered) / NULLIF(COUNT(DISTINCT f.invoice_id), 0) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "driver_attempt_count": {
+   "model": "star_giaohang",
+   "label": "Số lần giao theo tài xế",
+   "description": "Số lần giao, cắt được theo tài xế",
+   "synonyms": [],
+   "unit": "lần",
+   "status": "certified",
+   "concepts": [
+    "Lần giao hàng"
+   ],
+   "dmp_expr": "CALCULATE(COUNTROWS(fact_delivery_event), fact_delivery_event[event_name] = \"DeliveryAttempt\")",
+   "base": "gold.fact_delivery_event",
+   "date": "event_at::date",
+   "join": "",
+   "note": "Lần giao hàng của tài xế (f.driver_person_id); «chuyến giao» là lần giao này.",
+   "sql": "SELECT COUNT(*) FILTER (WHERE f.event_name = 'DeliveryAttempt') FROM gold.fact_delivery_event f WHERE (f.event_at::date) BETWEEN :start AND :end"
+  },
+  "expected_amount_ex_tax": {
+   "model": "star_muahang",
+   "label": "Giá trị đặt mua",
+   "description": "Tổng giá trị dự kiến của đơn mua, trước thuế",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn mua"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_purchase_order_line[expected_amount_ex_tax]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_purchase_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "Giá trị đặt mua trước thuế, theo ngày đặt mua; khác giá trị hóa đơn NCC (ap_purchase_amount_ex_tax) và tiền đã trả.",
+   "sql": "SELECT SUM(f.expected_amount_ex_tax) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "gross_margin": {
+   "model": "star_doanhthu",
+   "label": "Biên lợi nhuận gộp",
+   "description": "Lợi nhuận gộp trên doanh thu trước thuế.",
+   "synonyms": [
+    "GP margin",
+    "biên gộp",
+    "tỷ suất lợi nhuận gộp"
+   ],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "DIVIDE([gross_profit], [revenue]) * 100",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT 100.0 * SUM(f.gross_profit) / NULLIF(SUM(f.revenue_ex_tax), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "gross_profit": {
+   "model": "star_doanhthu",
+   "label": "Lợi nhuận gộp",
+   "description": "Doanh thu trước thuế trừ giá vốn.",
+   "synonyms": [
+    "GP",
+    "lãi gộp"
+   ],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_invoice_line[gross_profit]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.gross_profit) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "invoice_count": {
+   "model": "star_doanhthu",
+   "label": "Số hóa đơn",
+   "description": "Số hóa đơn khác nhau",
+   "synonyms": [],
+   "unit": "hóa đơn",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE(DISTINCTCOUNT(fact_invoice_line[invoice_id]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(DISTINCT f.invoice_id) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "invoiced_order_count": {
+   "model": "star_dathang",
+   "label": "Số đơn đã xuất hóa đơn",
+   "description": "Số đơn đã có hóa đơn",
+   "synonyms": [],
+   "unit": "đơn",
+   "status": "certified",
+   "concepts": [
+    "Đơn đặt hàng"
+   ],
+   "dmp_expr": "CALCULATE(COUNTROWS(fact_order), fact_order[is_invoiced] = TRUE())",
+   "base": "gold.fact_order",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(*) FILTER (WHERE f.is_invoiced) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "invoiced_rate": {
+   "model": "star_dathang",
+   "label": "Tỷ lệ đơn đã xuất hóa đơn",
+   "description": "Tỷ lệ đơn đã chuyển thành hóa đơn",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Đơn đặt hàng"
+   ],
+   "dmp_expr": "DIVIDE([invoiced_order_count], [order_count]) * 100",
+   "base": "gold.fact_order",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.is_invoiced) / NULLIF(COUNT(DISTINCT f.order_id), 0) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "item_sold_count": {
+   "model": "star_doanhthu",
+   "label": "Số mặt hàng có bán",
+   "description": "Số mặt hàng có phát sinh bán",
+   "synonyms": [],
+   "unit": "mặt hàng",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE(DISTINCTCOUNT(fact_invoice_line[stock_item_id]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(DISTINCT f.stock_item_id) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "items_below_reorder": {
+   "model": "star_kho",
+   "label": "Số mặt hàng dưới mức đặt lại",
+   "description": "Số mặt hàng cần đặt mua bổ sung.",
+   "synonyms": [
+    "dưới ROP",
+    "dưới điểm đặt hàng lại",
+    "thiếu hàng cần đặt"
+   ],
+   "unit": "mặt hàng",
+   "status": "certified",
+   "concepts": [
+    "Tồn kho (ảnh chụp)"
+   ],
+   "dmp_expr": "CALCULATE(COUNTROWS(snap_stock_holding), snap_stock_holding[is_below_reorder_level] = TRUE(), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.snap_stock_holding",
+   "date": "snapshot_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(*) FILTER (WHERE f.is_below_reorder_level) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end"
+  },
+  "lines_per_order": {
+   "model": "star_dathang",
+   "label": "Số dòng bình quân / đơn",
+   "description": "Số mặt hàng bình quân trên một đơn",
+   "synonyms": [],
+   "unit": "dòng / đơn",
+   "status": "certified",
+   "concepts": [
+    "Mặt hàng"
+   ],
+   "dmp_expr": "DIVIDE([order_line_count], [order_count])",
+   "base": "gold.fact_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(*)::numeric / NULLIF(COUNT(DISTINCT f.order_id), 0) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "lines_per_po": {
+   "model": "star_muahang",
+   "label": "Số dòng / đơn mua",
+   "description": "Số mặt hàng bình quân trên một đơn mua",
+   "synonyms": [],
+   "unit": "dòng / đơn mua",
+   "status": "certified",
+   "concepts": [
+    "Mặt hàng"
+   ],
+   "dmp_expr": "DIVIDE([po_line_count], [po_count])",
+   "base": "gold.fact_purchase_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(*)::numeric / NULLIF(COUNT(DISTINCT f.purchase_order_id), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "median_delay_days": {
+   "model": "star_dathang",
+   "label": "Chênh lệch ngày giao trung vị",
+   "description": "Trung vị (ngày giao thực tế − ngày hẹn) trên mọi đơn đã giao, gồm đơn đúng hẹn.",
+   "synonyms": [],
+   "unit": "ngày",
+   "status": "certified",
+   "concepts": [
+    "Đơn đặt hàng"
+   ],
+   "dmp_expr": "MEDIAN(fact_order[delivery_delay_days])",
+   "base": "gold.fact_order",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY f.delivery_delay_days) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "movement_count": {
+   "model": "star_kho",
+   "label": "Số bút biến động",
+   "description": "Số giao dịch kho",
+   "synonyms": [],
+   "unit": "bút toán",
+   "status": "certified",
+   "concepts": [
+    "Mặt hàng"
+   ],
+   "dmp_expr": "CALCULATE(COUNTROWS(fact_stock_movement), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_stock_movement",
+   "date": "movement_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(*) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end"
+  },
+  "net_movement": {
+   "model": "star_kho",
+   "label": "Biến động ròng",
+   "description": "Nhập trừ xuất; không dùng để suy tồn kho",
+   "synonyms": [],
+   "unit": "đơn vị hàng",
+   "status": "certified",
+   "concepts": [
+    "Biến động kho"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_stock_movement[quantity]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_stock_movement",
+   "date": "movement_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.quantity) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end"
+  },
+  "nominal_discount": {
+   "model": "star_doanhthu",
+   "label": "Mức giảm khuyến mãi (danh nghĩa)",
+   "description": "Doanh thu khuyến mãi × % giảm; chưa xác nhận đã trừ trong giá bán",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Dòng bán có khuyến mãi"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_promoted_sale[nominal_discount]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_promoted_sale",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.nominal_discount) FROM gold.fact_promoted_sale f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "on_time_rate": {
+   "model": "star_dathang",
+   "label": "Tỷ lệ giao đúng hẹn",
+   "description": "Tỷ lệ đơn đã giao không muộn hơn ngày hẹn; kỳ tính theo ngày hẹn giao.",
+   "synonyms": [
+    "OTD",
+    "on-time delivery",
+    "tỷ lệ giao đúng hạn"
+   ],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Đơn đặt hàng"
+   ],
+   "dmp_expr": "CALCULATE(DIVIDE(CALCULATE(COUNTROWS(fact_order), fact_order[is_on_time] = TRUE()), CALCULATE(COUNTROWS(fact_order), NOT ISBLANK(fact_order[delivery_delay_days]))) * 100, USERELATIONSHIP(fact_order[expected_delivery_date], dim_date[date_key]))",
+   "base": "gold.fact_order",
+   "date": "expected_delivery_date",
+   "join": "",
+   "note": "Mẫu số chỉ gồm đơn đã giao; kỳ tính theo ngày hẹn giao.",
+   "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.delivery_delay_days <= 0) / NULLIF(COUNT(f.delivery_delay_days), 0) FROM gold.fact_order f WHERE f.expected_delivery_date BETWEEN :start AND :end"
+  },
+  "on_time_receipt_rate": {
+   "model": "star_muahang",
+   "label": "Tỷ lệ nhận đúng hạn",
+   "description": "Tỷ lệ dòng đơn mua nhận không trễ hạn",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn mua"
+   ],
+   "dmp_expr": "CALCULATE(DIVIDE(CALCULATE(COUNTROWS(fact_purchase_order_line), fact_purchase_order_line[is_received_on_time] = TRUE()), CALCULATE(COUNTROWS(fact_purchase_order_line), NOT ISBLANK(fact_purchase_order_line[last_receipt_date]))), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id]))) * 100",
+   "base": "gold.fact_purchase_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.last_receipt_date <= f.expected_delivery_date) / NULLIF(COUNT(f.last_receipt_date), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "order_count": {
+   "model": "star_dathang",
+   "label": "Số đơn hàng",
+   "description": "Tổng số đơn đặt hàng, gồm cả đơn bù",
+   "synonyms": [],
+   "unit": "đơn",
+   "status": "certified",
+   "concepts": [
+    "Đơn đặt hàng"
+   ],
+   "dmp_expr": "DISTINCTCOUNT(fact_order[order_id])",
+   "base": "gold.fact_order",
+   "date": "order_date",
+   "join": "",
+   "note": "Gồm cả đơn bù.",
+   "sql": "SELECT COUNT(DISTINCT f.order_id) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "order_line_count": {
+   "model": "star_dathang",
+   "label": "Số dòng đơn",
+   "description": "Số dòng hàng trên các đơn",
+   "synonyms": [],
+   "unit": "dòng",
+   "status": "certified",
+   "concepts": [
+    "Mặt hàng"
+   ],
+   "dmp_expr": "CALCULATE(COUNTROWS(fact_order_line), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(*) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "order_value_ex_tax": {
+   "model": "star_dathang",
+   "label": "Giá trị đơn (chưa thuế)",
+   "description": "Tổng giá trị hàng khách đặt, trước thuế; không phải doanh thu",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Đơn đặt hàng"
+   ],
+   "dmp_expr": "SUM(fact_order[order_value_ex_tax])",
+   "base": "gold.fact_order",
+   "date": "order_date",
+   "join": "",
+   "note": "Giá trị đặt hàng, không phải doanh thu.",
+   "sql": "SELECT SUM(f.order_value_ex_tax) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "order_value_inc_tax": {
+   "model": "star_dathang",
+   "label": "Giá trị đơn (gồm thuế)",
+   "description": "Tổng giá trị hàng đặt, đã gồm thuế",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Đơn đặt hàng"
+   ],
+   "dmp_expr": "SUM(fact_order[order_value_inc_tax])",
+   "base": "gold.fact_order",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.order_value_inc_tax) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "ordered_outers": {
+   "model": "star_muahang",
+   "label": "Số thùng đặt mua",
+   "description": "Tổng số thùng đặt mua",
+   "synonyms": [],
+   "unit": "thùng",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn mua"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_purchase_order_line[ordered_outers]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_purchase_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.ordered_outers) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "ordered_quantity": {
+   "model": "star_dathang",
+   "label": "Số lượng đặt",
+   "description": "Tổng số lượng khách đặt",
+   "synonyms": [],
+   "unit": "đơn vị hàng",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn hàng"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_order_line[quantity]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.quantity) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "ordered_units_total": {
+   "model": "star_muahang",
+   "label": "Tổng đơn vị đặt mua",
+   "description": "Tổng số đơn vị đặt mua sau quy đổi",
+   "synonyms": [],
+   "unit": "đơn vị hàng",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn mua"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_purchase_order_line[ordered_units]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_purchase_order_line",
+   "date": "order_date",
+   "join": "JOIN gold.dim_stock_item s ON s.stock_item_id = f.stock_item_id",
+   "note": "",
+   "sql": "SELECT SUM(f.ordered_outers * s.quantity_per_outer) FROM gold.fact_purchase_order_line f JOIN gold.dim_stock_item s ON s.stock_item_id = f.stock_item_id WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "original_order_count": {
+   "model": "star_dathang",
+   "label": "Số đơn khách tự đặt",
+   "description": "Số đơn khách tự đặt, không tính đơn bù",
+   "synonyms": [],
+   "unit": "đơn",
+   "status": "certified",
+   "concepts": [
+    "Đơn đặt hàng"
+   ],
+   "dmp_expr": "CALCULATE(COUNTROWS(fact_order), NOT(dim_order[is_backorder_order]))",
+   "base": "gold.fact_order",
+   "date": "order_date",
+   "join": "",
+   "note": "Đơn khách tự đặt, không tính đơn bù.",
+   "sql": "SELECT COUNT(*) FILTER (WHERE NOT f.is_backorder_order) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "outstanding_outers": {
+   "model": "star_muahang",
+   "label": "Số thùng chưa nhận",
+   "description": "Số thùng đặt mà chưa nhận",
+   "synonyms": [],
+   "unit": "thùng",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn mua"
+   ],
+   "dmp_expr": "CALCULATE(SUMX(fact_purchase_order_line, fact_purchase_order_line[ordered_outers] - fact_purchase_order_line[received_outers]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_purchase_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.ordered_outers - f.received_outers) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "overdue_balance": {
+   "model": "star_congno",
+   "label": "Phải thu quá hạn",
+   "description": "Phần phải thu chưa tất toán đã quá hạn thanh toán (tính đến 31/05/2016)",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Bút toán phải thu"
+   ],
+   "dmp_expr": "CALCULATE([ar_open_balance], fact_customer_txn[is_overdue] = TRUE())",
+   "base": "gold.fact_customer_txn",
+   "date": "transaction_date",
+   "join": "JOIN gold.dim_customer c ON c.customer_id = f.customer_id",
+   "note": "Tính tại 31/05/2016: chưa tất toán và đã qua hạn (ngày bút toán + số ngày được nợ).",
+   "sql": "SELECT COALESCE(SUM(f.outstanding_balance) FILTER (WHERE NOT f.is_finalized AND DATE '2016-05-31' > f.transaction_date + c.payment_days), 0) FROM gold.fact_customer_txn f JOIN gold.dim_customer c ON c.customer_id = f.customer_id WHERE f.transaction_date BETWEEN :start AND :end"
+  },
+  "pick_fill_rate": {
+   "model": "star_dathang",
+   "label": "Tỷ lệ soạn đủ",
+   "description": "Số lượng đã soạn trên số lượng đặt",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn hàng"
+   ],
+   "dmp_expr": "DIVIDE([picked_quantity], [ordered_quantity]) * 100",
+   "base": "gold.fact_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT 100.0 * SUM(f.picked_quantity) / NULLIF(SUM(f.quantity), 0) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "picked_quantity": {
+   "model": "star_dathang",
+   "label": "Số lượng đã soạn",
+   "description": "Tổng số lượng kho đã soạn",
+   "synonyms": [],
+   "unit": "đơn vị hàng",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn hàng"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_order_line[picked_quantity]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.picked_quantity) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "po_count": {
+   "model": "star_muahang",
+   "label": "Số đơn mua",
+   "description": "Số đơn mua hàng khác nhau",
+   "synonyms": [],
+   "unit": "đơn mua",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn mua"
+   ],
+   "dmp_expr": "CALCULATE(DISTINCTCOUNT(fact_purchase_order_line[purchase_order_id]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_purchase_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(DISTINCT f.purchase_order_id) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "po_fill_rate": {
+   "model": "star_muahang",
+   "label": "Tỷ lệ nhận hàng",
+   "description": "Số thùng đã nhận trên số thùng đặt",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn mua"
+   ],
+   "dmp_expr": "DIVIDE([received_outers], [ordered_outers]) * 100",
+   "base": "gold.fact_purchase_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT 100.0 * SUM(f.received_outers) / NULLIF(SUM(f.ordered_outers), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "po_line_count": {
+   "model": "star_muahang",
+   "label": "Số dòng đơn mua",
+   "description": "Số dòng mặt hàng trên các đơn mua",
+   "synonyms": [],
+   "unit": "dòng",
+   "status": "certified",
+   "concepts": [
+    "Mặt hàng"
+   ],
+   "dmp_expr": "CALCULATE(COUNTROWS(fact_purchase_order_line), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_purchase_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(*) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "promoted_revenue": {
+   "model": "star_doanhthu",
+   "label": "Doanh thu có khuyến mãi",
+   "description": "Doanh thu trước thuế của dòng thuộc phạm vi khuyến mãi",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Dòng bán có khuyến mãi"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_promoted_sale[revenue_ex_tax]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_promoted_sale",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.revenue_ex_tax) FROM gold.fact_promoted_sale f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "promoted_revenue_share": {
+   "model": "star_doanhthu",
+   "label": "Tỷ trọng doanh thu có khuyến mãi",
+   "description": "Phần doanh thu thuộc phạm vi khuyến mãi",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Dòng bán có khuyến mãi"
+   ],
+   "dmp_expr": "DIVIDE([promoted_revenue], [revenue]) * 100",
+   "base": "gold.fact_promoted_sale",
+   "date": "invoice_date",
+   "join": "",
+   "note": "Hai fact: tổng từng bảng riêng rồi chia, không join.",
+   "sql": "SELECT 100.0 * (SELECT SUM(revenue_ex_tax) FROM gold.fact_promoted_sale WHERE invoice_date BETWEEN :start AND :end) / NULLIF((SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN :start AND :end), 0)"
+  },
+  "quantity_in": {
+   "model": "star_kho",
+   "label": "Tổng nhập kho",
+   "description": "Tổng số lượng nhập (mua và điều chỉnh tăng)",
+   "synonyms": [],
+   "unit": "đơn vị hàng",
+   "status": "certified",
+   "concepts": [
+    "Biến động kho"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_stock_movement[quantity_in]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_stock_movement",
+   "date": "movement_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.quantity_in) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end"
+  },
+  "quantity_on_hand": {
+   "model": "star_kho",
+   "label": "Tồn kho",
+   "description": "Số lượng tồn tại 2016-05-31.",
+   "synonyms": [
+    "SOH",
+    "stock on hand",
+    "số tồn"
+   ],
+   "unit": "đơn vị hàng",
+   "status": "certified",
+   "concepts": [
+    "Tồn kho (ảnh chụp)"
+   ],
+   "dmp_expr": "CALCULATE(SUM(snap_stock_holding[quantity_on_hand]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.snap_stock_holding",
+   "date": "snapshot_date",
+   "join": "",
+   "note": "Chỉ có ảnh chụp ngày 31/05/2016.",
+   "sql": "SELECT SUM(f.quantity_on_hand) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end"
+  },
+  "quantity_out": {
+   "model": "star_kho",
+   "label": "Tổng xuất kho",
+   "description": "Tổng số lượng xuất (bán và điều chỉnh giảm)",
+   "synonyms": [],
+   "unit": "đơn vị hàng",
+   "status": "certified",
+   "concepts": [
+    "Biến động kho"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_stock_movement[quantity_out]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_stock_movement",
+   "date": "movement_date",
+   "join": "",
+   "note": "Gồm mọi loại xuất, kể cả điều chỉnh giảm; xuất để bán là transaction_type_name = 'Stock Issue'.",
+   "sql": "SELECT SUM(f.quantity_out) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end"
+  },
+  "quantity_sold": {
+   "model": "star_doanhthu",
+   "label": "Số lượng bán",
+   "description": "Tổng số lượng trên hóa đơn",
+   "synonyms": [],
+   "unit": "đơn vị hàng",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_invoice_line[quantity]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.quantity) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "quantity_to_target": {
+   "model": "star_kho",
+   "label": "Tổng số lượng cần bổ sung",
+   "description": "Tổng số lượng cần nhập để đạt mục tiêu",
+   "synonyms": [],
+   "unit": "đơn vị hàng",
+   "status": "certified",
+   "concepts": [
+    "Tồn kho (ảnh chụp)"
+   ],
+   "dmp_expr": "CALCULATE(SUM(snap_stock_holding[quantity_to_target]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.snap_stock_holding",
+   "date": "snapshot_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.quantity_to_target) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end"
+  },
+  "received_outers": {
+   "model": "star_muahang",
+   "label": "Số thùng đã nhận",
+   "description": "Tổng số thùng đã nhận",
+   "synonyms": [],
+   "unit": "thùng",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn mua"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_purchase_order_line[received_outers]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_purchase_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.received_outers) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "revenue": {
+   "model": "star_doanhthu",
+   "label": "Doanh thu",
+   "description": "Doanh thu trước thuế theo ngày hóa đơn. Measure mặc định khi hỏi doanh thu.",
+   "synonyms": [
+    "doanh số",
+    "doanh thu thuần",
+    "sales",
+    "revenue"
+   ],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_invoice_line[revenue_ex_tax]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "Measure mặc định khi hỏi doanh thu: trước thuế, theo ngày hóa đơn. Không dùng giá trị đơn đặt (fact_order).",
+   "sql": "SELECT SUM(f.revenue_ex_tax) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "revenue_bill_to": {
+   "model": "star_doanhthu",
+   "label": "Doanh thu theo khách nhận hóa đơn",
+   "description": "Doanh thu trước thuế gán cho khách nhận hóa đơn (bill-to) thay vì cửa hàng mua. Khách thuộc chuỗi: khách nhận hóa đơn là trụ sở chuỗi. Khách lẻ: trùng với khách mua. Số tiền gồm thuế ghi nợ cho khách nằm ở ar_invoiced_amount (star_congno).",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE([revenue], USERELATIONSHIP(fact_invoice_line[bill_to_customer_id], dim_customer[customer_id]))",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "Theo khách nhận hóa đơn: nhóm hoặc lọc theo f.bill_to_customer_id thay vì f.customer_id. Trước thuế.",
+   "sql": "SELECT SUM(f.revenue_ex_tax) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "revenue_by_order_date": {
+   "model": "star_doanhthu",
+   "label": "Doanh thu của đơn đặt trong kỳ",
+   "description": "Doanh thu của các đơn đặt trong kỳ (lọc theo ngày đặt, không theo ngày xuất hóa đơn)",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE([revenue], USERELATIONSHIP(fact_invoice_line[order_date], dim_date[date_key]))",
+   "base": "gold.fact_invoice_line",
+   "date": "order_date",
+   "join": "",
+   "note": "Doanh thu (đã xuất hóa đơn, trước thuế) của các đơn đặt trong kỳ: lọc theo f.order_date.",
+   "sql": "SELECT SUM(f.revenue_ex_tax) FROM gold.fact_invoice_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "revenue_inc_tax": {
+   "model": "star_doanhthu",
+   "label": "Doanh thu gồm thuế",
+   "description": "Doanh thu đã gồm thuế",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_invoice_line[revenue_inc_tax]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.revenue_inc_tax) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "revenue_mom": {
+   "model": "star_doanhthu",
+   "label": "Tăng trưởng doanh thu so tháng trước",
+   "description": "Mức tăng giảm so với tháng liền trước",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "DIVIDE([revenue] - [revenue_pm], [revenue_pm]) * 100",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "So với tháng liền trước; :month_start là ngày đầu tháng đang xem.",
+   "sql": "SELECT 100.0 * ((SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE :month_start::date <= invoice_date AND invoice_date < (:month_start::date + interval '1 month')::date) - (SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE (:month_start::date - interval '1 month')::date <= invoice_date AND invoice_date < :month_start::date)) / NULLIF((SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE (:month_start::date - interval '1 month')::date <= invoice_date AND invoice_date < :month_start::date), 0)"
+  },
+  "revenue_per_customer": {
+   "model": "star_doanhthu",
+   "label": "Doanh thu / khách",
+   "description": "Doanh thu bình quân trên mỗi khách có mua",
+   "synonyms": [],
+   "unit": "USD / khách",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "DIVIDE([revenue], [active_customer_count])",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.revenue_ex_tax) / NULLIF(COUNT(DISTINCT f.customer_id), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "revenue_per_invoice": {
+   "model": "star_doanhthu",
+   "label": "Doanh thu / hóa đơn",
+   "description": "Giá trị bình quân một hóa đơn",
+   "synonyms": [],
+   "unit": "USD / hóa đơn",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "DIVIDE([revenue], [invoice_count])",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.revenue_ex_tax) / NULLIF(COUNT(DISTINCT f.invoice_id), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "revenue_pm": {
+   "model": "star_doanhthu",
+   "label": "Doanh thu tháng trước",
+   "description": "Doanh thu của kỳ lùi một tháng",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE([revenue], DATEADD(dim_date[date_key], -1, MONTH))",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "Doanh thu cùng khoảng ngày lùi một tháng.",
+   "sql": "SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN (:start::date - interval '1 month')::date AND (:end::date - interval '1 month')::date"
+  },
+  "revenue_py": {
+   "model": "star_doanhthu",
+   "label": "Doanh thu cùng kỳ năm trước",
+   "description": "Doanh thu của cùng khoảng ngày, lùi một năm",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE([revenue], SAMEPERIODLASTYEAR(dim_date[date_key]))",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "Cùng kỳ năm trước.",
+   "sql": "SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN (:start::date - interval '1 year')::date AND (:end::date - interval '1 year')::date"
+  },
+  "revenue_share": {
+   "model": "star_doanhthu",
+   "label": "Tỷ trọng doanh thu",
+   "description": "Phần doanh thu của mặt hàng trong tổng đang chọn; thay dim_stock_item bằng dimension cần so",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "DIVIDE([revenue], CALCULATE([revenue], ALLSELECTED(dim_stock_item))) * 100",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "Tỷ trọng của các mặt hàng đang xét trên doanh thu mọi mặt hàng cùng kỳ, cùng các bộ lọc khác.",
+   "sql": "SELECT 100.0 * SUM(f.revenue_ex_tax) FILTER (WHERE <điều kiện mặt hàng>) / NULLIF(SUM(f.revenue_ex_tax), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "revenue_yoy": {
+   "model": "star_doanhthu",
+   "label": "Tăng trưởng doanh thu so cùng kỳ",
+   "description": "Mức tăng giảm so với cùng kỳ năm trước",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "DIVIDE([revenue] - [revenue_py], [revenue_py]) * 100",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "So cùng kỳ năm trước, cùng số ngày; năm 2016 chỉ có dữ liệu đến 31/05/2016.",
+   "sql": "SELECT 100.0 * ((SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN :start AND :end) - (SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN (:start::date - interval '1 year')::date AND (:end::date - interval '1 year')::date)) / NULLIF((SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN (:start::date - interval '1 year')::date AND (:end::date - interval '1 year')::date), 0)"
+  },
+  "revenue_ytd": {
+   "model": "star_doanhthu",
+   "label": "Doanh thu lũy kế năm",
+   "description": "Doanh thu từ đầu năm đến ngày cuối của kỳ đang xem",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "TOTALYTD([revenue], dim_date[date_key])",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "Lũy kế từ đầu năm đến :as_of.",
+   "sql": "SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN date_trunc('year', :as_of::date)::date AND :as_of"
+  },
+  "shipment_count": {
+   "model": "star_giaohang",
+   "label": "Số lượt giao",
+   "description": "Số hóa đơn cần giao",
+   "synonyms": [],
+   "unit": "hóa đơn",
+   "status": "certified",
+   "concepts": [
+    "Hóa đơn"
+   ],
+   "dmp_expr": "DISTINCTCOUNT(fact_delivery[invoice_id])",
+   "base": "gold.fact_delivery",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(DISTINCT f.invoice_id) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "short_pick_line_rate": {
+   "model": "star_dathang",
+   "label": "Tỷ lệ dòng soạn thiếu",
+   "description": "Tỷ lệ dòng đơn bị soạn thiếu",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn hàng"
+   ],
+   "dmp_expr": "DIVIDE([short_picked_line_count], [order_line_count]) * 100",
+   "base": "gold.fact_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.is_short_picked) / NULLIF(COUNT(*), 0) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "short_picked_line_count": {
+   "model": "star_dathang",
+   "label": "Số dòng soạn thiếu",
+   "description": "Số dòng đơn soạn ít hơn số lượng đặt",
+   "synonyms": [],
+   "unit": "dòng",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn hàng"
+   ],
+   "dmp_expr": "CALCULATE(COUNTROWS(fact_order_line), fact_order_line[is_short_picked] = TRUE(), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT COUNT(*) FILTER (WHERE f.is_short_picked) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "status_recorded_rate": {
+   "model": "star_giaohang",
+   "label": "Tỷ lệ có ghi trạng thái",
+   "description": "Chỉ số chất lượng dữ liệu giao hàng",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Hóa đơn"
+   ],
+   "dmp_expr": "DIVIDE([delivered_with_status_count], [shipment_count]) * 100",
+   "base": "gold.fact_delivery",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.has_delivered_status) / NULLIF(COUNT(DISTINCT f.invoice_id), 0) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
+  },
+  "stock_value_at_cost": {
+   "model": "star_kho",
+   "label": "Giá trị tồn kho",
+   "description": "Giá trị hàng tồn theo giá vốn tại 2016-05-31",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Tồn kho (ảnh chụp)"
+   ],
+   "dmp_expr": "CALCULATE(SUM(snap_stock_holding[stock_value_at_cost]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.snap_stock_holding",
+   "date": "snapshot_date",
+   "join": "",
+   "note": "Theo giá vốn; chỉ có ảnh chụp ngày 31/05/2016.",
+   "sql": "SELECT SUM(f.stock_value_at_cost) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end"
+  },
+  "supplier_share": {
+   "model": "star_muahang",
+   "label": "Tỷ trọng nhà cung cấp",
+   "description": "Phần giá trị đặt mua của mỗi nhà cung cấp trên tổng",
+   "synonyms": [],
+   "unit": "%",
+   "status": "certified",
+   "concepts": [
+    "Dòng đơn mua"
+   ],
+   "dmp_expr": "DIVIDE([expected_amount_ex_tax], CALCULATE([expected_amount_ex_tax], ALL(dim_supplier))) * 100",
+   "base": "gold.fact_purchase_order_line",
+   "date": "order_date",
+   "join": "",
+   "note": "Tỷ trọng giá trị đặt mua của NCC đang xét trên mọi NCC cùng kỳ.",
+   "sql": "SELECT 100.0 * SUM(f.expected_amount_ex_tax) FILTER (WHERE <điều kiện nhà cung cấp>) / NULLIF(SUM(f.expected_amount_ex_tax), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
+  },
+  "tax_amount": {
+   "model": "star_doanhthu",
+   "label": "Thuế bán hàng",
+   "description": "Tổng thuế trên hóa đơn bán",
+   "synonyms": [],
+   "unit": "USD",
+   "status": "certified",
+   "concepts": [
+    "Dòng hóa đơn"
+   ],
+   "dmp_expr": "CALCULATE(SUM(fact_invoice_line[tax_amount]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))",
+   "base": "gold.fact_invoice_line",
+   "date": "invoice_date",
+   "join": "",
+   "note": "",
+   "sql": "SELECT SUM(f.tax_amount) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
+  }
+ },
+ "calculated_fields": {
+  "fact_customer_txn.aging_bucket": {
+   "model": "star_congno",
+   "label": "Nhóm tuổi nợ",
+   "description": "Phân nhóm bút toán theo tuổi nợ",
+   "dmp_expr": "VAR d = IF( fact_customer_txn[is_finalized], BLANK(), INT(DATE(2016, 5, 31) - fact_customer_txn[transaction_date]) ) RETURN SWITCH( TRUE(), ISBLANK(d), \"Đã tất toán\", d <= 30, \"0–30 ngày\", d <= 60, \"31–60 ngày\", d <= 90, \"61–90 ngày\", \"Trên 90 ngày\" )",
+   "synonyms": [],
+   "table": "gold.fact_customer_txn",
+   "sql": "CASE WHEN f.is_finalized THEN 'Đã tất toán' WHEN DATE '2016-05-31' - f.transaction_date <= 30 THEN '0–30 ngày' WHEN DATE '2016-05-31' - f.transaction_date <= 60 THEN '31–60 ngày' WHEN DATE '2016-05-31' - f.transaction_date <= 90 THEN '61–90 ngày' ELSE 'Trên 90 ngày' END",
+   "join": ""
+  },
+  "fact_customer_txn.days_outstanding": {
+   "model": "star_congno",
+   "label": "Số ngày nợ",
+   "description": "Tuổi của bút toán chưa tất toán, tính đến 2016-05-31",
+   "dmp_expr": "IF(fact_customer_txn[is_finalized], BLANK(), INT(DATE(2016, 5, 31) - fact_customer_txn[transaction_date]))",
+   "synonyms": [],
+   "table": "gold.fact_customer_txn",
+   "sql": "CASE WHEN f.is_finalized THEN NULL ELSE DATE '2016-05-31' - f.transaction_date END",
+   "join": ""
+  },
+  "fact_customer_txn.days_to_finalize": {
+   "model": "star_congno",
+   "label": "Số ngày đến khi tất toán",
+   "description": "Thời gian từ bút toán đến khi tất toán",
+   "dmp_expr": "IF(ISBLANK(fact_customer_txn[finalization_date]), BLANK(), INT(fact_customer_txn[finalization_date] - fact_customer_txn[transaction_date]))",
+   "synonyms": [],
+   "table": "gold.fact_customer_txn",
+   "sql": "f.finalization_date - f.transaction_date",
+   "join": ""
+  },
+  "fact_customer_txn.due_date": {
+   "model": "star_congno",
+   "label": "Ngày đến hạn",
+   "description": "Ngày bút toán cộng số ngày được nợ của khách",
+   "dmp_expr": "fact_customer_txn[transaction_date] + RELATED(dim_customer[payment_days])",
+   "synonyms": [],
+   "table": "gold.fact_customer_txn",
+   "sql": "f.transaction_date + c.payment_days",
+   "join": "JOIN gold.dim_customer c ON c.customer_id = f.customer_id"
+  },
+  "fact_customer_txn.is_overdue": {
+   "model": "star_congno",
+   "label": "Quá hạn",
+   "description": "Bút toán chưa tất toán và đã qua ngày đến hạn",
+   "dmp_expr": "NOT fact_customer_txn[is_finalized] && DATE(2016, 5, 31) > (fact_customer_txn[transaction_date] + RELATED(dim_customer[payment_days]))",
+   "synonyms": [],
+   "table": "gold.fact_customer_txn",
+   "sql": "NOT f.is_finalized AND DATE '2016-05-31' > f.transaction_date + c.payment_days",
+   "join": "JOIN gold.dim_customer c ON c.customer_id = f.customer_id"
+  },
+  "fact_delivery.days_invoice_to_delivery": {
+   "model": "star_giaohang",
+   "label": "Số ngày từ hóa đơn đến giao",
+   "description": "Số ngày giữa ngày hóa đơn và ngày giao",
+   "dmp_expr": "IF(ISBLANK(fact_delivery[delivered_at]), BLANK(), INT(fact_delivery[delivered_at] - fact_delivery[invoice_date]))",
+   "synonyms": [],
+   "table": "gold.fact_delivery",
+   "sql": "f.delivered_at::date - f.invoice_date",
+   "join": ""
+  },
+  "fact_delivery.delivery_hour": {
+   "model": "star_giaohang",
+   "label": "Giờ giao",
+   "description": "",
+   "dmp_expr": "IF(ISBLANK(fact_delivery[delivered_at]), BLANK(), HOUR(fact_delivery[delivered_at]))",
+   "synonyms": [],
+   "table": "gold.fact_delivery",
+   "sql": "EXTRACT(HOUR FROM f.delivered_at)",
+   "join": ""
+  },
+  "fact_delivery.ready_to_delivered_hours": {
+   "model": "star_giaohang",
+   "label": "Giờ từ sẵn sàng đến giao",
+   "description": "",
+   "dmp_expr": "IF(OR(ISBLANK(fact_delivery[ready_at]), ISBLANK(fact_delivery[delivered_at])), BLANK(), (fact_delivery[delivered_at] - fact_delivery[ready_at]) * 24)",
+   "synonyms": [],
+   "table": "gold.fact_delivery",
+   "sql": "EXTRACT(EPOCH FROM (f.delivered_at - f.ready_at)) / 3600",
+   "join": ""
+  },
+  "fact_delivery_event.is_failed_attempt": {
+   "model": "star_giaohang",
+   "label": "Lần giao thiếu trạng thái",
+   "description": "Lần giao không ghi status; dữ liệu hiện cho thấy vẫn giao được, nên dùng để đo chất lượng dữ liệu",
+   "dmp_expr": "fact_delivery_event[event_name] = \"DeliveryAttempt\" && ISBLANK(fact_delivery_event[status])",
+   "synonyms": [],
+   "table": "gold.fact_delivery_event",
+   "sql": "f.event_name = 'DeliveryAttempt' AND f.status IS NULL",
+   "join": ""
+  },
+  "fact_invoice_line.is_chiller_item": {
+   "model": "star_doanhthu",
+   "label": "Hàng lạnh",
+   "description": "Dòng bán mặt hàng cần bảo quản lạnh",
+   "dmp_expr": "RELATED(dim_stock_item[is_chiller_stock])",
+   "synonyms": [],
+   "table": "gold.fact_invoice_line",
+   "sql": "s.is_chiller_stock",
+   "join": "JOIN gold.dim_stock_item s ON s.stock_item_id = f.stock_item_id"
+  },
+  "fact_invoice_line.unit_margin": {
+   "model": "star_doanhthu",
+   "label": "Lãi gộp / đơn vị",
+   "description": "Lợi nhuận gộp trên mỗi đơn vị bán",
+   "dmp_expr": "DIVIDE(fact_invoice_line[gross_profit], fact_invoice_line[quantity])",
+   "synonyms": [],
+   "table": "gold.fact_invoice_line",
+   "sql": "f.gross_profit / NULLIF(f.quantity, 0)",
+   "join": ""
+  },
+  "fact_order.delay_bucket": {
+   "model": "star_dathang",
+   "label": "Nhóm độ trễ",
+   "description": "Phân nhóm đơn theo số ngày trễ",
+   "dmp_expr": "VAR d = fact_order[delivery_delay_days] RETURN SWITCH(TRUE(), ISBLANK(d), \"Chưa giao\", d <= 0, \"Đúng hẹn\", d <= 2, \"Trễ 1–2 ngày\", d <= 7, \"Trễ 3–7 ngày\", d <= 30, \"Trễ 8–30 ngày\", \"Trễ trên 30 ngày\")",
+   "synonyms": [
+    "mức trễ",
+    "nhóm trễ hẹn"
+   ],
+   "table": "gold.fact_order",
+   "sql": "CASE WHEN f.delivery_delay_days IS NULL THEN 'Chưa giao' WHEN f.delivery_delay_days <= 0 THEN 'Đúng hẹn' WHEN f.delivery_delay_days <= 2 THEN 'Trễ 1–2 ngày' WHEN f.delivery_delay_days <= 7 THEN 'Trễ 3–7 ngày' WHEN f.delivery_delay_days <= 30 THEN 'Trễ 8–30 ngày' ELSE 'Trễ trên 30 ngày' END",
+   "join": ""
+  },
+  "fact_order.is_on_time": {
+   "model": "star_dathang",
+   "label": "Giao đúng hẹn",
+   "description": "Đơn giao không muộn hơn ngày hẹn; trống nếu chưa giao",
+   "dmp_expr": "IF(ISBLANK(fact_order[delivery_delay_days]), BLANK(), fact_order[delivery_delay_days] <= 0)",
+   "synonyms": [
+    "đúng hẹn",
+    "on time",
+    "giao kịp"
+   ],
+   "table": "gold.fact_order",
+   "sql": "CASE WHEN f.delivery_delay_days IS NULL THEN NULL ELSE f.delivery_delay_days <= 0 END",
+   "join": ""
+  },
+  "fact_order.order_size_bucket": {
+   "model": "star_dathang",
+   "label": "Nhóm giá trị đơn",
+   "description": "Phân nhóm đơn theo giá trị trước thuế",
+   "dmp_expr": "VAR v = fact_order[order_value_ex_tax] RETURN SWITCH(TRUE(), v < 500, \"Dưới 500\", v < 2000, \"500–2.000\", v < 5000, \"2.000–5.000\", \"Từ 5.000\")",
+   "synonyms": [
+    "cỡ đơn",
+    "quy mô đơn",
+    "order size"
+   ],
+   "table": "gold.fact_order",
+   "sql": "CASE WHEN f.order_value_ex_tax < 500 THEN 'Dưới 500' WHEN f.order_value_ex_tax < 2000 THEN '500–2.000' WHEN f.order_value_ex_tax < 5000 THEN '2.000–5.000' ELSE 'Từ 5.000' END",
+   "join": ""
+  },
+  "fact_order.order_weekday": {
+   "model": "star_dathang",
+   "label": "Thứ đặt hàng",
+   "description": "Thứ trong tuần của ngày đặt",
+   "dmp_expr": "RELATED(dim_date[weekday_name])",
+   "synonyms": [
+    "ngày trong tuần",
+    "weekday"
+   ],
+   "table": "gold.fact_order",
+   "sql": "d.weekday_name",
+   "join": "JOIN gold.dim_date d ON d.date_key = f.order_date"
+  },
+  "fact_purchase_order_line.is_fully_received": {
+   "model": "star_muahang",
+   "label": "Đã nhận đủ",
+   "description": "Dòng đơn mua đã nhận đủ số thùng đặt",
+   "dmp_expr": "fact_purchase_order_line[received_outers] >= fact_purchase_order_line[ordered_outers]",
+   "synonyms": [],
+   "table": "gold.fact_purchase_order_line",
+   "sql": "f.received_outers >= f.ordered_outers",
+   "join": ""
+  },
+  "fact_purchase_order_line.is_received_on_time": {
+   "model": "star_muahang",
+   "label": "Nhận đúng hạn",
+   "description": "Dòng đơn mua nhận không muộn hơn ngày hẹn",
+   "dmp_expr": "IF(ISBLANK(fact_purchase_order_line[last_receipt_date]), BLANK(), fact_purchase_order_line[last_receipt_date] <= fact_purchase_order_line[expected_delivery_date])",
+   "synonyms": [],
+   "table": "gold.fact_purchase_order_line",
+   "sql": "CASE WHEN f.last_receipt_date IS NULL THEN NULL ELSE f.last_receipt_date <= f.expected_delivery_date END",
+   "join": ""
+  },
+  "fact_purchase_order_line.ordered_units": {
+   "model": "star_muahang",
+   "label": "Số đơn vị đặt mua",
+   "description": "Quy đổi số thùng đặt ra đơn vị bán",
+   "dmp_expr": "fact_purchase_order_line[ordered_outers] * RELATED(dim_stock_item[quantity_per_outer])",
+   "synonyms": [],
+   "table": "gold.fact_purchase_order_line",
+   "sql": "f.ordered_outers * s.quantity_per_outer",
+   "join": "JOIN gold.dim_stock_item s ON s.stock_item_id = f.stock_item_id"
+  },
+  "fact_purchase_order_line.receipt_lead_days": {
+   "model": "star_muahang",
+   "label": "Thời gian nhận hàng",
+   "description": "Số ngày từ lúc đặt mua đến lần nhận hàng cuối",
+   "dmp_expr": "IF(ISBLANK(fact_purchase_order_line[last_receipt_date]), BLANK(), INT(fact_purchase_order_line[last_receipt_date] - fact_purchase_order_line[order_date]))",
+   "synonyms": [],
+   "table": "gold.fact_purchase_order_line",
+   "sql": "f.last_receipt_date - f.order_date",
+   "join": ""
+  },
+  "fact_stock_movement.movement_kind": {
+   "model": "star_kho",
+   "label": "Loại biến động",
+   "description": "Xuất bán, nhập mua hoặc điều chỉnh kiểm kê",
+   "dmp_expr": "RELATED(dim_transaction_type[transaction_type_name])",
+   "synonyms": [],
+   "table": "gold.fact_stock_movement",
+   "sql": "f.transaction_type_name",
+   "join": ""
+  },
+  "snap_stock_holding.stock_status": {
+   "model": "star_kho",
+   "label": "Tình trạng tồn kho",
+   "description": "Phân loại mặt hàng theo mức tồn",
+   "dmp_expr": "SWITCH(TRUE(), snap_stock_holding[quantity_on_hand] < snap_stock_holding[reorder_level], \"Dưới mức đặt lại\", snap_stock_holding[quantity_on_hand] < snap_stock_holding[target_stock_level], \"Giữa mức đặt lại và mục tiêu\", \"Trên mục tiêu\")",
+   "synonyms": [],
+   "table": "gold.snap_stock_holding",
+   "sql": "CASE WHEN f.quantity_on_hand < f.reorder_level THEN 'Dưới mức đặt lại' WHEN f.quantity_on_hand < f.target_stock_level THEN 'Giữa mức đặt lại và mục tiêu' ELSE 'Trên mục tiêu' END",
+   "join": ""
+  }
+ }
+}
