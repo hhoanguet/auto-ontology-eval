@@ -1,0 +1,2638 @@
+{
+  "version": "1.0",
+  "name": "star_muahang",
+  "description": "Star này trả lời: đặt mua bao nhiêu, từ nhà cung cấp nào, nhận đủ và đúng hạn không. Nó đo theo đơn mua và theo thùng (outer). ",
+  "ai_context": {
+    "schema_drift": {
+      "summary": {
+        "ok": 0,
+        "added": 1,
+        "changed": 9,
+        "missing": 0,
+        "removed": 0,
+        "datasets": 9,
+        "unsupported": 0,
+        "type_changed": 58,
+        "related_tables": 11,
+        "datasets_changed": 9,
+        "datasets_checked": 9,
+        "unchecked_datasets": 0
+      },
+      "signature": "67801c14e0904f0b7b543d16688c3304",
+      "checked_at": "2026-12-14T23:20:03.838514+00:00"
+    }
+  },
+  "datasets": [
+    {
+      "name": "bridge_stock_item_stock_group",
+      "description": "Bảng cầu n–n, dùng khi lọc / gộp doanh số theo nhóm hàng.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "stock_item_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "stock_item_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mặt hàng kho nào đang được gán vào nhóm mặt hàng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã mặt hàng kho\"}"
+            }
+          ]
+        },
+        {
+          "name": "stock_group_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "stock_group_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Nhóm mặt hàng mà mặt hàng kho được phân loại vào.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhóm mặt hàng kho\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"fcb14cc4-42f6-4842-8aa9-a182591e29f0\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"bridge_stock_item_stock_group\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_date",
+      "description": "Lịch 2013-01-01 → 2016-12-31, có ngày lễ Mỹ. Dữ liệu giao dịch có từ 01/01/2013 đến 31/05/2016 (is_in_sales_data_range = true); các ngày sau đó chỉ có trên lịch, chưa có giao dịch. Ngày hẹn giao và hẹn nhận có thể sau 31/05/2016.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "date_key",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "date_key"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày cụ thể trên lịch mà dòng dữ liệu mô tả, dùng để gắn số liệu báo cáo với từng ngày.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày\"}"
+            }
+          ]
+        },
+        {
+          "name": "year",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "year"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Năm dương lịch mà ngày đó thuộc về, dùng để xem và so sánh số liệu theo từng năm.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Năm\"}"
+            }
+          ]
+        },
+        {
+          "name": "quarter",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "quarter"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Quý mà ngày đó thuộc về, dùng để theo dõi số liệu theo từng quý.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Quý (trong năm)\"}"
+            }
+          ]
+        },
+        {
+          "name": "month",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "month"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Tháng mà ngày đó thuộc về, dùng để theo dõi số liệu theo từng tháng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tháng (trong năm)\"}"
+            }
+          ]
+        },
+        {
+          "name": "day_of_month",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "day_of_month"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Ngày thứ mấy trong tháng, dùng để soi số liệu theo từng mốc ngày trong tháng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày trong tháng\"}"
+            }
+          ]
+        },
+        {
+          "name": "year_month",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "year_month"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Kỳ tháng dạng gộp (năm và tháng), dùng để sắp xếp hoặc lọc số liệu theo các tháng liên tiếp.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Kỳ tháng (YYYY-MM)\"}"
+            }
+          ]
+        },
+        {
+          "name": "year_quarter",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "year_quarter"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Kỳ quý dạng gộp (năm và quý), dùng để nhóm số liệu theo từng quý và sắp xếp đúng thứ tự thời gian.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Kỳ quý (YYYY-Qn)\"}"
+            }
+          ]
+        },
+        {
+          "name": "iso_weekday",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "iso_weekday"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Thứ mấy trong tuần của ngày đó, dùng để so sánh số liệu giữa các ngày trong tuần.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thứ trong tuần (ISO)\"}"
+            }
+          ]
+        },
+        {
+          "name": "weekday_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "weekday_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Tên thứ trong tuần bằng tiếng Anh (Monday … Sunday), dùng nhóm số liệu theo thứ.",
+          "ai_context": {
+            "synonyms": [
+              "thứ",
+              "thứ trong tuần",
+              "thứ Hai",
+              "thứ Ba",
+              "Chủ nhật"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên thứ trong tuần\"}"
+            }
+          ]
+        },
+        {
+          "name": "iso_week",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "iso_week"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Ngày đó nằm trong tuần thứ mấy của năm, dùng để theo dõi số liệu theo từng tuần.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tuần ISO trong năm\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_weekend",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_weekend"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Cho biết ngày đó có phải ngày cuối tuần hay ngày làm việc, dùng để so sánh tình hình kinh doanh giữa cuối tuần và ngày thường.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Cuối tuần\"}"
+            }
+          ]
+        },
+        {
+          "name": "holiday_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "holiday_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Tên ngày lễ nếu ngày đó là ngày lễ, dùng để phân tích biến động số liệu trong các dịp lễ.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên ngày lễ\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_in_sales_data_range",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_in_sales_data_range"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "true với các ngày từ 01/01/2013 đến 31/05/2016 (khoảng có dữ liệu bán hàng, mua hàng, công nợ, giao hàng); false với 01/06/2016–31/12/2016. Dùng để biết kỳ được hỏi nằm ngoài dữ liệu hay chưa trọn.",
+          "ai_context": {
+            "synonyms": [
+              "\"phạm vi dữ liệu\"",
+              "\"khoảng có dữ liệu\"",
+              "\"ngày có số liệu\"",
+              "phạm vi dữ liệu",
+              "khoảng có dữ liệu",
+              "ngày có số liệu"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": \"\", \"format\": \"\", \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Có dữ liệu bán hàng\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"06836ab2-c4c6-4de2-a157-11a2d006d96a\"}, \"grain\": \"\", \"default_time_field\": null, \"display_name\": \"dim_date\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_delivery_method",
+      "description": "Bảng danh mục Phương thức giao hàng.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "delivery_method_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_method_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã số đại diện cho một phương thức giao hàng, dùng để các bảng dữ liệu khác liên kết và tham chiếu tới phương thức giao hàng tương ứng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã phương thức giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_method_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_method_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên phương thức giao hàng hiển thị cho người dùng, giúp nhận biết cách đơn hàng được giao (ví dụ giao tiêu chuẩn, giao nhanh, nhận tại cửa hàng).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên phương thức giao hàng\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"62fcdd42-2b34-4ef1-ae3a-f3dd0988a5c9\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"dim_delivery_method\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_package_type",
+      "description": "Đơn vị đóng gói (Each, Carton, Box, Packet...).",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "package_type_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "package_type_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã số duy nhất của mỗi loại gói, dùng để phân biệt và tra cứu các loại gói với nhau.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã loại gói\"}"
+            }
+          ]
+        },
+        {
+          "name": "package_type_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "package_type_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Tên gọi của loại gói giúp người dùng dễ nhận biết khi xem báo cáo (thay vì xem mã số).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên loại gói\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"fb54859a-0f62-4019-b7d6-e5217f71eb94\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"dim_package_type\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_purchase_order",
+      "description": "Đơn mua hàng từ nhà cung cấp.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "purchase_order_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "purchase_order_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số hiệu định danh duy nhất của mỗi đơn đặt hàng mua hàng, dùng để phân biệt các đơn hàng với nhau.",
+          "ai_context": {
+            "synonyms": [
+              "số đơn hàng",
+              "số PO",
+              "mã PO",
+              "PO number",
+              "mã đơn mua"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã đơn đặt hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "supplier_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã nhà cung cấp mà doanh nghiệp đặt mua hàng, dùng để tra cứu và phân loại đơn hàng theo từng nhà cung cấp.",
+          "ai_context": {
+            "synonyms": [
+              "mã NCC",
+              "nhà cung cấp",
+              "NCC",
+              "supplier id"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "order_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "order_date"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày doanh nghiệp đặt đơn mua hàng với nhà cung cấp.",
+          "ai_context": {
+            "synonyms": [
+              "ngày đặt",
+              "ngày phát sinh đơn",
+              "ngày tạo đơn mua",
+              "order date"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày đặt hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_method_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_method_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Cách thức giao nhận hàng của đơn mua (ví dụ giao tận nơi, tự đến lấy, chuyển phát...).",
+          "ai_context": {
+            "synonyms": [
+              "phương thức giao hàng",
+              "hình thức giao nhận",
+              "cách giao hàng",
+              "delivery method"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã phương thức giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "contact_person_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "contact_person_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã người phụ trách hoặc người liên hệ cho đơn đặt hàng mua này.",
+          "ai_context": {
+            "synonyms": [
+              "người liên hệ",
+              "người phụ trách đơn",
+              "đầu mối liên hệ",
+              "nhân viên phụ trách"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã người liên hệ\"}"
+            }
+          ]
+        },
+        {
+          "name": "expected_delivery_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "expected_delivery_date"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày dự kiến nhà cung cấp giao hàng cho doanh nghiệp.",
+          "ai_context": {
+            "synonyms": [
+              "hạn giao hàng",
+              "ngày giao dự kiến",
+              "dự kiến nhận hàng",
+              "expected delivery date"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày giao hàng dự kiến\"}"
+            }
+          ]
+        },
+        {
+          "name": "supplier_reference",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_reference"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Số tham chiếu của nhà cung cấp gắn cho đơn đặt hàng, dùng để đối chiếu khi trao đổi về đơn này.",
+          "ai_context": {
+            "synonyms": [
+              "số đơn NCC",
+              "mã tham chiếu NCC",
+              "số tham chiếu bên cung cấp",
+              "supplier ref"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số tham chiếu nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_order_finalized",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_order_finalized"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Cho biết đơn đặt hàng đã được xác nhận chốt hay vẫn đang ở trạng thái nháp/chưa hoàn tất.",
+          "ai_context": {
+            "synonyms": [
+              "đã chốt đơn",
+              "trạng thái chốt đơn",
+              "đơn đã hoàn tất",
+              "finalized"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Đơn đã chốt\"}"
+            }
+          ]
+        },
+        {
+          "name": "comments",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "comments"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Ghi chú, diễn giải thêm về đơn đặt hàng mua (yêu cầu đặc biệt, lưu ý giao nhận...).",
+          "ai_context": {
+            "synonyms": [
+              "ghi chú đơn hàng",
+              "diễn giải",
+              "ghi chú thêm",
+              "note"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ghi chú\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"43a0b94d-015b-4a05-993c-d842509474ec\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"dim_purchase_order\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_stock_group",
+      "description": "Nhóm hàng.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "stock_group_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "stock_group_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã số định danh mỗi nhóm hàng tồn kho, dùng để các bảng dữ liệu khác tham chiếu tới nhóm khi tổng hợp báo cáo.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhóm hàng tồn kho\"}"
+            }
+          ]
+        },
+        {
+          "name": "stock_group_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "stock_group_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên gọi của nhóm hàng tồn kho, dùng để hiển thị và phân loại hàng hoá khi xem báo cáo.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên nhóm hàng tồn kho\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"1d53acd4-71ea-426e-8eca-3e47021f2710\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"dim_stock_group\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_stock_item",
+      "description": "Mặt hàng, kèm danh sách nhóm hàng và tồn kho hiện tại.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "stock_item_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "stock_item_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã số dùng để nhận diện riêng từng mặt hàng trong danh mục.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã mặt hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "stock_item_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "stock_item_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên gọi đầy đủ của mặt hàng để hiển thị và tra cứu.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên mặt hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "brand",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "brand"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Thương hiệu mà mặt hàng thuộc về, dùng để so sánh và lọc theo nhãn hàng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thương hiệu\"}"
+            }
+          ]
+        },
+        {
+          "name": "size",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "size"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Kích thước hay quy cách sản phẩm (ví dụ S/M/L hoặc con số đo).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Kích cỡ\"}"
+            }
+          ]
+        },
+        {
+          "name": "color_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "color_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã màu của mặt hàng, dùng để nhóm sản phẩm theo màu.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã màu\"}"
+            }
+          ]
+        },
+        {
+          "name": "color_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "color_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên màu hiển thị của sản phẩm để nhận biết và lọc theo màu.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Màu sắc\"}"
+            }
+          ]
+        },
+        {
+          "name": "unit_package_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "unit_package_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã cách đóng gói cơ bản của mặt hàng khi bán (ví dụ cái, hộp).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã quy cách đóng gói (đơn vị)\"}"
+            }
+          ]
+        },
+        {
+          "name": "unit_package_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "unit_package_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Tên đơn vị bán cơ bản của sản phẩm (cái, hộp, chai...).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Quy cách đóng gói đơn vị\"}"
+            }
+          ]
+        },
+        {
+          "name": "outer_package_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "outer_package_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã cách đóng gói lớn khi nhập/kho vận của mặt hàng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã quy cách đóng gói ngoài\"}"
+            }
+          ]
+        },
+        {
+          "name": "outer_package_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "outer_package_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Tên loại bao bì/đóng thùng lớn của sản phẩm khi nhập kho hoặc vận chuyển.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Quy cách đóng gói ngoài\"}"
+            }
+          ]
+        },
+        {
+          "name": "quantity_per_outer",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "quantity_per_outer"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số sản phẩm lẻ có trong một thùng/đóng gói lớn, dùng quy đổi khi nhập xuất hàng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số lượng mỗi thùng ngoài\"}"
+            }
+          ]
+        },
+        {
+          "name": "supplier_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã nhà cung cấp chính của mặt hàng, dùng nhóm sản phẩm theo nguồn cung.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "supplier_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên nhà cung cấp để nhận biết nguồn hàng của sản phẩm.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_chiller_stock",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_chiller_stock"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Xác định sản phẩm có phải hàng giữ lạnh (tủ mát) khi lưu kho hay không.",
+          "ai_context": {
+            "synonyms": [
+              "hàng mát",
+              "hàng lạnh",
+              "hàng kho lạnh",
+              "chiller"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Hàng kho lạnh (hàng mát)\"}"
+            }
+          ]
+        },
+        {
+          "name": "lead_time_days",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "lead_time_days"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Thời gian chờ từ khi đặt hàng đến khi nhà cung cấp giao, tính theo ngày.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thời gian giao hàng (ngày)\"}"
+            }
+          ]
+        },
+        {
+          "name": "tax_rate_pct",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "tax_rate_pct"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Mức thuế (%) áp dụng khi mua/bán mặt hàng này.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thuế suất (%)\"}"
+            }
+          ]
+        },
+        {
+          "name": "unit_price",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "unit_price"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Giá WWI bán một đơn vị hàng cho khách, trước thuế. Là «giá» mặc định khi hỏi mặt hàng đắt hay rẻ. Giá vốn là last_cost_price; giá bán lẻ đề xuất cho người tiêu dùng là recommended_retail_price.",
+          "ai_context": {
+            "synonyms": [
+              "giá bán",
+              "đơn giá",
+              "giá niêm yết",
+              "unit price"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Đơn giá bán (trước thuế)\"}"
+            }
+          ]
+        },
+        {
+          "name": "recommended_retail_price",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "recommended_retail_price"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Giá bán lẻ đề xuất cho người tiêu dùng cuối (cửa hàng bán lại), không phải giá WWI bán cho khách; giá WWI bán là unit_price.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Giá bán lẻ khuyến nghị\"}"
+            }
+          ]
+        },
+        {
+          "name": "typical_weight_per_unit_kg",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "typical_weight_per_unit_kg"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Cân nặng thông thường của một sản phẩm lẻ để tính toán vận chuyển, Logistics.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Khối lượng mỗi đơn vị (kg)\"}"
+            }
+          ]
+        },
+        {
+          "name": "country_of_manufacture",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "country_of_manufacture"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Nước nơi sản phẩm được sản xuất, dùng phân loại nguồn gốc hàng hoá.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nước sản xuất\"}"
+            }
+          ]
+        },
+        {
+          "name": "tags",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "tags"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text[]",
+          "description": "Các thẻ phân loại linh hoạt của sản phẩm (ví dụ: khuyến mãi, hàng mới, thuần chay...).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhãn gắn thẻ\"}"
+            }
+          ]
+        },
+        {
+          "name": "stock_group_names",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "stock_group_names"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Phân nhóm mặt hàng theo chủng loại để quản lý và phân tích theo nhóm hàng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhóm hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "quantity_on_hand",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "quantity_on_hand"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số sản phẩm đang còn trong kho tại thời điểm cập nhật, dùng theo dõi và cảnh báo tồn.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tồn kho hiện tại\"}"
+            }
+          ]
+        },
+        {
+          "name": "reorder_level",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "reorder_level"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mức tồn khi chạm tới cần đặt mua thêm để không đứt hàng.",
+          "ai_context": {
+            "synonyms": [
+              "ROP",
+              "điểm đặt hàng lại",
+              "mức đặt hàng lại"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngưỡng đặt hàng lại\"}"
+            }
+          ]
+        },
+        {
+          "name": "target_stock_level",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "target_stock_level"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số lượng sản phẩm mong muốn giữ trong kho để đáp ứng nhu cầu.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mức tồn mục tiêu\"}"
+            }
+          ]
+        },
+        {
+          "name": "last_cost_price",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "last_cost_price"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Giá vốn cuối cùng áp dụng cho sản phẩm, dùng tính giá thành và định giá tồn kho.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Giá vốn gần nhất\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"acde2d55-112f-464e-b333-e55999c16bbf\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"dim_stock_item\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_supplier",
+      "description": "Nhà cung cấp.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "supplier_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã số định danh riêng của từng nhà cung cấp trong hệ thống.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "supplier_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên gọi đầy đủ của nhà cung cấp dùng để hiển thị và tra cứu khi lập báo cáo.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "supplier_category_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_category_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã hạng mục nhà cung cấp, ví dụ Clothing Supplier, Toy Supplier, Packaging Supplier, Courier Services Supplier.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhóm nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "supplier_category_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_category_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên nhóm ngành hoặc loại hình của nhà cung cấp, dùng để gom nhóm và lọc khi phân tích.",
+          "ai_context": {
+            "synonyms": [
+              "hạng mục NCC",
+              "loại nhà cung cấp",
+              "supplier category"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhóm nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "payment_days",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "payment_days"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số ngày được phép trả tiền cho nhà cung cấp theo thỏa thuận (điều khoản công nợ).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số ngày thanh toán\"}"
+            }
+          ]
+        },
+        {
+          "name": "primary_contact_person_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "primary_contact_person_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã số của người đầu mối liên hệ chính khi làm việc với nhà cung cấp.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã người liên hệ chính\"}"
+            }
+          ]
+        },
+        {
+          "name": "primary_contact_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "primary_contact_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên người phụ trách liên hệ, giải quyết công việc của nhà cung cấp.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên người liên hệ chính\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_city_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_city_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã thành phố/tỉnh nơi nhà cung cấp giao hàng, dùng để phân tích theo khu vực giao hàng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã thành phố giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_city",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_city"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên thành phố/tỉnh nơi nhận hàng từ nhà cung cấp.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thành phố giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_state_province",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_state_province"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên tiểu bang/tỉnh thành của khu vực giao hàng từ nhà cung cấp.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Bang/Tỉnh giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_country",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_country"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Quốc gia nơi nhà cung cấp giao hàng, dùng để phân tích theo phạm vi quốc gia.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Quốc gia giao hàng\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"81307bca-9999-4f9d-bf66-d81b85afc913\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"dim_supplier\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_purchase_order_line",
+      "description": "Dòng đơn mua với ngày đặt, nhà cung cấp, giá trị dự kiến, tỷ lệ nhận hàng.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "is_fully_received",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "DMP_EXPR",
+                "expression": "fact_purchase_order_line[received_outers] >= fact_purchase_order_line[ordered_outers]"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Dòng đơn mua đã nhận đủ số thùng đặt",
+          "ai_context": {
+            "synonyms": []
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": \"\", \"format\": \"\", \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Đã nhận đủ\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_received_on_time",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "DMP_EXPR",
+                "expression": "IF(ISBLANK(fact_purchase_order_line[last_receipt_date]), BLANK(), fact_purchase_order_line[last_receipt_date] <= fact_purchase_order_line[expected_delivery_date])"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Dòng đơn mua nhận không muộn hơn ngày hẹn",
+          "ai_context": {
+            "synonyms": []
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": \"\", \"format\": \"\", \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhận đúng hạn\"}"
+            }
+          ]
+        },
+        {
+          "name": "ordered_units",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "DMP_EXPR",
+                "expression": "fact_purchase_order_line[ordered_outers] * RELATED(dim_stock_item[quantity_per_outer])"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int8",
+          "description": "Quy đổi số thùng đặt ra đơn vị bán",
+          "ai_context": {
+            "synonyms": []
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": \"đơn vị hàng\", \"format\": \"\", \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số đơn vị đặt mua\"}"
+            }
+          ]
+        },
+        {
+          "name": "purchase_order_line_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "purchase_order_line_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số định danh riêng của mỗi dòng hàng trong đơn đặt hàng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã dòng đơn mua\"}"
+            }
+          ]
+        },
+        {
+          "name": "receipt_lead_days",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "DMP_EXPR",
+                "expression": "IF(ISBLANK(fact_purchase_order_line[last_receipt_date]), BLANK(), INT(fact_purchase_order_line[last_receipt_date] - fact_purchase_order_line[order_date]))"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số ngày từ lúc đặt mua đến lần nhận hàng cuối",
+          "ai_context": {
+            "synonyms": []
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": \"ngày\", \"format\": \"\", \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thời gian nhận hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "purchase_order_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "purchase_order_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã của đơn đặt hàng chứa dòng hàng này.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã đơn đặt hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "order_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "order_date"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày doanh nghiệp đặt hàng với nhà cung cấp.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày đặt hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "expected_delivery_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "expected_delivery_date"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày giao hàng dự kiến\"}"
+            }
+          ]
+        },
+        {
+          "name": "supplier_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã nhà cung cấp bán hàng cho dòng đơn mua này.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_method_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_method_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã cách thức giao nhận hàng của dòng đơn (vd chuyển nhanh, đường biển...).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã phương thức giao nhận\"}"
+            }
+          ]
+        },
+        {
+          "name": "stock_item_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "stock_item_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã mặt hàng được đặt mua trên dòng đơn này.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã hàng hóa\"}"
+            }
+          ]
+        },
+        {
+          "name": "package_type_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "package_type_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã loại bao bì mà nhà cung cấp dùng để đóng gói hàng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã loại bao bì\"}"
+            }
+          ]
+        },
+        {
+          "name": "ordered_outers",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "ordered_outers"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số thùng hàng đã đặt mua ở dòng đơn này.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số lượng đặt (thùng)\"}"
+            }
+          ]
+        },
+        {
+          "name": "received_outers",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "received_outers"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số thùng hàng thực tế đã nhận của dòng đơn này.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số lượng đã nhận (thùng)\"}"
+            }
+          ]
+        },
+        {
+          "name": "expected_unit_price_per_outer",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "expected_unit_price_per_outer"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Giá dự kiến phải trả cho mỗi thùng hàng của dòng đơn.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Đơn giá dự kiến/thùng\"}"
+            }
+          ]
+        },
+        {
+          "name": "expected_amount_ex_tax",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "expected_amount_ex_tax"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Tổng số tiền dự kiến trả cho dòng hàng này (chưa tính thuế).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thành tiền dự kiến (chưa thuế)\"}"
+            }
+          ]
+        },
+        {
+          "name": "fill_rate",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "fill_rate"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Mức độ nhà cung cấp giao đủ số hàng đã đặt của dòng đơn.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tỷ lệ giao đủ\"}"
+            }
+          ]
+        },
+        {
+          "name": "last_receipt_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "last_receipt_date"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày nhận hàng gần nhất\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_order_line_finalized",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_order_line_finalized"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Cho biết dòng đơn mua đã hoàn tất hay vẫn đang mở.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Đã hoàn tất dòng đơn\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"6241fd5f-f53d-438e-9743-daa6c662b0a3\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"fact_purchase_order_line\"}"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "bridge_stock_item_stock_group - dim_stock_group",
+      "from": "bridge_stock_item_stock_group",
+      "to": "dim_stock_group",
+      "from_columns": [
+        "stock_group_id"
+      ],
+      "to_columns": [
+        "stock_group_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "bridge_stock_item_stock_group - dim_stock_item",
+      "from": "bridge_stock_item_stock_group",
+      "to": "dim_stock_item",
+      "from_columns": [
+        "stock_item_id"
+      ],
+      "to_columns": [
+        "stock_item_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_stock_item - dim_supplier",
+      "from": "dim_stock_item",
+      "to": "dim_supplier",
+      "from_columns": [
+        "supplier_id"
+      ],
+      "to_columns": [
+        "supplier_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_purchase_order_line - dim_date (vai ngày hẹn nhận)",
+      "from": "fact_purchase_order_line",
+      "to": "dim_date",
+      "from_columns": [
+        "expected_delivery_date"
+      ],
+      "to_columns": [
+        "date_key"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_purchase_order_line - dim_date (vai ngày nhận gần nhất)",
+      "from": "fact_purchase_order_line",
+      "to": "dim_date",
+      "from_columns": [
+        "last_receipt_date"
+      ],
+      "to_columns": [
+        "date_key"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_purchase_order_line - dim_date (vai ngày đặt)",
+      "from": "fact_purchase_order_line",
+      "to": "dim_date",
+      "from_columns": [
+        "order_date"
+      ],
+      "to_columns": [
+        "date_key"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_purchase_order_line - dim_delivery_method",
+      "from": "fact_purchase_order_line",
+      "to": "dim_delivery_method",
+      "from_columns": [
+        "delivery_method_id"
+      ],
+      "to_columns": [
+        "delivery_method_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_purchase_order_line - dim_package_type",
+      "from": "fact_purchase_order_line",
+      "to": "dim_package_type",
+      "from_columns": [
+        "package_type_id"
+      ],
+      "to_columns": [
+        "package_type_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_purchase_order_line - dim_purchase_order",
+      "from": "fact_purchase_order_line",
+      "to": "dim_purchase_order",
+      "from_columns": [
+        "purchase_order_id"
+      ],
+      "to_columns": [
+        "purchase_order_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_purchase_order_line - dim_stock_item",
+      "from": "fact_purchase_order_line",
+      "to": "dim_stock_item",
+      "from_columns": [
+        "stock_item_id"
+      ],
+      "to_columns": [
+        "stock_item_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_purchase_order_line - dim_supplier",
+      "from": "fact_purchase_order_line",
+      "to": "dim_supplier",
+      "from_columns": [
+        "supplier_id"
+      ],
+      "to_columns": [
+        "supplier_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "avg_po_value",
+      "description": "Giá trị bình quân một đơn mua",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"DIVIDE([expected_amount_ex_tax], [po_count])\", \"refs\": {\"fields\": [], \"metrics\": [\"expected_amount_ex_tax\", \"po_count\"]}, \"features\": [\"aggregate\", \"calculate\", \"divide\", \"in_values\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"USD / đơn mua\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Giá trị đơn mua bình quân\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_dong_don_mua\", \"name\": \"Dòng đơn mua\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "avg_receipt_lead_days",
+      "description": "Số ngày bình quân từ đặt mua đến nhận hàng",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"CALCULATE(AVERAGE(fact_purchase_order_line[receipt_lead_days]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))\", \"refs\": {\"fields\": [\"fact_purchase_order_line.receipt_lead_days\", \"dim_stock_item.stock_item_id\", \"bridge_stock_item_stock_group.stock_item_id\"], \"metrics\": []}, \"features\": [\"aggregate\", \"calculate\", \"in_values\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"ngày\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Thời gian nhận hàng bình quân\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_dong_don_mua\", \"name\": \"Dòng đơn mua\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "expected_amount_ex_tax",
+      "description": "Tổng giá trị dự kiến của đơn mua, trước thuế",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"CALCULATE(SUM(fact_purchase_order_line[expected_amount_ex_tax]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))\", \"refs\": {\"fields\": [\"fact_purchase_order_line.expected_amount_ex_tax\", \"dim_stock_item.stock_item_id\", \"bridge_stock_item_stock_group.stock_item_id\"], \"metrics\": []}, \"features\": [\"aggregate\", \"calculate\", \"in_values\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"USD\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Giá trị đặt mua\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_dong_don_mua\", \"name\": \"Dòng đơn mua\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "lines_per_po",
+      "description": "Số mặt hàng bình quân trên một đơn mua",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"DIVIDE([po_line_count], [po_count])\", \"refs\": {\"fields\": [], \"metrics\": [\"po_line_count\", \"po_count\"]}, \"features\": [\"aggregate\", \"calculate\", \"countrows\", \"divide\", \"in_values\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"dòng / đơn mua\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Số dòng / đơn mua\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_mat_hang\", \"name\": \"Mặt hàng\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "on_time_receipt_rate",
+      "description": "Tỷ lệ dòng đơn mua nhận không trễ hạn",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"CALCULATE(DIVIDE(CALCULATE(COUNTROWS(fact_purchase_order_line), fact_purchase_order_line[is_received_on_time] = TRUE()), CALCULATE(COUNTROWS(fact_purchase_order_line), NOT ISBLANK(fact_purchase_order_line[last_receipt_date]))), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id]))) * 100\", \"refs\": {\"fields\": [\"fact_purchase_order_line.is_received_on_time\", \"fact_purchase_order_line.last_receipt_date\", \"dim_stock_item.stock_item_id\", \"bridge_stock_item_stock_group.stock_item_id\"], \"metrics\": []}, \"features\": [\"calculate\", \"countrows\", \"divide\", \"in_values\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"%\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Tỷ lệ nhận đúng hạn\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_dong_don_mua\", \"name\": \"Dòng đơn mua\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "ordered_outers",
+      "description": "Tổng số thùng đặt mua",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"CALCULATE(SUM(fact_purchase_order_line[ordered_outers]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))\", \"refs\": {\"fields\": [\"fact_purchase_order_line.ordered_outers\", \"dim_stock_item.stock_item_id\", \"bridge_stock_item_stock_group.stock_item_id\"], \"metrics\": []}, \"features\": [\"aggregate\", \"calculate\", \"in_values\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"thùng\", \"format\": null, \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Số thùng đặt mua\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_dong_don_mua\", \"name\": \"Dòng đơn mua\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "ordered_units_total",
+      "description": "Tổng số đơn vị đặt mua sau quy đổi",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"CALCULATE(SUM(fact_purchase_order_line[ordered_units]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))\", \"refs\": {\"fields\": [\"fact_purchase_order_line.ordered_units\", \"dim_stock_item.stock_item_id\", \"bridge_stock_item_stock_group.stock_item_id\"], \"metrics\": []}, \"features\": [\"aggregate\", \"calculate\", \"in_values\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"đơn vị hàng\", \"format\": \"number\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Tổng đơn vị đặt mua\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_dong_don_mua\", \"name\": \"Dòng đơn mua\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "outstanding_outers",
+      "description": "Số thùng đặt mà chưa nhận",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"CALCULATE(SUMX(fact_purchase_order_line, fact_purchase_order_line[ordered_outers] - fact_purchase_order_line[received_outers]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))\", \"refs\": {\"fields\": [\"fact_purchase_order_line.ordered_outers\", \"fact_purchase_order_line.received_outers\", \"dim_stock_item.stock_item_id\", \"bridge_stock_item_stock_group.stock_item_id\"], \"metrics\": []}, \"features\": [\"aggregate\", \"calculate\", \"in_values\", \"iterator\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"thùng\", \"format\": \"number\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Số thùng chưa nhận\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_dong_don_mua\", \"name\": \"Dòng đơn mua\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "po_count",
+      "description": "Số đơn mua hàng khác nhau",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"CALCULATE(DISTINCTCOUNT(fact_purchase_order_line[purchase_order_id]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))\", \"refs\": {\"fields\": [\"fact_purchase_order_line.purchase_order_id\", \"dim_stock_item.stock_item_id\", \"bridge_stock_item_stock_group.stock_item_id\"], \"metrics\": []}, \"features\": [\"aggregate\", \"calculate\", \"in_values\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"đơn mua\", \"format\": \"number\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Số đơn mua\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_dong_don_mua\", \"name\": \"Dòng đơn mua\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "po_fill_rate",
+      "description": "Số thùng đã nhận trên số thùng đặt",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"DIVIDE([received_outers], [ordered_outers]) * 100\", \"refs\": {\"fields\": [], \"metrics\": [\"received_outers\", \"ordered_outers\"]}, \"features\": [\"aggregate\", \"calculate\", \"divide\", \"in_values\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"%\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Tỷ lệ nhận hàng\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_dong_don_mua\", \"name\": \"Dòng đơn mua\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "po_line_count",
+      "description": "Số dòng mặt hàng trên các đơn mua",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"CALCULATE(COUNTROWS(fact_purchase_order_line), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))\", \"refs\": {\"fields\": [\"dim_stock_item.stock_item_id\", \"bridge_stock_item_stock_group.stock_item_id\"], \"metrics\": []}, \"features\": [\"calculate\", \"countrows\", \"in_values\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": \"\", \"unit\": \"dòng\", \"format\": \"number\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Số dòng đơn mua\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_mat_hang\", \"name\": \"Mặt hàng\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "received_outers",
+      "description": "Tổng số thùng đã nhận",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"CALCULATE(SUM(fact_purchase_order_line[received_outers]), KEEPFILTERS(dim_stock_item[stock_item_id] IN VALUES(bridge_stock_item_stock_group[stock_item_id])))\", \"refs\": {\"fields\": [\"fact_purchase_order_line.received_outers\", \"dim_stock_item.stock_item_id\", \"bridge_stock_item_stock_group.stock_item_id\"], \"metrics\": []}, \"features\": [\"aggregate\", \"calculate\", \"in_values\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"thùng\", \"format\": \"number\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Số thùng đã nhận\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_dong_don_mua\", \"name\": \"Dòng đơn mua\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "supplier_share",
+      "description": "Phần giá trị đặt mua của mỗi nhà cung cấp trên tổng",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"DIVIDE([expected_amount_ex_tax], CALCULATE([expected_amount_ex_tax], ALL(dim_supplier))) * 100\", \"refs\": {\"fields\": [], \"metrics\": [\"expected_amount_ex_tax\"]}, \"features\": [\"aggregate\", \"calculate\", \"divide\", \"in_values\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"%\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Tỷ trọng nhà cung cấp\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_dong_don_mua\", \"name\": \"Dòng đơn mua\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    }
+  ],
+  "custom_extensions": [
+    {
+      "vendor_name": "DMP_CORE",
+      "data": "{\"hierarchies\": [{\"name\": \"nha_cung_cap\", \"display_name\": \"Nhà cung cấp\", \"description\": \"Nhà cung cấp theo loại\", \"kind\": \"level\", \"codelist_ref\": null, \"levels\": [{\"name\": \"loai_ncc\", \"display_name\": \"Loại nhà cung cấp\", \"field_ref\": \"dim_supplier.supplier_category_id\", \"label_field_ref\": \"dim_supplier.supplier_category_name\", \"grain\": null, \"codelist_level\": null}, {\"name\": \"nha_cung_cap\", \"display_name\": \"Nhà cung cấp\", \"field_ref\": \"dim_stock_item.supplier_id\", \"label_field_ref\": \"dim_supplier.supplier_name\", \"grain\": null, \"codelist_level\": null}]}, {\"name\": \"san_pham\", \"display_name\": \"Sản phẩm\", \"description\": \"Sản phẩm theo nhà cung cấp\", \"kind\": \"level\", \"codelist_ref\": null, \"levels\": [{\"name\": \"nha_cung_cap\", \"display_name\": \"Nhà cung cấp\", \"field_ref\": \"dim_stock_item.supplier_id\", \"label_field_ref\": \"dim_stock_item.supplier_name\", \"grain\": null, \"codelist_level\": null}, {\"name\": \"mat_hang\", \"display_name\": \"Mặt hàng\", \"field_ref\": \"dim_stock_item.stock_item_id\", \"label_field_ref\": \"dim_stock_item.stock_item_name\", \"grain\": null, \"codelist_level\": null}]}, {\"name\": \"thoi_gian_date_key\", \"display_name\": \"Thời gian (date_key)\", \"description\": \"Năm → Quý → Tháng → Ngày trên cùng trục thời gian.\", \"kind\": \"level\", \"codelist_ref\": null, \"levels\": [{\"name\": \"nam\", \"display_name\": \"Năm\", \"field_ref\": \"dim_date.date_key\", \"label_field_ref\": null, \"grain\": \"year\", \"codelist_level\": null}, {\"name\": \"quy\", \"display_name\": \"Quý\", \"field_ref\": \"dim_date.date_key\", \"label_field_ref\": null, \"grain\": \"quarter\", \"codelist_level\": null}, {\"name\": \"thang\", \"display_name\": \"Tháng\", \"field_ref\": \"dim_date.date_key\", \"label_field_ref\": null, \"grain\": \"month\", \"codelist_level\": null}, {\"name\": \"ngay\", \"display_name\": \"Ngày\", \"field_ref\": \"dim_date.date_key\", \"label_field_ref\": null, \"grain\": \"day\", \"codelist_level\": null}]}], \"display_name\": \"Star Mua hàng\"}"
+    }
+  ]
+}

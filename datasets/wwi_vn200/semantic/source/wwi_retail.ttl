@@ -1,0 +1,1793 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dmp: <urn:dmp:vocab#> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:dmp:metric:star_congno.ap_invoiced_amount_inc_tax> a qb:MeasureProperty ;
+    rdfs:label "Phải trả phát sinh"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra> ;
+    dmp:code "star_congno.ap_invoiced_amount_inc_tax" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_congno.ap_open_balance> a qb:MeasureProperty ;
+    rdfs:label "Phải trả còn lại"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra> ;
+    dmp:code "star_congno.ap_open_balance" ;
+    dmp:origin "manual" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_congno.ap_payment_issued> a qb:MeasureProperty ;
+    rdfs:label "Tiền đã trả"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra> ;
+    dmp:code "star_congno.ap_payment_issued" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_congno.ap_purchase_amount_ex_tax> a qb:MeasureProperty ;
+    rdfs:label "Giá trị hóa đơn NCC (trước thuế)"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra> ;
+    dmp:code "star_congno.ap_purchase_amount_ex_tax" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_congno.ar_invoiced_amount> a qb:MeasureProperty ;
+    rdfs:label "Phải thu phát sinh"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> ;
+    dmp:code "star_congno.ar_invoiced_amount" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_congno.ar_net_movement> a qb:MeasureProperty ;
+    rdfs:label "Biến động phải thu ròng"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> ;
+    dmp:code "star_congno.ar_net_movement" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_congno.ar_open_balance> a qb:MeasureProperty ;
+    rdfs:label "Phải thu còn lại"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> ;
+    dmp:code "star_congno.ar_open_balance" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_congno.ar_payment_received> a qb:MeasureProperty ;
+    rdfs:label "Tiền đã thu"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> ;
+    dmp:code "star_congno.ar_payment_received" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_congno.collection_rate> a qb:MeasureProperty ;
+    rdfs:label "Tỷ lệ thu tiền"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> ;
+    dmp:code "star_congno.collection_rate" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_congno.overdue_balance> a qb:MeasureProperty ;
+    rdfs:label "Phải thu quá hạn"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> ;
+    dmp:code "star_congno.overdue_balance" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.active_customer_count> a qb:MeasureProperty ;
+    rdfs:label "Số khách có mua"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.active_customer_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.avg_promo_discount_rate> a qb:MeasureProperty ;
+    rdfs:label "Mức giảm bình quân của khuyến mãi"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_ban_khuyen_mai> ;
+    dmp:code "star_doanhthu.avg_promo_discount_rate" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.avg_selling_price> a qb:MeasureProperty ;
+    rdfs:label "Giá bán bình quân"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.avg_selling_price" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.cost_of_sales> a qb:MeasureProperty ;
+    rdfs:label "Giá vốn hàng bán"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.cost_of_sales" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.gross_margin> a qb:MeasureProperty ;
+    rdfs:label "Biên lợi nhuận gộp"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.gross_margin" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.gross_profit> a qb:MeasureProperty ;
+    rdfs:label "Lợi nhuận gộp"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.gross_profit" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.invoice_count> a qb:MeasureProperty ;
+    rdfs:label "Số hóa đơn"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.invoice_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.item_sold_count> a qb:MeasureProperty ;
+    rdfs:label "Số mặt hàng có bán"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.item_sold_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.nominal_discount> a qb:MeasureProperty ;
+    rdfs:label "Mức giảm khuyến mãi (danh nghĩa)"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_ban_khuyen_mai> ;
+    dmp:code "star_doanhthu.nominal_discount" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.promoted_revenue> a qb:MeasureProperty ;
+    rdfs:label "Doanh thu có khuyến mãi"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_ban_khuyen_mai> ;
+    dmp:code "star_doanhthu.promoted_revenue" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.promoted_revenue_share> a qb:MeasureProperty ;
+    rdfs:label "Tỷ trọng doanh thu có khuyến mãi"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_ban_khuyen_mai> ;
+    dmp:code "star_doanhthu.promoted_revenue_share" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.quantity_sold> a qb:MeasureProperty ;
+    rdfs:label "Số lượng bán"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.quantity_sold" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.revenue> a qb:MeasureProperty ;
+    rdfs:label "Doanh thu"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.revenue" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.revenue_bill_to> a qb:MeasureProperty ;
+    rdfs:label "Doanh thu theo khách nhận hóa đơn"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.revenue_bill_to" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.revenue_by_order_date> a qb:MeasureProperty ;
+    rdfs:label "Doanh thu của đơn đặt trong kỳ"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.revenue_by_order_date" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.revenue_inc_tax> a qb:MeasureProperty ;
+    rdfs:label "Doanh thu gồm thuế"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.revenue_inc_tax" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.revenue_mom> a qb:MeasureProperty ;
+    rdfs:label "Tăng trưởng doanh thu so tháng trước"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.revenue_mom" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.revenue_per_customer> a qb:MeasureProperty ;
+    rdfs:label "Doanh thu / khách"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.revenue_per_customer" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.revenue_per_invoice> a qb:MeasureProperty ;
+    rdfs:label "Doanh thu / hóa đơn"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.revenue_per_invoice" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.revenue_pm> a qb:MeasureProperty ;
+    rdfs:label "Doanh thu tháng trước"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.revenue_pm" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.revenue_py> a qb:MeasureProperty ;
+    rdfs:label "Doanh thu cùng kỳ năm trước"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.revenue_py" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.revenue_share> a qb:MeasureProperty ;
+    rdfs:label "Tỷ trọng doanh thu"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.revenue_share" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.revenue_yoy> a qb:MeasureProperty ;
+    rdfs:label "Tăng trưởng doanh thu so cùng kỳ"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.revenue_yoy" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.revenue_ytd> a qb:MeasureProperty ;
+    rdfs:label "Doanh thu lũy kế năm"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.revenue_ytd" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_doanhthu.tax_amount> a qb:MeasureProperty ;
+    rdfs:label "Thuế bán hàng"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    dmp:code "star_doanhthu.tax_amount" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_giaohang.attempt_count> a qb:MeasureProperty ;
+    rdfs:label "Số lần giao"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    dmp:code "star_giaohang.attempt_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_giaohang.attempts_per_shipment> a qb:MeasureProperty ;
+    rdfs:label "Số lần giao / hóa đơn"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    dmp:code "star_giaohang.attempts_per_shipment" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_giaohang.avg_ready_to_delivered_hours> a qb:MeasureProperty ;
+    rdfs:label "Thời gian giao bình quân"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    dmp:code "star_giaohang.avg_ready_to_delivered_hours" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_giaohang.delivered_count> a qb:MeasureProperty ;
+    rdfs:label "Số hóa đơn đã giao"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    dmp:code "star_giaohang.delivered_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_giaohang.delivered_with_status_count> a qb:MeasureProperty ;
+    rdfs:label "Số hóa đơn có ghi Delivered"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    dmp:code "star_giaohang.delivered_with_status_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_giaohang.delivered_within_1day_rate> a qb:MeasureProperty ;
+    rdfs:label "Tỷ lệ giao trong 1 ngày"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    dmp:code "star_giaohang.delivered_within_1day_rate" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_giaohang.delivery_success_rate> a qb:MeasureProperty ;
+    rdfs:label "Tỷ lệ giao thành công"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    dmp:code "star_giaohang.delivery_success_rate" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_giaohang.driver_attempt_count> a qb:MeasureProperty ;
+    rdfs:label "Số lần giao theo tài xế"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang> ;
+    dmp:code "star_giaohang.driver_attempt_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_giaohang.shipment_count> a qb:MeasureProperty ;
+    rdfs:label "Số lượt giao"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    dmp:code "star_giaohang.shipment_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_giaohang.status_recorded_rate> a qb:MeasureProperty ;
+    rdfs:label "Tỷ lệ có ghi trạng thái"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    dmp:code "star_giaohang.status_recorded_rate" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_kho.avg_daily_out> a qb:MeasureProperty ;
+    rdfs:label "Lượng xuất bình quân / ngày"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> ;
+    dmp:code "star_kho.avg_daily_out" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_kho.below_reorder_rate> a qb:MeasureProperty ;
+    rdfs:label "Tỷ lệ mặt hàng dưới mức đặt lại"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_ton_kho> ;
+    dmp:code "star_kho.below_reorder_rate" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_kho.items_below_reorder> a qb:MeasureProperty ;
+    rdfs:label "Số mặt hàng dưới mức đặt lại"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_ton_kho> ;
+    dmp:code "star_kho.items_below_reorder" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_kho.movement_count> a qb:MeasureProperty ;
+    rdfs:label "Số bút biến động"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    dmp:code "star_kho.movement_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_kho.net_movement> a qb:MeasureProperty ;
+    rdfs:label "Biến động ròng"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> ;
+    dmp:code "star_kho.net_movement" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_kho.quantity_in> a qb:MeasureProperty ;
+    rdfs:label "Tổng nhập kho"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> ;
+    dmp:code "star_kho.quantity_in" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_kho.quantity_on_hand> a qb:MeasureProperty ;
+    rdfs:label "Tồn kho"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_ton_kho> ;
+    dmp:code "star_kho.quantity_on_hand" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_kho.quantity_out> a qb:MeasureProperty ;
+    rdfs:label "Tổng xuất kho"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> ;
+    dmp:code "star_kho.quantity_out" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_kho.quantity_to_target> a qb:MeasureProperty ;
+    rdfs:label "Tổng số lượng cần bổ sung"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_ton_kho> ;
+    dmp:code "star_kho.quantity_to_target" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_kho.stock_value_at_cost> a qb:MeasureProperty ;
+    rdfs:label "Giá trị tồn kho"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_ton_kho> ;
+    dmp:code "star_kho.stock_value_at_cost" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_muahang.avg_po_value> a qb:MeasureProperty ;
+    rdfs:label "Giá trị đơn mua bình quân"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    dmp:code "star_muahang.avg_po_value" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_muahang.avg_receipt_lead_days> a qb:MeasureProperty ;
+    rdfs:label "Thời gian nhận hàng bình quân"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    dmp:code "star_muahang.avg_receipt_lead_days" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_muahang.expected_amount_ex_tax> a qb:MeasureProperty ;
+    rdfs:label "Giá trị đặt mua"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    dmp:code "star_muahang.expected_amount_ex_tax" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_muahang.lines_per_po> a qb:MeasureProperty ;
+    rdfs:label "Số dòng / đơn mua"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    dmp:code "star_muahang.lines_per_po" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_muahang.on_time_receipt_rate> a qb:MeasureProperty ;
+    rdfs:label "Tỷ lệ nhận đúng hạn"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    dmp:code "star_muahang.on_time_receipt_rate" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_muahang.ordered_outers> a qb:MeasureProperty ;
+    rdfs:label "Số thùng đặt mua"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    dmp:code "star_muahang.ordered_outers" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_muahang.ordered_units_total> a qb:MeasureProperty ;
+    rdfs:label "Tổng đơn vị đặt mua"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    dmp:code "star_muahang.ordered_units_total" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_muahang.outstanding_outers> a qb:MeasureProperty ;
+    rdfs:label "Số thùng chưa nhận"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    dmp:code "star_muahang.outstanding_outers" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_muahang.po_count> a qb:MeasureProperty ;
+    rdfs:label "Số đơn mua"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    dmp:code "star_muahang.po_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_muahang.po_fill_rate> a qb:MeasureProperty ;
+    rdfs:label "Tỷ lệ nhận hàng"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    dmp:code "star_muahang.po_fill_rate" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_muahang.po_line_count> a qb:MeasureProperty ;
+    rdfs:label "Số dòng đơn mua"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    dmp:code "star_muahang.po_line_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_muahang.received_outers> a qb:MeasureProperty ;
+    rdfs:label "Số thùng đã nhận"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    dmp:code "star_muahang.received_outers" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:star_muahang.supplier_share> a qb:MeasureProperty ;
+    rdfs:label "Tỷ trọng nhà cung cấp"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    dmp:code "star_muahang.supplier_share" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.aov> a qb:MeasureProperty ;
+    rdfs:label "Giá trị đơn trung bình"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    dmp:code "start_dathang.aov" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.avg_delay_days> a qb:MeasureProperty ;
+    rdfs:label "Chênh lệch ngày giao bình quân"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    dmp:code "start_dathang.avg_delay_days" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.backorder_rate> a qb:MeasureProperty ;
+    rdfs:label "Tỷ lệ đơn phải tách đơn bù"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    dmp:code "start_dathang.backorder_rate" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.backordered_order_count> a qb:MeasureProperty ;
+    rdfs:label "Số đơn phải tách đơn bù"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    dmp:code "start_dathang.backordered_order_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.invoiced_order_count> a qb:MeasureProperty ;
+    rdfs:label "Số đơn đã xuất hóa đơn"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    dmp:code "start_dathang.invoiced_order_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.invoiced_rate> a qb:MeasureProperty ;
+    rdfs:label "Tỷ lệ đơn đã xuất hóa đơn"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    dmp:code "start_dathang.invoiced_rate" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.lines_per_order> a qb:MeasureProperty ;
+    rdfs:label "Số dòng bình quân / đơn"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    dmp:code "start_dathang.lines_per_order" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.median_delay_days> a qb:MeasureProperty ;
+    rdfs:label "Chênh lệch ngày giao trung vị"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    dmp:code "start_dathang.median_delay_days" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.on_time_rate> a qb:MeasureProperty ;
+    rdfs:label "Tỷ lệ giao đúng hẹn"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    dmp:code "start_dathang.on_time_rate" ;
+    dmp:origin "manual" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.order_count> a qb:MeasureProperty ;
+    rdfs:label "Số đơn hàng"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    dmp:code "start_dathang.order_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.order_line_count> a qb:MeasureProperty ;
+    rdfs:label "Số dòng đơn"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    dmp:code "start_dathang.order_line_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.order_value_ex_tax> a qb:MeasureProperty ;
+    rdfs:label "Giá trị đơn (chưa thuế)"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    dmp:code "start_dathang.order_value_ex_tax" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.order_value_inc_tax> a qb:MeasureProperty ;
+    rdfs:label "Giá trị đơn (gồm thuế)"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    dmp:code "start_dathang.order_value_inc_tax" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.ordered_quantity> a qb:MeasureProperty ;
+    rdfs:label "Số lượng đặt"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_hang> ;
+    dmp:code "start_dathang.ordered_quantity" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.original_order_count> a qb:MeasureProperty ;
+    rdfs:label "Số đơn khách tự đặt"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    dmp:code "start_dathang.original_order_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.pick_fill_rate> a qb:MeasureProperty ;
+    rdfs:label "Tỷ lệ soạn đủ"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_hang> ;
+    dmp:code "start_dathang.pick_fill_rate" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.picked_quantity> a qb:MeasureProperty ;
+    rdfs:label "Số lượng đã soạn"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_hang> ;
+    dmp:code "start_dathang.picked_quantity" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.short_pick_line_rate> a qb:MeasureProperty ;
+    rdfs:label "Tỷ lệ dòng soạn thiếu"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_hang> ;
+    dmp:code "start_dathang.short_pick_line_rate" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:metric:start_dathang.short_picked_line_count> a qb:MeasureProperty ;
+    rdfs:label "Số dòng soạn thiếu"@vi ;
+    qb:concept <urn:dmp:ontology:wwi_retail/wwi_dong_don_hang> ;
+    dmp:code "start_dathang.short_picked_line_count" ;
+    dmp:origin "derived" ;
+    dmp:role "outcome" .
+
+<urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho.l%C3%A0_bi%E1%BA%BFn_%C4%91%E1%BB%99ng_c%E1%BB%A7a> a owl:ObjectProperty ;
+    rdfs:label "là biến động của"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_mat_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho.movement_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày biến động"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "movement_date" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho.nh%E1%BA%ADp_t%E1%BB%AB_nh%C3%A0_cung_c%E1%BA%A5p> a owl:ObjectProperty ;
+    rdfs:label "nhập từ nhà cung cấp"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_nha_cungcap> .
+
+<urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho.nh%E1%BA%ADp_theo_%C4%91%C6%A1n_mua> a owl:ObjectProperty ;
+    rdfs:label "nhập theo đơn mua"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_don_mua> .
+
+<urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho.quantity> a owl:DatatypeProperty ;
+    rdfs:label "Số lượng biến động"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "quantity" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho.quantity_in> a owl:DatatypeProperty ;
+    rdfs:label "Số lượng nhập"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "quantity_in" .
+
+<urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho.quantity_out> a owl:DatatypeProperty ;
+    rdfs:label "Số lượng xuất"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "quantity_out" .
+
+<urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho.transaction_type_name> a owl:DatatypeProperty ;
+    rdfs:label "Loại biến động"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> ;
+    rdfs:range xsd:string ;
+    dmp:code "transaction_type_name" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho.xu%E1%BA%A5t_cho_kh%C3%A1ch> a owl:ObjectProperty ;
+    rdfs:label "xuất cho khách"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_khach_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho.xu%E1%BA%A5t_theo_h%C3%B3a_%C4%91%C6%A1n> a owl:ObjectProperty ;
+    rdfs:label "xuất theo hóa đơn"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_hoa_don> .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu.finalization_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày chốt"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "finalization_date" .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu.ghi_cho_kh%C3%A1ch_nh%E1%BA%ADn_h%C3%B3a_%C4%91%C6%A1n> a owl:ObjectProperty ;
+    rdfs:label "ghi cho khách nhận hóa đơn"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_khach_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu.ghi_n%E1%BB%A3_cho_h%C3%B3a_%C4%91%C6%A1n> a owl:ObjectProperty ;
+    rdfs:label "ghi nợ cho hóa đơn"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_hoa_don> .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu.is_finalized> a owl:DatatypeProperty ;
+    rdfs:label "Đã chốt"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> ;
+    rdfs:range xsd:boolean ;
+    dmp:code "is_finalized" .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu.outstanding_balance> a owl:DatatypeProperty ;
+    rdfs:label "Số dư còn phải thu"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "outstanding_balance" .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu.transaction_amount> a owl:DatatypeProperty ;
+    rdfs:label "Số tiền giao dịch"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "transaction_amount" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu.transaction_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày giao dịch"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "transaction_date" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu.transaction_type_name> a owl:DatatypeProperty ;
+    rdfs:label "Loại giao dịch"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> ;
+    rdfs:range xsd:string ;
+    dmp:code "transaction_type_name" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra.ghi_cho_NCC> a owl:ObjectProperty ;
+    rdfs:label "ghi cho NCC"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_nha_cungcap> .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra.ghi_n%E1%BB%A3_cho_%C4%91%C6%A1n_mua> a owl:ObjectProperty ;
+    rdfs:label "ghi nợ cho đơn mua"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_don_mua> .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra.is_finalized> a owl:DatatypeProperty ;
+    rdfs:label "Đã chốt"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra> ;
+    rdfs:range xsd:boolean ;
+    dmp:code "is_finalized" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra.outstanding_balance> a owl:DatatypeProperty ;
+    rdfs:label "Số dư còn phải trả"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "outstanding_balance" .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra.transaction_amount> a owl:DatatypeProperty ;
+    rdfs:label "Số tiền bút toán"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "transaction_amount" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra.transaction_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày bút toán"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "transaction_date" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra.transaction_type_name> a owl:DatatypeProperty ;
+    rdfs:label "Loại bút toán"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra> ;
+    rdfs:range xsd:string ;
+    dmp:code "transaction_type_name" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_hang.%C4%91%C6%B0%E1%BB%A3c_%C4%91%E1%BA%B7t_b%E1%BB%9Fi> a owl:ObjectProperty ;
+    rdfs:label "được đặt bởi"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_khach_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_hang.%C4%91%C6%B0%E1%BB%A3c_so%E1%BA%A1n_b%E1%BB%9Fi> a owl:ObjectProperty ;
+    rdfs:label "được soạn bởi"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_nhan_vien> .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_hang.allows_backorder> a owl:DatatypeProperty ;
+    rdfs:label "Cho phép đặt hàng bù"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    rdfs:range xsd:boolean ;
+    dmp:code "allows_backorder" .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_hang.c%C3%B3_ng%C6%B0%E1%BB%9Di_li%C3%AAn_h%E1%BB%87> a owl:ObjectProperty ;
+    rdfs:label "có người liên hệ"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_nguoi> .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_hang.customer_po_number> a owl:DatatypeProperty ;
+    rdfs:label "Số PO của khách"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "customer_po_number" .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_hang.delivery_delay_days> a owl:DatatypeProperty ;
+    rdfs:label "Số ngày giao trễ"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "delivery_delay_days" .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_hang.do_%E2%80%A6_ph%E1%BB%A5_tr%C3%A1ch> a owl:ObjectProperty ;
+    rdfs:label "do … phụ trách"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_nhan_vien_ban_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_hang.expected_delivery_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày giao dự kiến"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "expected_delivery_date" .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_hang.has_backorder> a owl:DatatypeProperty ;
+    rdfs:label "Có đơn hàng bù"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    rdfs:range xsd:boolean ;
+    dmp:code "has_backorder" .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_hang.is_backorder_order> a owl:DatatypeProperty ;
+    rdfs:label "Là đơn hàng bù"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    rdfs:range xsd:boolean ;
+    dmp:code "is_backorder_order" .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_hang.order_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày đặt hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "order_date" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_hang.order_value_ex_tax> a owl:DatatypeProperty ;
+    rdfs:label "Giá trị đơn trước thuế"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "order_value_ex_tax" .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_mua.expected_delivery_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày giao dự kiến"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_mua> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "expected_delivery_date" .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_mua.is_order_finalized> a owl:DatatypeProperty ;
+    rdfs:label "Đơn đã chốt"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_mua> ;
+    rdfs:range xsd:boolean ;
+    dmp:code "is_order_finalized" .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_mua.order_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày đặt hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_mua> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "order_date" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_mua.supplier_reference> a owl:DatatypeProperty ;
+    rdfs:label "Mã tham chiếu nhà cung cấp"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_don_mua> ;
+    rdfs:range xsd:string ;
+    dmp:code "supplier_reference" .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_ban_khuyen_mai.h%C6%B0%E1%BB%9Fng_ch%C6%B0%C6%A1ng_tr%C3%ACnh> a owl:ObjectProperty ;
+    rdfs:label "hưởng chương trình"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_ban_khuyen_mai> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_khuyen_mai> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_ban_khuyen_mai.nominal_discount> a owl:DatatypeProperty ;
+    rdfs:label "Chiết khấu danh nghĩa"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_ban_khuyen_mai> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "nominal_discount" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_hang.%C4%91%E1%BA%B7t_m%E1%BA%B7t_h%C3%A0ng> a owl:ObjectProperty ;
+    rdfs:label "đặt mặt hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_hang> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_mat_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_hang.is_short_picked> a owl:DatatypeProperty ;
+    rdfs:label "Cờ giao thiếu"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_hang> ;
+    rdfs:range xsd:boolean ;
+    dmp:code "is_short_picked" .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_hang.line_amount_ex_tax> a owl:DatatypeProperty ;
+    rdfs:label "Thành tiền trước thuế"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "line_amount_ex_tax" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_hang.order_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày đặt hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_hang> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "order_date" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_hang.picked_quantity> a owl:DatatypeProperty ;
+    rdfs:label "Số lượng đã soạn"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "picked_quantity" .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_hang.quantity> a owl:DatatypeProperty ;
+    rdfs:label "Số lượng đặt"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "quantity" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_hang.thu%E1%BB%99c_%C4%91%C6%A1n> a owl:ObjectProperty ;
+    rdfs:label "thuộc đơn"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_hang> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_don_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_hang.unit_price> a owl:DatatypeProperty ;
+    rdfs:label "Đơn giá"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "unit_price" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_mua.%C4%91%E1%BA%B7t_mua_t%E1%BB%AB> a owl:ObjectProperty ;
+    rdfs:label "đặt mua từ"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_nha_cungcap> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_mua.expected_amount_ex_tax> a owl:DatatypeProperty ;
+    rdfs:label "Thành tiền dự kiến (trước thuế)"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "expected_amount_ex_tax" .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_mua.expected_unit_price_per_outer> a owl:DatatypeProperty ;
+    rdfs:label "Đơn giá dự kiến mỗi thùng (trước thuế)"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "expected_unit_price_per_outer" .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_mua.last_receipt_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày nhận hàng gần nhất"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "last_receipt_date" .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_mua.mua_m%E1%BA%B7t_h%C3%A0ng> a owl:ObjectProperty ;
+    rdfs:label "mua mặt hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_mat_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_mua.order_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày đặt đơn mua"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "order_date" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_mua.ordered_outers> a owl:DatatypeProperty ;
+    rdfs:label "Số thùng đặt"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "ordered_outers" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_mua.received_outers> a owl:DatatypeProperty ;
+    rdfs:label "Số thùng đã nhận"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "received_outers" .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_mua.thu%E1%BB%99c_%C4%91%C6%A1n_mua> a owl:ObjectProperty ;
+    rdfs:label "thuộc đơn mua"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_don_mua> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don.%C4%91%C6%B0%E1%BB%A3c_%C4%91%C3%B3ng_g%C3%B3i_b%E1%BB%9Fi> a owl:ObjectProperty ;
+    rdfs:label "được đóng gói bởi"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_nhan_vien> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don.b%C3%A1n_m%E1%BA%B7t_h%C3%A0ng> a owl:ObjectProperty ;
+    rdfs:label "bán mặt hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_mat_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don.cost_of_sales> a owl:DatatypeProperty ;
+    rdfs:label "Giá vốn hàng bán"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "cost_of_sales" .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don.do_%E2%80%A6_b%C3%A1n> a owl:ObjectProperty ;
+    rdfs:label "do … bán"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_nhan_vien_ban_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don.g%E1%BB%ADi_h%C3%B3a_%C4%91%C6%A1n_cho_kh%C3%A1ch_tr%E1%BA%A3_ti%E1%BB%81n> a owl:ObjectProperty ;
+    rdfs:label "gửi hóa đơn cho khách trả tiền"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_khach_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don.gross_profit> a owl:DatatypeProperty ;
+    rdfs:label "Lợi nhuận gộp"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "gross_profit" .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don.invoice_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày hóa đơn"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "invoice_date" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don.quantity> a owl:DatatypeProperty ;
+    rdfs:label "Số lượng xuất"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "quantity" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don.revenue_ex_tax> a owl:DatatypeProperty ;
+    rdfs:label "Doanh thu trước thuế"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "revenue_ex_tax" .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don.revenue_inc_tax> a owl:DatatypeProperty ;
+    rdfs:label "Doanh thu gồm thuế"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "revenue_inc_tax" .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don.tax_amount> a owl:DatatypeProperty ;
+    rdfs:label "Tiền thuế"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "tax_amount" .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don.tax_rate_pct> a owl:DatatypeProperty ;
+    rdfs:label "Thuế suất (%)"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "tax_rate_pct" .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don.thu%E1%BB%99c_h%C3%B3a_%C4%91%C6%A1n> a owl:ObjectProperty ;
+    rdfs:label "thuộc hóa đơn"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_hoa_don> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don.unit_price> a owl:DatatypeProperty ;
+    rdfs:label "Đơn giá"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "unit_price" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_hoa_don.attempt_count> a owl:DatatypeProperty ;
+    rdfs:label "Số lần giao"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "attempt_count" .
+
+<urn:dmp:ontology:wwi_retail/wwi_hoa_don.confirmed_delivery_at> a owl:DatatypeProperty ;
+    rdfs:label "Thời điểm xác nhận giao hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "confirmed_delivery_at" .
+
+<urn:dmp:ontology:wwi_retail/wwi_hoa_don.delivery_run> a owl:DatatypeProperty ;
+    rdfs:label "Chuyến giao"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    rdfs:range xsd:string ;
+    dmp:code "delivery_run" .
+
+<urn:dmp:ontology:wwi_retail/wwi_hoa_don.invoice_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày hóa đơn"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "invoice_date" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_hoa_don.is_credit_note> a owl:DatatypeProperty ;
+    rdfs:label "Là hóa đơn điều chỉnh"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    rdfs:range xsd:boolean ;
+    dmp:code "is_credit_note" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_hoa_don.is_delivered> a owl:DatatypeProperty ;
+    rdfs:label "Đã giao hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    rdfs:range xsd:boolean ;
+    dmp:code "is_delivered" .
+
+<urn:dmp:ontology:wwi_retail/wwi_hoa_don.xu%E1%BA%A5t_cho_%C4%91%C6%A1n> a owl:ObjectProperty ;
+    rdfs:label "xuất cho đơn"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_don_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_hoa_don.xu%E1%BA%A5t_cho_kh%C3%A1ch_mua> a owl:ObjectProperty ;
+    rdfs:label "xuất cho khách mua"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_hoa_don> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_khach_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_khach_hang.account_opened_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày mở tài khoản"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khach_hang> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "account_opened_date" .
+
+<urn:dmp:ontology:wwi_retail/wwi_khach_hang.bill_to_customer_name> a owl:DatatypeProperty ;
+    rdfs:label "Khách nhận hóa đơn"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khach_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "bill_to_customer_name" .
+
+<urn:dmp:ontology:wwi_retail/wwi_khach_hang.buying_group_name> a owl:DatatypeProperty ;
+    rdfs:label "Nhóm mua"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khach_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "buying_group_name" .
+
+<urn:dmp:ontology:wwi_retail/wwi_khach_hang.credit_limit> a owl:DatatypeProperty ;
+    rdfs:label "Hạn mức tín dụng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khach_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "credit_limit" .
+
+<urn:dmp:ontology:wwi_retail/wwi_khach_hang.customer_category_name> a owl:DatatypeProperty ;
+    rdfs:label "Loại khách hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khach_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "customer_category_name" .
+
+<urn:dmp:ontology:wwi_retail/wwi_khach_hang.customer_name> a owl:DatatypeProperty ;
+    rdfs:label "Tên khách hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khach_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "customer_name" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_khach_hang.delivery_state_province> a owl:DatatypeProperty ;
+    rdfs:label "Bang/tỉnh giao hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khach_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "delivery_state_province" .
+
+<urn:dmp:ontology:wwi_retail/wwi_khach_hang.giao_h%C3%A0ng_t%E1%BA%A1i> a owl:ObjectProperty ;
+    rdfs:label "giao hàng tại"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khach_hang> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_thanh_pho> .
+
+<urn:dmp:ontology:wwi_retail/wwi_khach_hang.is_head_office> a owl:DatatypeProperty ;
+    rdfs:label "Là trụ sở"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khach_hang> ;
+    rdfs:range xsd:boolean ;
+    dmp:code "is_head_office" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_khach_hang.is_on_credit_hold> a owl:DatatypeProperty ;
+    rdfs:label "Đang tạm dừng bán chịu"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khach_hang> ;
+    rdfs:range xsd:boolean ;
+    dmp:code "is_on_credit_hold" .
+
+<urn:dmp:ontology:wwi_retail/wwi_khach_hang.payment_days> a owl:DatatypeProperty ;
+    rdfs:label "Số ngày trả chậm"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khach_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "payment_days" .
+
+<urn:dmp:ontology:wwi_retail/wwi_khach_hang.standard_discount_pct> a owl:DatatypeProperty ;
+    rdfs:label "Chiết khấu chuẩn (%)"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khach_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "standard_discount_pct" .
+
+<urn:dmp:ontology:wwi_retail/wwi_khuyen_mai.buying_group_name> a owl:DatatypeProperty ;
+    rdfs:label "Nhóm mua"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khuyen_mai> ;
+    rdfs:range xsd:string ;
+    dmp:code "buying_group_name" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_khuyen_mai.deal_description> a owl:DatatypeProperty ;
+    rdfs:label "Mô tả khuyến mãi"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khuyen_mai> ;
+    rdfs:range xsd:string ;
+    dmp:code "deal_description" .
+
+<urn:dmp:ontology:wwi_retail/wwi_khuyen_mai.discount_pct> a owl:DatatypeProperty ;
+    rdfs:label "Tỷ lệ giảm giá"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khuyen_mai> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "discount_pct" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_khuyen_mai.end_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày kết thúc"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khuyen_mai> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "end_date" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_khuyen_mai.start_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày bắt đầu"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khuyen_mai> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "start_date" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_khuyen_mai.stock_group_name> a owl:DatatypeProperty ;
+    rdfs:label "Nhóm hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_khuyen_mai> ;
+    rdfs:range xsd:string ;
+    dmp:code "stock_group_name" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang.con_note> a owl:DatatypeProperty ;
+    rdfs:label "Ghi chú liên hệ"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "con_note" .
+
+<urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang.do_t%C3%A0i_x%E1%BA%BF> a owl:ObjectProperty ;
+    rdfs:label "do tài xế"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_nhan_vien> .
+
+<urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang.event_at> a owl:DatatypeProperty ;
+    rdfs:label "Thời điểm sự kiện"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "event_at" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang.event_name> a owl:DatatypeProperty ;
+    rdfs:label "Tên sự kiện"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "event_name" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang.event_seq> a owl:DatatypeProperty ;
+    rdfs:label "Thứ tự sự kiện"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "event_seq" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang.giao_cho_h%C3%B3a_%C4%91%C6%A1n> a owl:ObjectProperty ;
+    rdfs:label "giao cho hóa đơn"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_hoa_don> .
+
+<urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang.latitude> a owl:DatatypeProperty ;
+    rdfs:label "Vĩ độ"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "latitude" .
+
+<urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang.longitude> a owl:DatatypeProperty ;
+    rdfs:label "Kinh độ"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "longitude" .
+
+<urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang.status> a owl:DatatypeProperty ;
+    rdfs:label "Trạng thái sự kiện"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "status" .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.brand> a owl:DatatypeProperty ;
+    rdfs:label "Thương hiệu"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "brand" .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.color_name> a owl:DatatypeProperty ;
+    rdfs:label "Màu sắc"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "color_name" .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.country_of_manufacture> a owl:DatatypeProperty ;
+    rdfs:label "Quốc gia sản xuất"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "country_of_manufacture" .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.do_NCC_ch%C3%ADnh_cung_c%E1%BA%A5p> a owl:ObjectProperty ;
+    rdfs:label "do NCC chính cung cấp"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_nha_cungcap> .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.is_chiller_stock> a owl:DatatypeProperty ;
+    rdfs:label "Hàng kho lạnh"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range xsd:boolean ;
+    dmp:code "is_chiller_stock" .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.lead_time_days> a owl:DatatypeProperty ;
+    rdfs:label "Thời gian cung ứng (ngày)"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "lead_time_days" .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.quantity_per_outer> a owl:DatatypeProperty ;
+    rdfs:label "Số đơn vị mỗi thùng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "quantity_per_outer" .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.recommended_retail_price> a owl:DatatypeProperty ;
+    rdfs:label "Giá bán lẻ đề xuất (gồm thuế)"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "recommended_retail_price" .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.size> a owl:DatatypeProperty ;
+    rdfs:label "Cỡ"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "size" .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.stock_item_name> a owl:DatatypeProperty ;
+    rdfs:label "Tên mặt hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "stock_item_name" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.supplier_name> a owl:DatatypeProperty ;
+    rdfs:label "Tên nhà cung cấp"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "supplier_name" .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.tags> a owl:DatatypeProperty ;
+    rdfs:label "Nhãn phân loại"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "tags" .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.tax_rate_pct> a owl:DatatypeProperty ;
+    rdfs:label "Thuế suất (%)"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "tax_rate_pct" .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.thu%E1%BB%99c_nh%C3%B3m> a owl:ObjectProperty ;
+    rdfs:label "thuộc nhóm"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_nhom_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.typical_weight_per_unit> a owl:DatatypeProperty ;
+    rdfs:label "Trọng lượng đơn vị (kg)"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "typical_weight_per_unit" .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang.unit_price> a owl:DatatypeProperty ;
+    rdfs:label "Giá bán (trước thuế)"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_mat_hang> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "unit_price" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_nguoi.email_address> a owl:DatatypeProperty ;
+    rdfs:label "Địa chỉ email"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_nguoi> ;
+    rdfs:range xsd:string ;
+    dpv:hasPersonalDataCategory dpv:PersonalData ;
+    dmp:code "email_address" .
+
+<urn:dmp:ontology:wwi_retail/wwi_nguoi.full_name> a owl:DatatypeProperty ;
+    rdfs:label "Họ và tên"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_nguoi> ;
+    rdfs:range xsd:string ;
+    dpv:hasPersonalDataCategory dpv:PersonalData ;
+    dmp:code "full_name" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_nguoi.phone_number> a owl:DatatypeProperty ;
+    rdfs:label "Số điện thoại"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_nguoi> ;
+    rdfs:range xsd:string ;
+    dpv:hasPersonalDataCategory dpv:PersonalData ;
+    dmp:code "phone_number" .
+
+<urn:dmp:ontology:wwi_retail/wwi_nha_cung_cap> a owl:Class ;
+    rdfs:label "Nhà cung cấp1"@vi ;
+    dcterms:description "Supplier. Từ đồng nghĩa: NCC, nhà cung ứng, vendor."@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    rdfs:subClassOf <urn:dmp:ontology:core/organization> ;
+    skos:definition "ddddd"@vi ;
+    skos:prefLabel "Nhà cung cấp1"@vi ;
+    dmp:code "wwi_nha_cung_cap" ;
+    dmp:status "deprecated" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_nha_cungcap.delivery_city> a owl:DatatypeProperty ;
+    rdfs:label "Thành phố giao hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_nha_cungcap> ;
+    rdfs:range xsd:string ;
+    dmp:code "delivery_city" .
+
+<urn:dmp:ontology:wwi_retail/wwi_nha_cungcap.delivery_country> a owl:DatatypeProperty ;
+    rdfs:label "Quốc gia giao hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_nha_cungcap> ;
+    rdfs:range xsd:string ;
+    dmp:code "delivery_country" .
+
+<urn:dmp:ontology:wwi_retail/wwi_nha_cungcap.payment_days> a owl:DatatypeProperty ;
+    rdfs:label "Số ngày thanh toán"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_nha_cungcap> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "payment_days" .
+
+<urn:dmp:ontology:wwi_retail/wwi_nha_cungcap.supplier_category_name> a owl:DatatypeProperty ;
+    rdfs:label "Loại nhà cung cấp"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_nha_cungcap> ;
+    rdfs:range xsd:string ;
+    dmp:code "supplier_category_name" .
+
+<urn:dmp:ontology:wwi_retail/wwi_nha_cungcap.supplier_name> a owl:DatatypeProperty ;
+    rdfs:label "Tên nhà cung cấp"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_nha_cungcap> ;
+    rdfs:range xsd:string ;
+    dmp:code "supplier_name" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_nhan_vien.commission_rate_pct> a owl:DatatypeProperty ;
+    rdfs:label "Tỷ lệ hoa hồng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_nhan_vien> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "commission_rate_pct" .
+
+<urn:dmp:ontology:wwi_retail/wwi_nhan_vien.hire_date> a owl:DatatypeProperty ;
+    rdfs:label "Ngày vào làm"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_nhan_vien> ;
+    rdfs:range xsd:dateTime ;
+    dmp:code "hire_date" .
+
+<urn:dmp:ontology:wwi_retail/wwi_nhan_vien.job_title> a owl:DatatypeProperty ;
+    rdfs:label "Chức danh"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_nhan_vien> ;
+    rdfs:range xsd:string ;
+    dmp:code "job_title" .
+
+<urn:dmp:ontology:wwi_retail/wwi_nhan_vien.primary_sales_territory> a owl:DatatypeProperty ;
+    rdfs:label "Vùng bán hàng chính"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_nhan_vien> ;
+    rdfs:range xsd:string ;
+    dmp:code "primary_sales_territory" .
+
+<urn:dmp:ontology:wwi_retail/wwi_nhom_hang.stock_group_name> a owl:DatatypeProperty ;
+    rdfs:label "Tên nhóm hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_nhom_hang> ;
+    rdfs:range xsd:string ;
+    dmp:code "stock_group_name" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_thanh_pho.city_name> a owl:DatatypeProperty ;
+    rdfs:label "Tên thành phố"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_thanh_pho> ;
+    rdfs:range xsd:string ;
+    dmp:code "city_name" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_thanh_pho.city_population> a owl:DatatypeProperty ;
+    rdfs:label "Dân số thành phố"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_thanh_pho> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "city_population" .
+
+<urn:dmp:ontology:wwi_retail/wwi_thanh_pho.country_name> a owl:DatatypeProperty ;
+    rdfs:label "Tên quốc gia"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_thanh_pho> ;
+    rdfs:range xsd:string ;
+    dmp:code "country_name" .
+
+<urn:dmp:ontology:wwi_retail/wwi_thanh_pho.latitude> a owl:DatatypeProperty ;
+    rdfs:label "Vĩ độ"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_thanh_pho> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "latitude" .
+
+<urn:dmp:ontology:wwi_retail/wwi_thanh_pho.longitude> a owl:DatatypeProperty ;
+    rdfs:label "Kinh độ"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_thanh_pho> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "longitude" .
+
+<urn:dmp:ontology:wwi_retail/wwi_thanh_pho.sales_territory> a owl:DatatypeProperty ;
+    rdfs:label "Vùng bán hàng"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_thanh_pho> ;
+    rdfs:range xsd:string ;
+    dmp:code "sales_territory" .
+
+<urn:dmp:ontology:wwi_retail/wwi_thanh_pho.state_province_code> a owl:DatatypeProperty ;
+    rdfs:label "Mã bang/tỉnh"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_thanh_pho> ;
+    rdfs:range xsd:string ;
+    dmp:code "state_province_code" .
+
+<urn:dmp:ontology:wwi_retail/wwi_thanh_pho.state_province_name> a owl:DatatypeProperty ;
+    rdfs:label "Tên bang/tỉnh"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_thanh_pho> ;
+    rdfs:range xsd:string ;
+    dmp:code "state_province_name" .
+
+<urn:dmp:ontology:wwi_retail/wwi_ton_kho.bin_location> a owl:DatatypeProperty ;
+    rdfs:label "Vị trí kệ"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_ton_kho> ;
+    rdfs:range xsd:string ;
+    dmp:code "bin_location" .
+
+<urn:dmp:ontology:wwi_retail/wwi_ton_kho.is_below_reorder_level> a owl:DatatypeProperty ;
+    rdfs:label "Dưới mức đặt lại"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_ton_kho> ;
+    rdfs:range xsd:boolean ;
+    dmp:code "is_below_reorder_level" .
+
+<urn:dmp:ontology:wwi_retail/wwi_ton_kho.l%C3%A0_t%E1%BB%93n_c%E1%BB%A7a> a owl:ObjectProperty ;
+    rdfs:label "là tồn của"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_ton_kho> ;
+    rdfs:range <urn:dmp:ontology:wwi_retail/wwi_mat_hang> .
+
+<urn:dmp:ontology:wwi_retail/wwi_ton_kho.last_cost_price> a owl:DatatypeProperty ;
+    rdfs:label "Giá vốn gần nhất"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_ton_kho> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "last_cost_price" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_ton_kho.quantity_on_hand> a owl:DatatypeProperty ;
+    rdfs:label "Số lượng tồn"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_ton_kho> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "quantity_on_hand" ;
+    dmp:required true .
+
+<urn:dmp:ontology:wwi_retail/wwi_ton_kho.reorder_level> a owl:DatatypeProperty ;
+    rdfs:label "Mức đặt lại"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_ton_kho> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "reorder_level" .
+
+<urn:dmp:ontology:wwi_retail/wwi_ton_kho.stock_value_at_cost> a owl:DatatypeProperty ;
+    rdfs:label "Giá trị tồn theo giá vốn"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_ton_kho> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "stock_value_at_cost" .
+
+<urn:dmp:ontology:wwi_retail/wwi_ton_kho.target_stock_level> a owl:DatatypeProperty ;
+    rdfs:label "Mức tồn mục tiêu"@vi ;
+    rdfs:domain <urn:dmp:ontology:wwi_retail/wwi_ton_kho> ;
+    rdfs:range xsd:decimal ;
+    dmp:code "target_stock_level" .
+
+<urn:dmp:ontology:core/individual> a owl:Class ;
+    rdfs:label "Cá nhân"@vi .
+
+<urn:dmp:ontology:wwi_retail/wwi_nhan_vien_ban_hang> a owl:Class ;
+    rdfs:label "Nhân viên bán hàng	"@vi ;
+    dcterms:description "Salesperson. Từ đồng nghĩa: NV bán hàng, sales, người bán. "@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    rdfs:subClassOf <urn:dmp:ontology:wwi_retail/wwi_nhan_vien> ;
+    skos:definition "Nhân viên được giao phụ trách bán, ghi trên đơn đặt hàng và dòng hóa đơn. Không gồm nhân viên chỉ soạn hàng, đóng gói hoặc giao hàng."@vi ;
+    skos:prefLabel "Nhân viên bán hàng	"@vi ;
+    dmp:code "wwi_nhan_vien_ban_hang" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_nhom_hang> a owl:Class ;
+    rdfs:label "Nhóm hàng	"@vi ;
+    dcterms:description "Stock group. Từ đồng nghĩa: nhóm hàng, ngành hàng, danh mục hàng. "@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Nhóm phân loại mặt hàng theo ngành hàng do WWI đặt. Mỗi bản ghi là một nhóm. Không gồm nhóm mua của khách, loại NCC; không có nhóm cha, nên không phải cây phân cấp."@vi ;
+    skos:prefLabel "Nhóm hàng	"@vi ;
+    dmp:code "wwi_nhom_hang" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:core/organization> a owl:Class ;
+    rdfs:label "Tổ chức"@vi .
+
+<urn:dmp:ontology:wwi_retail/wwi_nguoi> a owl:Class ;
+    rdfs:label "Người"@vi ;
+    dcterms:description "Person. Từ đồng nghĩa: người, cá nhân, người liên hệ."@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    rdfs:subClassOf <urn:dmp:ontology:core/individual> ;
+    skos:definition "Cá nhân có tên trong hệ thống WWI. Gồm nhân viên WWI và người liên hệ (chính, phụ) của khách hàng, NCC. Không gồm khách hàng, NCC (là Tổ chức), kể cả khách mang tên người."@vi ;
+    skos:prefLabel "Người"@vi ;
+    dmp:code "wwi_nguoi" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_ban_khuyen_mai> a owl:Class ;
+    rdfs:label "Dòng bán có khuyến mãi	"@vi ;
+    dcterms:description "Promoted sale. Từ đồng nghĩa: dòng khuyến mãi, bán có deal. "@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    rdfs:subClassOf <urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> ;
+    skos:definition "Dòng hóa đơn thỏa điều kiện của một chương trình khuyến mãi: khách thuộc nhóm mua, mặt hàng thuộc nhóm hàng và ngày hóa đơn trong thời gian hiệu lực của chương trình. Không gồm dòng chỉ hưởng chiết khấu chuẩn của khách."@vi ;
+    skos:prefLabel "Dòng bán có khuyến mãi	"@vi ;
+    dmp:code "wwi_dong_ban_khuyen_mai" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_mua> a owl:Class ;
+    rdfs:label "Đơn mua	"@vi ;
+    dcterms:description "Purchase order. Từ đồng nghĩa: đơn mua hàng, PO, đơn đặt NCC. "@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Đơn WWI đặt hàng của một nhà cung cấp. Mỗi bản ghi là một đơn mua. Không gồm các dòng đơn mua (là Dòng đơn mua), hóa đơn của NCC (là Bút toán phải trả), lần nhập kho (là Biến động kho)."@vi ;
+    skos:prefLabel "Đơn mua	"@vi ;
+    dmp:code "wwi_don_mua" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_khuyen_mai> a owl:Class ;
+    rdfs:label "Chương trình khuyến mãi	"@vi ;
+    dcterms:description "Special deal. Từ đồng nghĩa: khuyến mãi, deal, ưu đãi. "@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Chương trình giảm giá WWI áp cho một nhóm mua của khách trên một nhóm hàng, trong một khoảng ngày. Không gồm chiết khấu chuẩn của khách; các dòng bán được hưởng (là Dòng bán có khuyến mãi)."@vi ;
+    skos:prefLabel "Chương trình khuyến mãi	"@vi ;
+    dmp:code "wwi_khuyen_mai" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_nhan_vien> a owl:Class ;
+    rdfs:label "Nhân viên	"@vi ;
+    dcterms:description "Employee. Từ đồng nghĩa: nhân viên, NV, người soạn hàng, người đóng gói."@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    rdfs:subClassOf <urn:dmp:ontology:wwi_retail/wwi_nguoi> ;
+    skos:definition "Người làm việc cho WWI. Gồm nhân viên ở mọi vai: bán hàng, soạn hàng, đóng gói, giao hàng, quản lý. Không gồm người liên hệ của khách, NCC."@vi ;
+    skos:prefLabel "Nhân viên	"@vi ;
+    dmp:code "wwi_nhan_vien" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_nha_cungcap> a owl:Class ;
+    rdfs:label "Nhà cung cấp	"@vi ;
+    dcterms:description "Supplier. Từ đồng nghĩa: NCC, nhà cung ứng, vendor."@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    rdfs:subClassOf <urn:dmp:ontology:core/organization> ;
+    skos:definition "Tổ chức bán hàng hóa hoặc dịch vụ cho WWI. Mỗi bản ghi là một nhà cung cấp. Gồm NCC hàng hóa và NCC dịch vụ (vận chuyển, bảo hiểm, ngân hàng, marketing, xuất bản). Không gồm hãng sản xuất, nhãn hàng (là thuộc tính brand, country_of_manufacture của Mặt hàng); người liên hệ của NCC (là Người)."@vi ;
+    skos:prefLabel "Nhà cung cấp	"@vi ;
+    dmp:code "wwi_nha_cungcap" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_thanh_pho> a owl:Class ;
+    rdfs:label "Thành phố"@vi ;
+    dcterms:description "City. Từ đồng nghĩa: thành phố, nơi giao, địa bàn. Không gắn danh mục hành chính Việt Nam."@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Thành phố, thị trấn trong danh mục địa lý của WWI, dùng làm nơi giao hàng của khách. Mỗi bản ghi là một thành phố, kèm bang, vùng bán hàng, quốc gia, tọa độ, dân số. Không gồm bang, vùng, quốc gia như khái niệm riêng (là thuộc tính); địa chỉ cụ thể của khách."@vi ;
+    skos:prefLabel "Thành phố"@vi ;
+    dmp:code "wwi_thanh_pho" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_lan_giao_hang> a owl:Class ;
+    rdfs:label "Lần giao hàng"@vi ;
+    dcterms:description "Delivery event. Từ đồng nghĩa: lần giao, sự kiện giao, chuyến giao."@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Một sự kiện trong hành trình giao của một hóa đơn: «chuẩn bị hàng» (Ready for collection) hoặc một lần tài xế giao (DeliveryAttempt). Mỗi bản ghi là một sự kiện. Không gồm thông tin hóa đơn (là Hóa đơn), kết luận đã giao hay chưa của cả hóa đơn (là cờ is_delivered của Hóa đơn)."@vi ;
+    skos:prefLabel "Lần giao hàng"@vi ;
+    dmp:code "wwi_lan_giao_hang" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra> a owl:Class ;
+    rdfs:label "Bút toán phải trả	"@vi ;
+    dcterms:description "Supplier transaction. Từ đồng nghĩa: công nợ phải trả, AP, bút toán NCC. "@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Một dòng trên sổ công nợ phải trả NCC: ghi nợ khi nhận hóa đơn NCC, ghi có khi WWI trả tiền. Mỗi bản ghi là một bút toán. Không gồm giá trị đơn mua dự kiến (là Dòng đơn mua), công nợ của khách."@vi ;
+    skos:prefLabel "Bút toán phải trả	"@vi ;
+    dmp:code "wwi_but_toan_phai_tra" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_hang> a owl:Class ;
+    rdfs:label "Dòng đơn hàng	"@vi ;
+    dcterms:description "Sales order line. Từ đồng nghĩa: dòng đơn, dòng đặt hàng. "@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Một mặt hàng trên một đơn đặt hàng: số lượng đặt, số lượng đã soạn, đơn giá. Mỗi bản ghi là một dòng đơn. Không gồm hàng thực xuất và doanh thu (là Dòng hóa đơn)."@vi ;
+    skos:prefLabel "Dòng đơn hàng	"@vi ;
+    dmp:code "wwi_dong_don_hang" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_ton_kho> a owl:Class ;
+    rdfs:label "Tồn kho (ảnh chụp)	"@vi ;
+    dcterms:description "Stock holding. Từ đồng nghĩa: tồn kho, hàng tồn, số tồn, SOH. ROP = mức đặt hàng lại (reorder level)."@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Số lượng một mặt hàng đang có trong kho tại ngày chụp 2016-05-31, kèm vị trí kệ, mức đặt lại, mức tồn mục tiêu, giá vốn gần nhất. Mỗi bản ghi là một mặt hàng. Không gồm tồn kho ở ngày khác, các lần xuất nhập (là Biến động kho)."@vi ;
+    skos:prefLabel "Tồn kho (ảnh chụp)	"@vi ;
+    dmp:code "wwi_ton_kho" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_bien_dong_kho> a owl:Class ;
+    rdfs:label "Biến động kho	"@vi ;
+    dcterms:description "Stock transaction. Từ đồng nghĩa: biến động kho, xuất nhập kho, bút toán kho. "@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Một bút toán làm thay đổi số lượng một mặt hàng trong kho. Mỗi bản ghi là một bút toán kho. Gồm xuất kho theo hóa đơn, nhập kho theo đơn mua, điều chỉnh khi kiểm kê. Không gồm số tồn tại một ngày (là Tồn kho)."@vi ;
+    skos:prefLabel "Biến động kho	"@vi ;
+    dmp:code "wwi_bien_dong_kho" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu> a owl:Class ;
+    rdfs:label "Bút toán phải thu	"@vi ;
+    dcterms:description "Customer transaction. Từ đồng nghĩa: công nợ phải thu, AR, bút toán khách. "@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Một dòng trên sổ công nợ phải thu của khách: ghi nợ khi xuất hóa đơn, ghi có khi khách trả tiền. Mỗi bản ghi là một bút toán. Không gồm doanh thu theo dòng hàng (là Dòng hóa đơn), công nợ với NCC (là Bút toán phải trả)."@vi ;
+    skos:prefLabel "Bút toán phải thu	"@vi ;
+    dmp:code "wwi_but_toan_phai_thu" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_khach_hang> a owl:Class ;
+    rdfs:label "Khách hàng"@vi ;
+    dcterms:description "Customer. Từ đồng nghĩa: khách, khách mua, cửa hàng, đại lý. Chuỗi = nhóm mua (Tailspin Toys, Wingtip Toys); khách lẻ = khách không thuộc nhóm mua. Khách nhận hóa đơn luôn là trụ sở; bút toán phải thu chỉ ghi cho trụ sở."@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    rdfs:subClassOf <urn:dmp:ontology:core/organization> ;
+    skos:definition "Tổ chức mua sỉ hàng của WWI để bán lại: cửa hàng hoặc doanh nghiệp có tài khoản khách. Mỗi bản ghi là một tài khoản khách. Gồm khách độc lập, trụ sở và chi nhánh của nhóm mua. Không gồm người liên hệ của khách (là Người), nhóm mua (là thuộc tính buying_group_name), người tiêu dùng cuối, phiên bản cũ của khách (lịch sử)."@vi ;
+    skos:prefLabel "Khách hàng"@vi ;
+    dmp:code "wwi_khach_hang" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_don_mua> a owl:Class ;
+    rdfs:label "Dòng đơn mua	"@vi ;
+    dcterms:description "Purchase order line. Từ đồng nghĩa: dòng đơn mua, dòng PO. "@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Một mặt hàng trên một đơn mua: số thùng đặt, số thùng đã nhận, giá dự kiến. Mỗi bản ghi là một dòng đơn mua. Không gồm số đơn vị thực nhập vào kho (là Biến động kho), số tiền NCC lập hóa đơn (là Bút toán phải trả)."@vi ;
+    skos:prefLabel "Dòng đơn mua	"@vi ;
+    dmp:code "wwi_dong_don_mua" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_hoa_don> a owl:Class ;
+    rdfs:label "Hóa đơn	"@vi ;
+    dcterms:description "Invoice. Từ đồng nghĩa: hóa đơn bán, HĐ, phiếu xuất."@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Chứng từ bán WWI xuất cho một đơn đặt hàng khi giao hàng. Mỗi bản ghi là một hóa đơn, kèm thông tin giao (chuyến giao, thời điểm xác nhận, người nhận). Không gồm các dòng hóa đơn (là Dòng hóa đơn), bút toán ghi nợ (là Bút toán phải thu), từng lần giao."@vi ;
+    skos:prefLabel "Hóa đơn	"@vi ;
+    dmp:code "wwi_hoa_don" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail> a owl:Ontology ;
+    rdfs:label "WWI – Bán sỉ"@vi ;
+    dcterms:description "Nhà nhập khẩu và bán sỉ hàng novelty tại Mỹ; dữ liệu 2013-01-01 → 2016-05-31"@vi ;
+    dcterms:modified "2026-12-07T03:00:55.423158+00:00"^^xsd:dateTime .
+
+<urn:dmp:ontology:wwi_retail/wwi_don_hang> a owl:Class ;
+    rdfs:label "Đơn đặt hàng"@vi ;
+    dcterms:description "Sales order. Từ đồng nghĩa: đơn, đơn hàng, đơn bán. Đơn bù (backorder) = đơn tách ra khi thiếu hàng; đơn treo = đơn chưa xuất hóa đơn."@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Yêu cầu mua hàng một khách gửi WWI, gồm một hay nhiều dòng. Mỗi bản ghi là một đơn. Gồm đơn gốc và đơn bù (đơn tách ra để giao phần còn thiếu của đơn gốc). Không gồm các dòng của đơn (là Dòng đơn hàng), hóa đơn xuất cho đơn (là Hóa đơn)."@vi ;
+    skos:prefLabel "Đơn đặt hàng"@vi ;
+    dmp:code "wwi_don_hang" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_mat_hang> a owl:Class ;
+    rdfs:label "Mặt hàng	"@vi ;
+    dcterms:description "Stock item. Từ đồng nghĩa: mặt hàng, sản phẩm, mã hàng, SKU. Hàng mát = hàng kho lạnh (is_chiller_stock)."@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Sản phẩm WWI bán ra. Mỗi bản ghi là một mã hàng; mỗi biến thể màu, cỡ là một mặt hàng riêng. Gồm giá bán, quy cách đóng gói, NCC chính, cờ hàng kho lạnh. Không gồm tồn kho (là khái niệm Tồn kho), nhóm hàng (đi qua Thành viên nhóm hàng), phiên bản giá cũ."@vi ;
+    skos:prefLabel "Mặt hàng	"@vi ;
+    dmp:code "wwi_mat_hang" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+
+<urn:dmp:ontology:wwi_retail/wwi_dong_hoa_don> a owl:Class ;
+    rdfs:label "Dòng hóa đơn	"@vi ;
+    dcterms:description "Invoice line. Từ đồng nghĩa: dòng hoá đơn, dòng bán, sales line."@vi ;
+    rdfs:isDefinedBy <urn:dmp:ontology:wwi_retail> ;
+    skos:definition "Một mặt hàng trên một hóa đơn bán: số lượng xuất, doanh thu, thuế, giá vốn, lợi nhuận gộp. Mỗi bản ghi là một dòng hóa đơn. Đây là nguồn duy nhất của doanh thu. Không gồm số lượng đặt (là Dòng đơn hàng), dòng trả hàng (dữ liệu không có)."@vi ;
+    skos:prefLabel "Dòng hóa đơn	"@vi ;
+    dmp:code "wwi_dong_hoa_don" ;
+    dmp:status "certified" ;
+    dmp:steward <urn:dmp:user:9c5fe3a7-b772-4097-9bb5-ca17dc1c1bb6> .
+

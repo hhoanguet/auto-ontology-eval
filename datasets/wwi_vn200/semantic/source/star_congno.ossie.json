@@ -1,0 +1,3994 @@
+{
+  "version": "1.0",
+  "name": "star_congno",
+  "description": "Star này theo dõi dòng tiền và số dư công nợ: đã xuất hóa đơn bao nhiêu, khách đã trả bao nhiêu, còn nợ bao nhiêu và bao lâu; tương tự với nhà cung cấp.",
+  "ai_context": {
+    "schema_drift": {
+      "summary": {
+        "ok": 0,
+        "added": 0,
+        "changed": 10,
+        "missing": 0,
+        "removed": 0,
+        "datasets": 10,
+        "unsupported": 0,
+        "type_changed": 98,
+        "related_tables": 13,
+        "datasets_changed": 10,
+        "datasets_checked": 10,
+        "unchecked_datasets": 0
+      },
+      "signature": "9698d87f67a0cf02a74af9e9e528f561",
+      "checked_at": "2026-12-14T23:20:02.391750+00:00"
+    }
+  },
+  "datasets": [
+    {
+      "name": "dim_customer",
+      "description": "Khách hàng (cửa hàng). Mỗi dòng một khách, kèm khách nhận hóa đơn (trụ sở), nhóm mua (chuỗi), loại khách và địa bàn giao hàng.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "customer_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "customer_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Xác định từng khách hàng, dùng để gắn các giao dịch bán hàng, hóa đơn, công nợ với đúng khách hàng tương ứng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã khách hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "customer_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "customer_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên gọi của khách hàng dùng để tra cứu, hiển thị và đối chiếu khi xem báo cáo.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên khách hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_head_office",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_head_office"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Cho biết bản ghi khách hàng là trụ sở chính hay đơn vị thành viên; giúp phân tách doanh thu theo trụ sở và chi nhánh.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Là trụ sở chính\"}"
+            }
+          ]
+        },
+        {
+          "name": "bill_to_customer_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "bill_to_customer_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Chỉ định khách hàng/tập đoàn mẹ sẽ nhận và thanh toán hóa đơn thay cho khách hàng này.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã khách hàng nhận hóa đơn\"}"
+            }
+          ]
+        },
+        {
+          "name": "bill_to_customer_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "bill_to_customer_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên đơn vị sẽ nhận và thanh toán hóa đơn cho khách hàng này, dùng để tra cứu và hiển thị trên báo soát nợ.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên khách hàng nhận hóa đơn\"}"
+            }
+          ]
+        },
+        {
+          "name": "customer_category_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "customer_category_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Loại khách theo mô hình kinh doanh: Novelty Shop, Supermarket, Computer Store, Gift Store, Corporate. Không phải chuỗi hay khách lẻ (xem buying_group).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã phân loại khách hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "customer_category_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "customer_category_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên nhóm phân loại khách hàng, dùng để lọc và nhóm báo cáo theo loại khách.",
+          "ai_context": {
+            "synonyms": [
+              "loại khách",
+              "siêu thị",
+              "cửa hàng quà tặng",
+              "customer category"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Phân loại khách hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "buying_group_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "buying_group_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Nhóm mua của khách, còn gọi là chuỗi (Tailspin Toys, Wingtip Toys). Trống nghĩa là khách không thuộc chuỗi, tức khách lẻ.",
+          "ai_context": {
+            "synonyms": [
+              "chuỗi",
+              "mã chuỗi",
+              "nhóm mua"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhóm mua\"}"
+            }
+          ]
+        },
+        {
+          "name": "buying_group_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "buying_group_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên nhóm mua (chuỗi) của khách: Tailspin Toys hoặc Wingtip Toys; trống nếu là khách lẻ. Dùng phân tích doanh thu theo chuỗi.",
+          "ai_context": {
+            "synonyms": [
+              "chuỗi",
+              "tên chuỗi",
+              "nhóm mua",
+              "buying group"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhóm mua\"}"
+            }
+          ]
+        },
+        {
+          "name": "primary_contact_person_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "primary_contact_person_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Trỏ tới đầu mối liên hệ chính khi giao dịch với khách hàng này.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã người liên hệ chính\"}"
+            }
+          ]
+        },
+        {
+          "name": "primary_contact_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "primary_contact_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên người đại diện/đầu mối chính để doanh nghiệp liên hệ công việc với khách hàng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Người liên hệ chính\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_method_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_method_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Xác định cách giao hàng thường dùng cho khách hàng (ví dụ đường bộ, chuyển phát, tự đến lấy).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã phương thức giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_method_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_method_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên cách thức giao hàng của khách hàng, dùng để nhóm và so sánh doanh thu theo kênh giao hàng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Phương thức giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "credit_limit",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "credit_limit"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Mức nợ tối đa mà khách hàng được phép tích lũy tại một thời điểm khi mua chịu.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Hạn mức tín dụng\"}"
+            }
+          ]
+        },
+        {
+          "name": "account_opened_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "account_opened_date"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày mở tài khoản khách trên hệ thống. Không phải ngày mua đầu tiên; «khách mới» theo giao dịch tính từ hóa đơn đầu tiên của khách.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày mở tài khoản\"}"
+            }
+          ]
+        },
+        {
+          "name": "standard_discount_pct",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "standard_discount_pct"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Mức chiết khấu tiêu chuẩn được áp cho khách hàng khi bán hàng, dùng so sánh chính sách giá giữa các khách/nhóm khách.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tỷ lệ chiết khấu chuẩn\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_on_credit_hold",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_on_credit_hold"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Cho biết khách hàng đang bị phong tỏa tín dụng (không được mua thêm chịu nợ do vượt/quá hạn mức), giúp theo dõi rủi ro công nợ.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Đang phong tỏa tín dụng\"}"
+            }
+          ]
+        },
+        {
+          "name": "payment_days",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "payment_days"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số ngày khách hàng được nợ sau khi nhận hàng/hóa đơn (ví dụ thanh toán trong 30 ngày), dùng phân nhóm khách theo điều khoản thanh toán.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số ngày thanh toán\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_city_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_city_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Xác định thành phố giao hàng chính của khách hàng để thống kê theo địa bàn giao.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã thành phố giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_city",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_city"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Thành phố nhận hàng chính của khách hàng, dùng để nhóm doanh thu theo khu vực giao hàng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thành phố giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_state_province",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_state_province"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tỉnh/bang nhận hàng của khách hàng, dùng để phân tích doanh thu theo địa phương cấp tỉnh.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tỉnh/bang giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_sales_territory",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_sales_territory"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Vùng bán hàng mà khách hàng thuộc về, dùng để so sánh kết quả kinh doanh giữa các vùng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Vùng bán hàng giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_country",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_country"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Quốc gia nhận hàng của khách hàng, dùng để phân tích doanh thu và thị trường theo quốc gia.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Quốc gia giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_continent",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_continent"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Châu lục của thị trường mà khách hàng thuộc về, dùng cho phân tích tổng quan theo khu vực lớn.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Châu lục giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_latitude",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_latitude"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Toạ độ vĩ độ nơi giao hàng, dùng để định vị trên bản đồ phân tích bán hàng theo vùng miền.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Vĩ độ giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_longitude",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_longitude"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Toạ độ kinh độ nơi giao hàng, dùng để định vị trên bản đồ phân tích bán hàng theo vùng miền.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Kinh độ giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "postal_city_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "postal_city_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Xác định thành phố trong địa chỉ bưu chính của khách hàng dùng cho gửi thư, hóa đơn giấy.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã thành phố địa chỉ bưu chính\"}"
+            }
+          ]
+        },
+        {
+          "name": "postal_city",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "postal_city"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Thành phố trong địa chỉ nhận thư/thanh toán của khách hàng, dùng để nhóm khách theo nơi gửi thư.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thành phố địa chỉ bưu chính\"}"
+            }
+          ]
+        },
+        {
+          "name": "postal_state_province",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "postal_state_province"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tỉnh/bang trong địa chỉ nhận thư/thanh toán của khách hàng, dùng để nhóm khách theo địa phương nơi gửi thư.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tỉnh/bang địa chỉ bưu chính\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"ab371df9-4f3d-461c-86aa-c722be999ee5\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"dim_customer\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_date",
+      "description": "Lịch 2013-01-01 → 2016-12-31, có ngày lễ Mỹ. Dữ liệu giao dịch có từ 01/01/2013 đến 31/05/2016 (is_in_sales_data_range = true); các ngày sau đó chỉ có trên lịch, chưa có giao dịch. Ngày hẹn giao và hẹn nhận có thể sau 31/05/2016.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "date_key",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "date_key"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày cụ thể trên lịch mà dòng dữ liệu mô tả, dùng để gắn số liệu báo cáo với từng ngày.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày\"}"
+            }
+          ]
+        },
+        {
+          "name": "year",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "year"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Năm dương lịch mà ngày đó thuộc về, dùng để xem và so sánh số liệu theo từng năm.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Năm\"}"
+            }
+          ]
+        },
+        {
+          "name": "quarter",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "quarter"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Quý mà ngày đó thuộc về, dùng để theo dõi số liệu theo từng quý.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Quý (trong năm)\"}"
+            }
+          ]
+        },
+        {
+          "name": "month",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "month"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Tháng mà ngày đó thuộc về, dùng để theo dõi số liệu theo từng tháng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tháng (trong năm)\"}"
+            }
+          ]
+        },
+        {
+          "name": "day_of_month",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "day_of_month"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Ngày thứ mấy trong tháng, dùng để soi số liệu theo từng mốc ngày trong tháng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày trong tháng\"}"
+            }
+          ]
+        },
+        {
+          "name": "year_month",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "year_month"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Kỳ tháng dạng gộp (năm và tháng), dùng để sắp xếp hoặc lọc số liệu theo các tháng liên tiếp.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Kỳ tháng (YYYY-MM)\"}"
+            }
+          ]
+        },
+        {
+          "name": "year_quarter",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "year_quarter"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Kỳ quý dạng gộp (năm và quý), dùng để nhóm số liệu theo từng quý và sắp xếp đúng thứ tự thời gian.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Kỳ quý (YYYY-Qn)\"}"
+            }
+          ]
+        },
+        {
+          "name": "iso_weekday",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "iso_weekday"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Thứ mấy trong tuần của ngày đó, dùng để so sánh số liệu giữa các ngày trong tuần.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thứ trong tuần (ISO)\"}"
+            }
+          ]
+        },
+        {
+          "name": "weekday_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "weekday_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Tên thứ trong tuần bằng tiếng Anh (Monday … Sunday), dùng nhóm số liệu theo thứ.",
+          "ai_context": {
+            "synonyms": [
+              "thứ",
+              "thứ trong tuần",
+              "thứ Hai",
+              "thứ Ba",
+              "Chủ nhật"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên thứ trong tuần\"}"
+            }
+          ]
+        },
+        {
+          "name": "iso_week",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "iso_week"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Ngày đó nằm trong tuần thứ mấy của năm, dùng để theo dõi số liệu theo từng tuần.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tuần ISO trong năm\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_weekend",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_weekend"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Cho biết ngày đó có phải ngày cuối tuần hay ngày làm việc, dùng để so sánh tình hình kinh doanh giữa cuối tuần và ngày thường.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Cuối tuần\"}"
+            }
+          ]
+        },
+        {
+          "name": "holiday_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "holiday_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Tên ngày lễ nếu ngày đó là ngày lễ, dùng để phân tích biến động số liệu trong các dịp lễ.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên ngày lễ\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_in_sales_data_range",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_in_sales_data_range"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "true với các ngày từ 01/01/2013 đến 31/05/2016 (khoảng có dữ liệu bán hàng, mua hàng, công nợ, giao hàng); false với 01/06/2016–31/12/2016. Dùng để biết kỳ được hỏi nằm ngoài dữ liệu hay chưa trọn.",
+          "ai_context": {
+            "synonyms": [
+              "\"phạm vi dữ liệu\"",
+              "\"khoảng có dữ liệu\"",
+              "\"ngày có số liệu\"",
+              "phạm vi dữ liệu",
+              "khoảng có dữ liệu",
+              "ngày có số liệu"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": \"\", \"format\": \"\", \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Có dữ liệu bán hàng\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"46342751-5f9f-49b2-8fde-7653cbd0a4c4\"}, \"grain\": \"\", \"default_time_field\": null, \"display_name\": \"dim_date\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_geography",
+      "description": "Phân cấp địa lý.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "city_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "city_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã số định danh mỗi thành phố trong hệ thống.",
+          "ai_context": {
+            "synonyms": [
+              "mã TP",
+              "city id",
+              "mã city"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã thành phố\"}"
+            }
+          ]
+        },
+        {
+          "name": "city_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "city_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên gọi của thành phố mà bản ghi địa lý tham chiếu tới.",
+          "ai_context": {
+            "synonyms": [
+              "thành phố",
+              "TP",
+              "tên TP",
+              "city"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên thành phố\"}"
+            }
+          ]
+        },
+        {
+          "name": "latitude",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "latitude"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Toạ độ vĩ độ xác định vị trí bắc–nam của thành phố trên bản đồ.",
+          "ai_context": {
+            "synonyms": [
+              "lat"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Vĩ độ\"}"
+            }
+          ]
+        },
+        {
+          "name": "longitude",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "longitude"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Toạ độ kinh độ xác định vị trí đông–tây của thành phố trên bản đồ.",
+          "ai_context": {
+            "synonyms": [
+              "long",
+              "lng"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Kinh độ\"}"
+            }
+          ]
+        },
+        {
+          "name": "city_population",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "city_population"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int8",
+          "description": "Số dân của thành phố, dùng để đánh giá quy mô thị trường theo địa bàn.",
+          "ai_context": {
+            "synonyms": [
+              "dân số TP",
+              "số dân thành phố",
+              "quy mô dân số thành phố"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Dân số thành phố\"}"
+            }
+          ]
+        },
+        {
+          "name": "state_province_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "state_province_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã số định danh tỉnh/bang mà thành phố trực thuộc.",
+          "ai_context": {
+            "synonyms": [
+              "mã bang",
+              "mã tỉnh",
+              "state id",
+              "mã tiểu bang"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã tỉnh/bang\"}"
+            }
+          ]
+        },
+        {
+          "name": "state_province_code",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "state_province_code"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Ký hiệu viết tắt dùng để nhận diện tỉnh/bang (ví dụ mã bang của Hoa Kỳ hoặc mã tỉnh).",
+          "ai_context": {
+            "synonyms": [
+              "mã bang",
+              "ký hiệu bang",
+              "state code",
+              "mã tỉnh viết tắt"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ký hiệu tỉnh/bang\"}"
+            }
+          ]
+        },
+        {
+          "name": "state_province_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "state_province_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên gọi của tỉnh/bang mà thành phố trực thuộc.",
+          "ai_context": {
+            "synonyms": [
+              "tên bang",
+              "tỉnh",
+              "tiểu bang",
+              "state province"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên tỉnh/bang\"}"
+            }
+          ]
+        },
+        {
+          "name": "sales_territory",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "sales_territory"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Khu vực (lãnh thổ) bán hàng mà địa bàn này thuộc về, dùng để quản lý và tổng hợp doanh số theo vùng kinh doanh.",
+          "ai_context": {
+            "synonyms": [
+              "vùng bán hàng",
+              "lãnh thổ bán hàng",
+              "territory",
+              "vùng kinh doanh"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Khu vực bán hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "state_province_population",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "state_province_population"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int8",
+          "description": "Số dân của tỉnh/bang, dùng để đánh giá quy mô thị trường theo cấp tỉnh/bang.",
+          "ai_context": {
+            "synonyms": [
+              "dân số bang",
+              "dân số tỉnh",
+              "số dân tỉnh/bang"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Dân số tỉnh/bang\"}"
+            }
+          ]
+        },
+        {
+          "name": "country_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "country_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã số định danh quốc gia mà địa bàn này thuộc về.",
+          "ai_context": {
+            "synonyms": [
+              "id quốc gia",
+              "country id",
+              "mã QG"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã quốc gia\"}"
+            }
+          ]
+        },
+        {
+          "name": "country_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "country_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên gọi của quốc gia mà địa bàn này thuộc về.",
+          "ai_context": {
+            "synonyms": [
+              "tên nước",
+              "quốc gia",
+              "nước"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên quốc gia\"}"
+            }
+          ]
+        },
+        {
+          "name": "iso_alpha3_code",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "iso_alpha3_code"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Mã quốc tế 3 chữ cái dùng để nhận diện quốc gia một cách thống nhất (ví dụ VNM là Việt Nam).",
+          "ai_context": {
+            "synonyms": [
+              "mã ISO",
+              "ISO alpha-3",
+              "mã quốc tế",
+              "ISO 3166"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã quốc gia ISO\"}"
+            }
+          ]
+        },
+        {
+          "name": "region",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "region"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Khu vực lớn trên thế giới mà quốc gia thuộc về, dùng để nhóm số liệu theo phạm vi khu vực.",
+          "ai_context": {
+            "synonyms": [
+              "khu vực",
+              "vùng"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Khu vực thế giới\"}"
+            }
+          ]
+        },
+        {
+          "name": "subregion",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "subregion"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Phân khu vực chi tiết hơn (ví dụ Đông Nam Á) để nhóm số liệu ngân hẹp hơn theo khu vực địa lý.",
+          "ai_context": {
+            "synonyms": [
+              "phân vùng",
+              "tiểu khu vực"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Phân khu vực\"}"
+            }
+          ]
+        },
+        {
+          "name": "continent",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "continent"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Châu lục mà quốc gia thuộc về, dùng để nhóm số liệu ở cấp lớn nhất theo địa lý.",
+          "ai_context": {
+            "synonyms": [
+              "châu",
+              "lục địa"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Châu lục\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"8ffe4a04-76dd-4156-bea9-5a1f0a79f441\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"dim_geography\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_invoice",
+      "description": "Hóa đơn bán. Mỗi hóa đơn gắn đúng 1 đơn đặt hàng.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "invoice_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "invoice_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số hiệu của hóa đơn trong hệ thống, dùng để nhận diện và tra cứu từng hóa đơn.",
+          "ai_context": {
+            "synonyms": [
+              "số hóa đơn",
+              "mã HĐ",
+              "invoice id"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã hóa đơn\"}"
+            }
+          ]
+        },
+        {
+          "name": "customer_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "customer_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Khách hàng mua hàng được ghi trên hóa đơn.",
+          "ai_context": {
+            "synonyms": [
+              "mã KH",
+              "mã khách",
+              "khách hàng",
+              "customer id"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã khách hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "bill_to_customer_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "bill_to_customer_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Khách hàng chịu trách nhiệm thanh toán cho hóa đơn này (có thể khác khách hàng mua hàng).",
+          "ai_context": {
+            "synonyms": [
+              "khách thanh toán",
+              "bên nhận hóa đơn",
+              "mã KH thanh toán"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã khách hàng thanh toán\"}"
+            }
+          ]
+        },
+        {
+          "name": "order_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "order_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Đơn hàng bán mà hóa đơn này được xuất cho.",
+          "ai_context": {
+            "synonyms": [
+              "số đơn hàng",
+              "mã đơn",
+              "order id"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã đơn hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_method_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_method_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Cách thức giao hàng áp dụng cho hóa đơn (ví dụ giao bởi nhân viên, chuyển phát, khách tự lấy).",
+          "ai_context": {
+            "synonyms": [
+              "phương thức giao hàng",
+              "hình thức giao",
+              "mã vận chuyển"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã phương thức giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "contact_person_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "contact_person_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Nhân viên/người phụ trách phần liên hệ với khách hàng cho hóa đơn này.",
+          "ai_context": {
+            "synonyms": [
+              "người liên hệ",
+              "mã NV liên hệ",
+              "contact person"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã người liên hệ\"}"
+            }
+          ]
+        },
+        {
+          "name": "accounts_person_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "accounts_person_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Kế toán viên theo dõi và xử lý hóa đơn này.",
+          "ai_context": {
+            "synonyms": [
+              "nhân viên kế toán",
+              "kế toán phụ trách",
+              "mã NV kế toán"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhân viên kế toán\"}"
+            }
+          ]
+        },
+        {
+          "name": "salesperson_person_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "salesperson_person_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Nhân viên bán hàng thực hiện giao dịch được xuất hóa đơn này.",
+          "ai_context": {
+            "synonyms": [
+              "nhân viên bán hàng",
+              "mã NV sales",
+              "salesperson"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhân viên bán hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "packed_by_person_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "packed_by_person_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Nhân viên phụ trách đóng gói hàng cho hóa đơn này.",
+          "ai_context": {
+            "synonyms": [
+              "người đóng gói",
+              "mã NV đóng gói",
+              "packed by"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhân viên đóng gói\"}"
+            }
+          ]
+        },
+        {
+          "name": "invoice_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "invoice_date"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày hóa đơn được phát hành, dùng để theo dõi doanh số theo thời gian.",
+          "ai_context": {
+            "synonyms": [
+              "ngày lập hóa đơn",
+              "ngày xuất hóa đơn",
+              "invoice date"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày hóa đơn\"}"
+            }
+          ]
+        },
+        {
+          "name": "customer_po_number",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "customer_po_number"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Số tham chiếu đơn mua hàng của khách hàng ghi trên hóa đơn để đối chiếu.",
+          "ai_context": {
+            "synonyms": [
+              "số PO",
+              "PO khách hàng",
+              "số đơn đặt hàng của khách"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số PO khách hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_credit_note",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_credit_note"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Cho biết hóa đơn là hóa đơn bán thông thường hay phiếu điều chỉnh giảm/giảm trừ giá trị.",
+          "ai_context": {
+            "synonyms": [
+              "hóa đơn điều chỉnh giảm",
+              "hóa đơn âm",
+              "credit note"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Là phiếu điều chỉnh giảm\"}"
+            }
+          ]
+        },
+        {
+          "name": "credit_note_reason",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "credit_note_reason"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Lý do立 phiếu điều chỉnh giảm, ví dụ khách trả hàng hoặc điều chỉnh giá.",
+          "ai_context": {
+            "synonyms": [
+              "lý do credit note",
+              "lý do trả hàng",
+              "lý do điều chỉnh hóa đơn"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Lý do điều chỉnh giảm\"}"
+            }
+          ]
+        },
+        {
+          "name": "total_dry_items",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "total_dry_items"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Tổng số mặt hàng loại thông thường/khô có trong hóa đơn.",
+          "ai_context": {
+            "synonyms": [
+              "số mặt hàng khô",
+              "tổng hàng thường",
+              "dry items"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tổng mặt hàng thường\"}"
+            }
+          ]
+        },
+        {
+          "name": "total_chiller_items",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "total_chiller_items"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Tổng số mặt hàng loại lạnh (bảo quản mát) có trong hóa đơn.",
+          "ai_context": {
+            "synonyms": [
+              "số mặt hàng lạnh",
+              "tổng hàng mát",
+              "chiller items"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tổng mặt hàng lạnh\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_run",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_run"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Mã tuyến giao (delivery run). Hiện trống ở mọi hóa đơn nên không dùng được; số lần giao lấy từ fact_delivery_event (event_name = DeliveryAttempt).",
+          "ai_context": {
+            "synonyms": [
+              "tuyến giao",
+              "mã chuyến giao",
+              "delivery run"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tuyến giao (chưa có dữ liệu)\"}"
+            }
+          ]
+        },
+        {
+          "name": "run_position",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "run_position"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Thứ tự điểm dừng giao hàng của hóa đơn trên tuyến.",
+          "ai_context": {
+            "synonyms": [
+              "thứ tự giao",
+              "thứ tự trên tuyến",
+              "run position"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Vị trí trong chuyến\"}"
+            }
+          ]
+        },
+        {
+          "name": "confirmed_delivery_at",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "confirmed_delivery_at"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "timestamp",
+          "description": "Thời điểm hàng được giao thành công và xác nhận.",
+          "ai_context": {
+            "synonyms": [
+              "thời gian giao hàng",
+              "giờ giao thành công",
+              "delivered at"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thời điểm giao hàng xác nhận\"}"
+            }
+          ]
+        },
+        {
+          "name": "confirmed_received_by",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "confirmed_received_by"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên người ký nhận hàng tại nơi giao.",
+          "ai_context": {
+            "synonyms": [
+              "người nhận",
+              "người ký nhận hàng",
+              "receiver"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Người nhận hàng\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"8cd4f074-96b7-4701-b722-aaaa1b425dfc\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"dim_invoice\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_payment_method",
+      "description": "Bảng danh mục Phương thức thanh toán.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "payment_method_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "payment_method_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số hiệu định danh mỗi phương thức thanh toán, giúp phân biệt các kênh thanh toán với nhau khi phân tích dữ liệu.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã phương thức thanh toán\"}"
+            }
+          ]
+        },
+        {
+          "name": "payment_method_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "payment_method_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên gọi của phương thức thanh toán để người dùng nhận biết từng kênh chi trả (ví dụ tiền mặt, chuyển khoản, ví điện tử).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên phương thức thanh toán\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"7c5870ac-0d0f-44a8-b89c-e21a43b15872\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"dim_payment_method\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_purchase_order",
+      "description": "Đơn mua hàng từ nhà cung cấp.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "purchase_order_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "purchase_order_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số hiệu định danh duy nhất của mỗi đơn đặt hàng mua hàng, dùng để phân biệt các đơn hàng với nhau.",
+          "ai_context": {
+            "synonyms": [
+              "số đơn hàng",
+              "số PO",
+              "mã PO",
+              "PO number",
+              "mã đơn mua"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã đơn đặt hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "supplier_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã nhà cung cấp mà doanh nghiệp đặt mua hàng, dùng để tra cứu và phân loại đơn hàng theo từng nhà cung cấp.",
+          "ai_context": {
+            "synonyms": [
+              "mã NCC",
+              "nhà cung cấp",
+              "NCC",
+              "supplier id"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "order_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "order_date"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày doanh nghiệp đặt đơn mua hàng với nhà cung cấp.",
+          "ai_context": {
+            "synonyms": [
+              "ngày đặt",
+              "ngày phát sinh đơn",
+              "ngày tạo đơn mua",
+              "order date"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày đặt hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_method_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_method_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Cách thức giao nhận hàng của đơn mua (ví dụ giao tận nơi, tự đến lấy, chuyển phát...).",
+          "ai_context": {
+            "synonyms": [
+              "phương thức giao hàng",
+              "hình thức giao nhận",
+              "cách giao hàng",
+              "delivery method"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã phương thức giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "contact_person_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "contact_person_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã người phụ trách hoặc người liên hệ cho đơn đặt hàng mua này.",
+          "ai_context": {
+            "synonyms": [
+              "người liên hệ",
+              "người phụ trách đơn",
+              "đầu mối liên hệ",
+              "nhân viên phụ trách"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã người liên hệ\"}"
+            }
+          ]
+        },
+        {
+          "name": "expected_delivery_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "expected_delivery_date"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày dự kiến nhà cung cấp giao hàng cho doanh nghiệp.",
+          "ai_context": {
+            "synonyms": [
+              "hạn giao hàng",
+              "ngày giao dự kiến",
+              "dự kiến nhận hàng",
+              "expected delivery date"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày giao hàng dự kiến\"}"
+            }
+          ]
+        },
+        {
+          "name": "supplier_reference",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_reference"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Số tham chiếu của nhà cung cấp gắn cho đơn đặt hàng, dùng để đối chiếu khi trao đổi về đơn này.",
+          "ai_context": {
+            "synonyms": [
+              "số đơn NCC",
+              "mã tham chiếu NCC",
+              "số tham chiếu bên cung cấp",
+              "supplier ref"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số tham chiếu nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_order_finalized",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_order_finalized"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Cho biết đơn đặt hàng đã được xác nhận chốt hay vẫn đang ở trạng thái nháp/chưa hoàn tất.",
+          "ai_context": {
+            "synonyms": [
+              "đã chốt đơn",
+              "trạng thái chốt đơn",
+              "đơn đã hoàn tất",
+              "finalized"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Đơn đã chốt\"}"
+            }
+          ]
+        },
+        {
+          "name": "comments",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "comments"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Ghi chú, diễn giải thêm về đơn đặt hàng mua (yêu cầu đặc biệt, lưu ý giao nhận...).",
+          "ai_context": {
+            "synonyms": [
+              "ghi chú đơn hàng",
+              "diễn giải",
+              "ghi chú thêm",
+              "note"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ghi chú\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"43a0b94d-015b-4a05-993c-d842509474ec\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"dim_purchase_order\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_supplier",
+      "description": "Nhà cung cấp.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "supplier_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã số định danh riêng của từng nhà cung cấp trong hệ thống.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "supplier_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên gọi đầy đủ của nhà cung cấp dùng để hiển thị và tra cứu khi lập báo cáo.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "supplier_category_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_category_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã hạng mục nhà cung cấp, ví dụ Clothing Supplier, Toy Supplier, Packaging Supplier, Courier Services Supplier.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhóm nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "supplier_category_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_category_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên nhóm ngành hoặc loại hình của nhà cung cấp, dùng để gom nhóm và lọc khi phân tích.",
+          "ai_context": {
+            "synonyms": [
+              "hạng mục NCC",
+              "loại nhà cung cấp",
+              "supplier category"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhóm nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "payment_days",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "payment_days"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số ngày được phép trả tiền cho nhà cung cấp theo thỏa thuận (điều khoản công nợ).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số ngày thanh toán\"}"
+            }
+          ]
+        },
+        {
+          "name": "primary_contact_person_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "primary_contact_person_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã số của người đầu mối liên hệ chính khi làm việc với nhà cung cấp.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã người liên hệ chính\"}"
+            }
+          ]
+        },
+        {
+          "name": "primary_contact_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "primary_contact_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên người phụ trách liên hệ, giải quyết công việc của nhà cung cấp.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên người liên hệ chính\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_city_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_city_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã thành phố/tỉnh nơi nhà cung cấp giao hàng, dùng để phân tích theo khu vực giao hàng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã thành phố giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_city",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_city"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên thành phố/tỉnh nơi nhận hàng từ nhà cung cấp.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thành phố giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_state_province",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_state_province"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên tiểu bang/tỉnh thành của khu vực giao hàng từ nhà cung cấp.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Bang/Tỉnh giao hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "delivery_country",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "delivery_country"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Quốc gia nơi nhà cung cấp giao hàng, dùng để phân tích theo phạm vi quốc gia.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Quốc gia giao hàng\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"81307bca-9999-4f9d-bf66-d81b85afc913\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"dim_supplier\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_transaction_type",
+      "description": "Bảng danh mục Loại giao dịch.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "transaction_type_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "transaction_type_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã số định danh riêng của mỗi loại giao dịch, dùng để liên kết với các bảng giao dịch chi tiết.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã loại giao dịch\"}"
+            }
+          ]
+        },
+        {
+          "name": "transaction_type_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "transaction_type_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên hiển thị của loại giao dịch để người dùng nghiệp vụ nhận biết khi phân loại, lọc và xem báo cáo.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên loại giao dịch\"}"
+            }
+          ]
+        },
+        {
+          "name": "transaction_domain",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "transaction_domain"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Lĩnh vực (nhóm nghiệp vụ) của giao dịch, dùng để gom các loại giao dịch tương tự về một nhóm khi phân tích.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Lĩnh vực giao dịch\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"23dbc2b6-20ab-4fe7-8b82-69680bdc8539\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"dim_transaction_type\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_customer_txn",
+      "description": "Công nợ phải thu, tách tiền xuất hóa đơn và tiền khách trả.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "aging_bucket",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "DMP_EXPR",
+                "expression": "VAR d =\n    IF(\n        fact_customer_txn[is_finalized],\n        BLANK(),\n        INT(DATE(2016, 5, 31) - fact_customer_txn[transaction_date])\n    )\nRETURN\n    SWITCH(\n        TRUE(),\n        ISBLANK(d), \"Đã tất toán\",\n        d <= 30, \"0–30 ngày\",\n        d <= 60, \"31–60 ngày\",\n        d <= 90, \"61–90 ngày\",\n        \"Trên 90 ngày\"\n    )"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Phân nhóm bút toán theo tuổi nợ",
+          "ai_context": {
+            "synonyms": []
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": \"\", \"format\": \"\", \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhóm tuổi nợ\"}"
+            }
+          ]
+        },
+        {
+          "name": "customer_transaction_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "customer_transaction_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã số riêng xác định từng giao dịch khách hàng, dùng để tra cứu một giao dịch cụ thể.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã giao dịch khách hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "days_outstanding",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "DMP_EXPR",
+                "expression": "IF(fact_customer_txn[is_finalized], BLANK(), INT(DATE(2016, 5, 31) - fact_customer_txn[transaction_date]))"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Tuổi của bút toán chưa tất toán, tính đến 2016-05-31",
+          "ai_context": {
+            "synonyms": []
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": \"ngày\", \"format\": \"\", \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số ngày nợ\"}"
+            }
+          ]
+        },
+        {
+          "name": "days_to_finalize",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "DMP_EXPR",
+                "expression": "IF(ISBLANK(fact_customer_txn[finalization_date]), BLANK(), INT(fact_customer_txn[finalization_date] - fact_customer_txn[transaction_date]))"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Thời gian từ bút toán đến khi tất toán",
+          "ai_context": {
+            "synonyms": []
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": \"ngày\", \"format\": \"\", \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số ngày đến khi tất toán\"}"
+            }
+          ]
+        },
+        {
+          "name": "due_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "DMP_EXPR",
+                "expression": "fact_customer_txn[transaction_date] + RELATED(dim_customer[payment_days])"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "date",
+          "description": "Ngày bút toán cộng số ngày được nợ của khách",
+          "ai_context": {
+            "synonyms": []
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": \"\", \"format\": \"\", \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày đến hạn\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_overdue",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "DMP_EXPR",
+                "expression": "NOT fact_customer_txn[is_finalized]\n    && DATE(2016, 5, 31) > (fact_customer_txn[transaction_date] + RELATED(dim_customer[payment_days]))"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "boolean",
+          "description": "Bút toán chưa tất toán và đã qua ngày đến hạn",
+          "ai_context": {
+            "synonyms": []
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": \"\", \"format\": \"\", \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Quá hạn\"}"
+            }
+          ]
+        },
+        {
+          "name": "transaction_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "transaction_date"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày ghi bút toán công nợ (ghi nợ khi xuất hóa đơn, ghi có khi thu tiền). Không dùng để tính doanh thu.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày giao dịch\"}"
+            }
+          ]
+        },
+        {
+          "name": "customer_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "customer_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Khách nhận hóa đơn (bill-to, luôn là trụ sở) mà bút toán ghi nợ hoặc thu tiền. Muốn ra cửa hàng mua phải đi invoice_id → dim_invoice.customer_id.",
+          "ai_context": {
+            "synonyms": [
+              "khách nhận hóa đơn",
+              "bill-to",
+              "khách thanh toán",
+              "trụ sở"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã khách nhận hóa đơn\"}"
+            }
+          ]
+        },
+        {
+          "name": "transaction_type_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "transaction_type_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã loại nghiệp vụ của giao dịch, giúp phân loại các dòng tiền theo nghiệp vụ.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã loại giao dịch\"}"
+            }
+          ]
+        },
+        {
+          "name": "transaction_type_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "transaction_type_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên loại giao dịch hiển thị cho người dùng; tập giá trị cụ thể thuộc danh mục của tổ chức, chưa suy ra được từ tên cột.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên loại giao dịch\"}"
+            }
+          ]
+        },
+        {
+          "name": "invoice_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "invoice_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Hóa đơn gắn với giao dịch, dùng để đối chiếu giao dịch với hóa đơn.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã hóa đơn\"}"
+            }
+          ]
+        },
+        {
+          "name": "payment_method_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "payment_method_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Phương thức thanh toán của giao dịch (mã), giúp phân tích theo kênh thanh toán.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã phương thức thanh toán\"}"
+            }
+          ]
+        },
+        {
+          "name": "amount_excluding_tax",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "amount_excluding_tax"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Số tiền của giao dịch trước thuế.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số tiền chưa thuế\"}"
+            }
+          ]
+        },
+        {
+          "name": "tax_amount",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "tax_amount"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Số tiền thuế được tính trên giao dịch.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số tiền thuế\"}"
+            }
+          ]
+        },
+        {
+          "name": "transaction_amount",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "transaction_amount"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Tổng số tiền của giao dịch sau thuế.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tổng tiền giao dịch\"}"
+            }
+          ]
+        },
+        {
+          "name": "invoiced_amount",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "invoiced_amount"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Số tiền đã xuất hóa đơn trên giao dịch này, dùng để so khớp giữa giao dịch và hóa đơn.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số tiền đã xuất hóa đơn\"}"
+            }
+          ]
+        },
+        {
+          "name": "payment_received_amount",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "payment_received_amount"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Số tiền khách hàng đã thanh toán cho giao dịch này.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số tiền đã thu\"}"
+            }
+          ]
+        },
+        {
+          "name": "outstanding_balance",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "outstanding_balance"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Số tiền khách hàng còn nợ lại trên giao dịch; là số dư tại thời điểm nên không cộng dồn theo thời gian.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số dư còn nợ\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_finalized",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_finalized"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Cho biết giao dịch đã được hoàn tất hay chưa, dùng để lọc dữ liệu đã chốt.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Đã hoàn tất\"}"
+            }
+          ]
+        },
+        {
+          "name": "finalization_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "finalization_date"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày giao dịch được hoàn tất đối chiếu, chốt sổ.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày hoàn tất\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"eccda7cc-b8a0-4eb8-8b95-408978115cb2\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"fact_customer_txn\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_supplier_txn",
+      "description": "Công nợ phải trả, tách tiền mua hàng và tiền đã trả nhà cung cấp.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "supplier_transaction_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_transaction_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số hiệu định danh riêng của mỗi giao dịch với nhà cung cấp, dùng để tra cứu và phân biệt các giao dịch.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã giao dịch nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "transaction_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "transaction_date"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày mà giao dịch mua hàng/thanh toán với nhà cung cấp được ghi nhận.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày giao dịch\"}"
+            }
+          ]
+        },
+        {
+          "name": "supplier_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "supplier_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã nhà cung cấp liên quan đến giao dịch, dùng để nhóm và theo dõi giao dịch theo từng nhà cung cấp.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã nhà cung cấp\"}"
+            }
+          ]
+        },
+        {
+          "name": "transaction_type_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "transaction_type_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã của loại giao dịch với nhà cung cấp (ví dụ mua hàng, thanh toán), giúp phân loại các dòng giao dịch.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã loại giao dịch\"}"
+            }
+          ]
+        },
+        {
+          "name": "transaction_type_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "transaction_type_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Tên gọi đầy đủ của loại giao dịch (ví dụ mua hàng, thanh toán), thuận tiện để đọc và lọc báo cáo.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên loại giao dịch\"}"
+            }
+          ]
+        },
+        {
+          "name": "purchase_order_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "purchase_order_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã đơn mua hàng mà giao dịch này liên quan đến, dùng để đối chiếu giao dịch với đơn hàng gốc.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã đơn mua hàng\"}"
+            }
+          ]
+        },
+        {
+          "name": "payment_method_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "payment_method_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Mã của phương thức thanh toán dùng cho giao dịch (ví dụ chuyển khoản, tiền mặt).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã phương thức thanh toán\"}"
+            }
+          ]
+        },
+        {
+          "name": "amount_excluding_tax",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "amount_excluding_tax"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Giá trị tiền của giao dịch với nhà cung cấp trước khi cộng thuế.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số tiền trước thuế\"}"
+            }
+          ]
+        },
+        {
+          "name": "tax_amount",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "tax_amount"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Số tiền thuế (ví dụ thuế GTGT đầu vào) được tính trên giá trị giao dịch.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số tiền thuế\"}"
+            }
+          ]
+        },
+        {
+          "name": "transaction_amount",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "transaction_amount"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Tổng số tiền của giao dịch với nhà cung cấp sau khi cộng thuế.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tổng giá trị giao dịch\"}"
+            }
+          ]
+        },
+        {
+          "name": "purchase_amount_ex_tax",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "purchase_amount_ex_tax"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Giá trị hàng hóa/dịch vụ mua vào của nhà cung cấp tính trước thuế.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Giá trị mua hàng trước thuế\"}"
+            }
+          ]
+        },
+        {
+          "name": "payment_issued_amount",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "payment_issued_amount"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Số tiền doanh nghiệp đã trả cho nhà cung cấp trong giao dịch này.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số tiền đã thanh toán\"}"
+            }
+          ]
+        },
+        {
+          "name": "outstanding_balance",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "outstanding_balance"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Khoản tiền doanh nghiệp còn nợ (hoặc còn được hoàn) nhà cung cấp sau giao dịch này.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"fact\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số dư còn lại\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_finalized",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_finalized"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Cho biết giao dịch này đã hoàn tất/khóa sổ hay vẫn còn mở để điều chỉnh.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Đã hoàn tất\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"58badedf-637b-40d6-ae0a-e320da16a3f0\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"fact_supplier_txn\"}"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "dim_customer - dim_geography",
+      "from": "dim_customer",
+      "to": "dim_geography",
+      "from_columns": [
+        "delivery_city_id"
+      ],
+      "to_columns": [
+        "city_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_customer_txn - dim_customer",
+      "from": "fact_customer_txn",
+      "to": "dim_customer",
+      "from_columns": [
+        "customer_id"
+      ],
+      "to_columns": [
+        "customer_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_customer_txn - dim_date",
+      "from": "fact_customer_txn",
+      "to": "dim_date",
+      "from_columns": [
+        "transaction_date"
+      ],
+      "to_columns": [
+        "date_key"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_customer_txn - dim_date (vai ngày tất toán)",
+      "from": "fact_customer_txn",
+      "to": "dim_date",
+      "from_columns": [
+        "finalization_date"
+      ],
+      "to_columns": [
+        "date_key"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_customer_txn - dim_invoice",
+      "from": "fact_customer_txn",
+      "to": "dim_invoice",
+      "from_columns": [
+        "invoice_id"
+      ],
+      "to_columns": [
+        "invoice_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_customer_txn - dim_payment_method",
+      "from": "fact_customer_txn",
+      "to": "dim_payment_method",
+      "from_columns": [
+        "payment_method_id"
+      ],
+      "to_columns": [
+        "payment_method_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_customer_txn - dim_transaction_type",
+      "from": "fact_customer_txn",
+      "to": "dim_transaction_type",
+      "from_columns": [
+        "transaction_type_id"
+      ],
+      "to_columns": [
+        "transaction_type_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_supplier_txn - dim_date",
+      "from": "fact_supplier_txn",
+      "to": "dim_date",
+      "from_columns": [
+        "transaction_date"
+      ],
+      "to_columns": [
+        "date_key"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_supplier_txn - dim_payment_method",
+      "from": "fact_supplier_txn",
+      "to": "dim_payment_method",
+      "from_columns": [
+        "payment_method_id"
+      ],
+      "to_columns": [
+        "payment_method_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_supplier_txn - dim_purchase_order",
+      "from": "fact_supplier_txn",
+      "to": "dim_purchase_order",
+      "from_columns": [
+        "purchase_order_id"
+      ],
+      "to_columns": [
+        "purchase_order_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_supplier_txn - dim_supplier",
+      "from": "fact_supplier_txn",
+      "to": "dim_supplier",
+      "from_columns": [
+        "supplier_id"
+      ],
+      "to_columns": [
+        "supplier_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_supplier_txn - dim_transaction_type",
+      "from": "fact_supplier_txn",
+      "to": "dim_transaction_type",
+      "from_columns": [
+        "transaction_type_id"
+      ],
+      "to_columns": [
+        "transaction_type_id"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "ap_invoiced_amount_inc_tax",
+      "description": "Tổng hóa đơn NCC gồm thuế",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"CALCULATE(SUM(fact_supplier_txn[transaction_amount]), fact_supplier_txn[transaction_type_id] = 5)\", \"refs\": {\"fields\": [\"fact_supplier_txn.transaction_amount\", \"fact_supplier_txn.transaction_type_id\"], \"metrics\": []}, \"features\": [\"aggregate\", \"calculate\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"USD\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Phải trả phát sinh\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra\", \"name\": \"Bút toán phải trả\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "ap_open_balance",
+      "description": "Số phải trả chưa tất toán tại cuối dữ liệu. [\"AP còn treo\", \"công nợ phải trả còn lại\"]",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"CALCULATE(SUM(fact_supplier_txn[outstanding_balance]), fact_supplier_txn[is_finalized] = FALSE())\", \"refs\": {\"fields\": [\"fact_supplier_txn.outstanding_balance\", \"fact_supplier_txn.is_finalized\"], \"metrics\": []}, \"features\": [\"aggregate\", \"calculate\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": \"\", \"unit\": \"USD\", \"format\": \"\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Phải trả còn lại\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra\", \"name\": \"Bút toán phải trả\\t\", \"origin\": \"manual\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "ap_payment_issued",
+      "description": "Tổng tiền đã thanh toán cho NCC",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"SUM(fact_supplier_txn[payment_issued_amount])\", \"refs\": {\"fields\": [\"fact_supplier_txn.payment_issued_amount\"], \"metrics\": []}, \"features\": [\"aggregate\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"USD\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Tiền đã trả\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra\", \"name\": \"Bút toán phải trả\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "ap_purchase_amount_ex_tax",
+      "description": "Tổng giá trị hóa đơn NCC trước thuế",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"SUM(fact_supplier_txn[purchase_amount_ex_tax])\", \"refs\": {\"fields\": [\"fact_supplier_txn.purchase_amount_ex_tax\"], \"metrics\": []}, \"features\": [\"aggregate\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"USD\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Giá trị hóa đơn NCC (trước thuế)\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_tra\", \"name\": \"Bút toán phải trả\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "ar_invoiced_amount",
+      "description": "Tổng tiền ghi nợ phải thu từ hóa đơn bán hàng, gồm thuế. Gắn với khách nhận hóa đơn (bill-to): trụ sở chuỗi với khách thuộc chuỗi, chính khách đó với khách lẻ; không phải cửa hàng mua. Từ đồng nghĩa: AR phát sinh, ghi nợ phải thu, phải thu phát sinh. [\"AR phát sinh\", \"ghi nợ phải thu\"]",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"SUM(fact_customer_txn[invoiced_amount])\", \"refs\": {\"fields\": [\"fact_customer_txn.invoiced_amount\"], \"metrics\": []}, \"features\": [\"aggregate\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": \"\", \"unit\": \"USD\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Phải thu phát sinh\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu\", \"name\": \"Bút toán phải thu\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "ar_net_movement",
+      "description": "Phát sinh trừ tiền đã thu trong kỳ",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"SUM(fact_customer_txn[transaction_amount])\", \"refs\": {\"fields\": [\"fact_customer_txn.transaction_amount\"], \"metrics\": []}, \"features\": [\"aggregate\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"USD\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Biến động phải thu ròng\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu\", \"name\": \"Bút toán phải thu\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "ar_open_balance",
+      "description": "Số phải thu chưa tất toán tại cuối dữ liệu. [\"AR còn lại\", \"công nợ phải thu hiện tại\"]",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"CALCULATE(SUM(fact_customer_txn[outstanding_balance]), fact_customer_txn[is_finalized] = FALSE())\", \"refs\": {\"fields\": [\"fact_customer_txn.outstanding_balance\", \"fact_customer_txn.is_finalized\"], \"metrics\": []}, \"features\": [\"aggregate\", \"calculate\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": \"\", \"unit\": \"USD\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Phải thu còn lại\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu\", \"name\": \"Bút toán phải thu\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "ar_payment_received",
+      "description": "Tổng tiền khách đã trả",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"SUM(fact_customer_txn[payment_received_amount])\", \"refs\": {\"fields\": [\"fact_customer_txn.payment_received_amount\"], \"metrics\": []}, \"features\": [\"aggregate\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"USD\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Tiền đã thu\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu\", \"name\": \"Bút toán phải thu\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "collection_rate",
+      "description": "Tiền đã thu trên tiền đã xuất hóa đơn",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"DIVIDE([ar_payment_received], [ar_invoiced_amount]) * 100\", \"refs\": {\"fields\": [], \"metrics\": [\"ar_payment_received\", \"ar_invoiced_amount\"]}, \"features\": [\"aggregate\", \"divide\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"%\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Tỷ lệ thu tiền\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu\", \"name\": \"Bút toán phải thu\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    },
+    {
+      "name": "overdue_balance",
+      "description": "Phần phải thu chưa tất toán đã quá hạn thanh toán (tính đến 31/05/2016)",
+      "datatype": null,
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"metric_type\": \"custom\", \"definition\": {\"expr\": \"CALCULATE([ar_open_balance], fact_customer_txn[is_overdue] = TRUE())\", \"refs\": {\"fields\": [\"fact_customer_txn.is_overdue\"], \"metrics\": [\"ar_open_balance\"]}, \"features\": [\"aggregate\", \"calculate\"], \"language\": \"dmp-expr/1\"}, \"filter\": null, \"time_field\": null, \"unit\": \"USD\", \"format\": \"decimal\", \"polarity\": \"neutral\", \"allowed_dimensions\": null, \"additivity\": null, \"glossary_term_id\": null, \"status\": \"certified\", \"display_name\": \"Phải thu quá hạn\"}"
+        },
+        {
+          "vendor_name": "DMP_ONTOLOGY",
+          "data": "{\"concepts\": [{\"iri\": \"urn:dmp:ontology:wwi_retail/wwi_but_toan_phai_thu\", \"name\": \"Bút toán phải thu\\t\", \"origin\": \"derived\"}]}"
+        }
+      ]
+    }
+  ],
+  "custom_extensions": [
+    {
+      "vendor_name": "DMP_CORE",
+      "data": "{\"hierarchies\": [{\"name\": \"dia_ban\", \"display_name\": \"Địa bàn giao hàng\", \"description\": \"Nơi giao hàng của khách\", \"kind\": \"level\", \"codelist_ref\": null, \"levels\": [{\"name\": \"vung_ban_hang\", \"display_name\": \"Vùng bán hàng\", \"field_ref\": \"dim_geography.sales_territory\", \"label_field_ref\": null, \"grain\": null, \"codelist_level\": null}, {\"name\": \"bang\", \"display_name\": \"Bang\", \"field_ref\": \"dim_geography.state_province_id\", \"label_field_ref\": \"dim_geography.state_province_name\", \"grain\": null, \"codelist_level\": null}, {\"name\": \"thanh_pho\", \"display_name\": \"Thành phố\", \"field_ref\": \"dim_geography.city_id\", \"label_field_ref\": \"dim_geography.city_name\", \"grain\": null, \"codelist_level\": null}]}, {\"name\": \"khach_hang\", \"display_name\": \"Khách hàng\", \"description\": \"Khách hàng theo nhóm mua\", \"kind\": \"level\", \"codelist_ref\": null, \"levels\": [{\"name\": \"nhom_mua\", \"display_name\": \"Nhóm mua\", \"field_ref\": \"dim_customer.buying_group_id\", \"label_field_ref\": \"dim_customer.buying_group_name\", \"grain\": null, \"codelist_level\": null}, {\"name\": \"khach_nhan_hd\", \"display_name\": \"Khách nhận hóa đơn\", \"field_ref\": \"dim_customer.bill_to_customer_id\", \"label_field_ref\": \"dim_customer.bill_to_customer_name\", \"grain\": null, \"codelist_level\": null}, {\"name\": \"khach_hang\", \"display_name\": \"Khách hàng\", \"field_ref\": \"dim_customer.customer_id\", \"label_field_ref\": \"dim_customer.customer_name\", \"grain\": null, \"codelist_level\": null}]}, {\"name\": \"loai_but_toan\", \"display_name\": \"Loại bút toán\", \"description\": \"Loại bút toán\", \"kind\": \"level\", \"codelist_ref\": null, \"levels\": [{\"name\": \"mien\", \"display_name\": \"Miền nghiệp vụ\", \"field_ref\": \"dim_transaction_type.transaction_domain\", \"label_field_ref\": null, \"grain\": null, \"codelist_level\": null}, {\"name\": \"loai\", \"display_name\": \"Loại bút toán\", \"field_ref\": \"dim_transaction_type.transaction_type_id\", \"label_field_ref\": \"dim_transaction_type.transaction_type_name\", \"grain\": null, \"codelist_level\": null}]}, {\"name\": \"loai_khach\", \"display_name\": \"Loại khách\", \"description\": \"Khách hàng theo loại\", \"kind\": \"level\", \"codelist_ref\": null, \"levels\": [{\"name\": \"loai_khach\", \"display_name\": \"Loại khách\", \"field_ref\": \"dim_customer.customer_category_id\", \"label_field_ref\": \"dim_customer.customer_category_name\", \"grain\": null, \"codelist_level\": null}, {\"name\": \"khach_hang\", \"display_name\": \"Khách hàng\", \"field_ref\": \"dim_customer.customer_id\", \"label_field_ref\": \"dim_customer.customer_name\", \"grain\": null, \"codelist_level\": null}]}, {\"name\": \"nha_cung_cap\", \"display_name\": \"Nhà cung cấp\", \"description\": \"Nhà cung cấp theo loại\", \"kind\": \"level\", \"codelist_ref\": null, \"levels\": [{\"name\": \"loai_ncc\", \"display_name\": \"Loại nhà cung cấp\", \"field_ref\": \"dim_supplier.supplier_category_id\", \"label_field_ref\": \"dim_supplier.supplier_category_name\", \"grain\": null, \"codelist_level\": null}, {\"name\": \"nha_cung_cap\", \"display_name\": \"Nhà cung cấp\", \"field_ref\": \"dim_supplier.supplier_id\", \"label_field_ref\": \"dim_supplier.supplier_name\", \"grain\": null, \"codelist_level\": null}]}, {\"name\": \"thoi_gian_date_key\", \"display_name\": \"Thời gian (date_key)\", \"description\": \"Năm → Quý → Tháng → Ngày trên cùng trục thời gian.\", \"kind\": \"level\", \"codelist_ref\": null, \"levels\": [{\"name\": \"nam\", \"display_name\": \"Năm\", \"field_ref\": \"dim_date.date_key\", \"label_field_ref\": null, \"grain\": \"year\", \"codelist_level\": null}, {\"name\": \"quy\", \"display_name\": \"Quý\", \"field_ref\": \"dim_date.date_key\", \"label_field_ref\": null, \"grain\": \"quarter\", \"codelist_level\": null}, {\"name\": \"thang\", \"display_name\": \"Tháng\", \"field_ref\": \"dim_date.date_key\", \"label_field_ref\": null, \"grain\": \"month\", \"codelist_level\": null}, {\"name\": \"ngay\", \"display_name\": \"Ngày\", \"field_ref\": \"dim_date.date_key\", \"label_field_ref\": null, \"grain\": \"day\", \"codelist_level\": null}]}], \"display_name\": \"Star Công nợ\"}"
+    }
+  ]
+}

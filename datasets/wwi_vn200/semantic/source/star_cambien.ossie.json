@@ -1,0 +1,1048 @@
+{
+  "version": "1.0",
+  "name": "star_cambien",
+  "description": "Star này giám sát chuỗi lạnh: nhiệt độ kho lạnh và xe lạnh có nằm trong ngưỡng không, lúc nào vượt ngưỡng.",
+  "ai_context": {
+    "schema_drift": {
+      "summary": {
+        "ok": 0,
+        "added": 0,
+        "changed": 5,
+        "missing": 0,
+        "removed": 0,
+        "datasets": 5,
+        "unsupported": 0,
+        "type_changed": 22,
+        "related_tables": 0,
+        "datasets_changed": 5,
+        "datasets_checked": 5,
+        "unchecked_datasets": 0
+      },
+      "signature": "0636bd703a42bc2a41273a05d5aaee4e",
+      "checked_at": "2026-12-14T23:20:02.749566+00:00"
+    }
+  },
+  "datasets": [
+    {
+      "name": "agg_coldroom_hourly",
+      "description": "Nhiệt độ kho lạnh theo giờ. Chưa có ngưỡng cảnh báo.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "sensor_number",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "sensor_number"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Cho biết số liệu nhiệt độ của giờ này được đo bởi cảm biến (vị trí lạnh) nào.",
+          "ai_context": {
+            "synonyms": []
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": \"\", \"format\": \"\", \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số hiệu cảm biến\"}"
+            }
+          ]
+        },
+        {
+          "name": "hour_start",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "hour_start"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "timestamp",
+          "description": "Mốc giờ (bắt đầu giờ) mà số liệu nhiệt độ trong dòng này được gom về.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Giờ bắt đầu\"}"
+            }
+          ]
+        },
+        {
+          "name": "reading_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "reading_date"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày diễn ra các lần đo nhiệt độ trong kho lạnh.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày đo\"}"
+            }
+          ]
+        },
+        {
+          "name": "reading_count",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "reading_count"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int8",
+          "description": "Số lần đo nhiệt độ thu được trong giờ, cho biết mức độ đầy đủ của dữ liệu.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số lần đo\"}"
+            }
+          ]
+        },
+        {
+          "name": "min_temperature_c",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "min_temperature_c"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Nhiệt độ thấp nhất được ghi nhận tại cảm biến trong giờ, dùng để phát hiện nhiệt độ quá thấp.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhiệt độ thấp nhất (°C)\"}"
+            }
+          ]
+        },
+        {
+          "name": "max_temperature_c",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "max_temperature_c"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Nhiệt độ cao nhất được ghi nhận tại cảm biến trong giờ, dùng để phát hiện nguy cơ lạnh không đủ.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhiệt độ cao nhất (°C)\"}"
+            }
+          ]
+        },
+        {
+          "name": "avg_temperature_c",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "avg_temperature_c"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Mức nhiệt độ đại diện của giờ đó tại cảm biến, dùng theo dõi xu hướng nhiệt độ kho lạnh.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhiệt độ trung bình (°C)\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"a837178d-a197-43c4-a00a-8a8c999a609e\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"agg_coldroom_hourly\"}"
+        }
+      ]
+    },
+    {
+      "name": "agg_vehicle_daily",
+      "description": "Nhiệt độ xe lạnh theo ngày. Chưa có ngưỡng cảnh báo.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "vehicle_registration",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "vehicle_registration"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Biển số của xe được lắp cảm biến nhiệt độ kho lạnh, dùng để nhận biết xe khi theo dõi nhiệt độ.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Biển số xe\"}"
+            }
+          ]
+        },
+        {
+          "name": "chiller_sensor_number",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "chiller_sensor_number"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số hiệu cảm biến đo nhiệt độ kho lạnh trên xe (mỗi xe có thể có nhiều cảm biến).",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số hiệu cảm biến kho lạnh\"}"
+            }
+          ]
+        },
+        {
+          "name": "reading_date",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "reading_date"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày đo và tổng hợp số liệu nhiệt độ của xe.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày đo\"}"
+            }
+          ]
+        },
+        {
+          "name": "reading_count",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "reading_count"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int8",
+          "description": "Số lần cảm biến đo và ghi nhận nhiệt độ trong ngày.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số lần đo nhiệt độ\"}"
+            }
+          ]
+        },
+        {
+          "name": "min_temperature_c",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "min_temperature_c"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Nhiệt độ thấp nhất trong ngày của kho lạnh trên xe.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhiệt độ thấp nhất (°C)\"}"
+            }
+          ]
+        },
+        {
+          "name": "max_temperature_c",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "max_temperature_c"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Nhiệt độ cao nhất trong ngày của kho lạnh trên xe.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhiệt độ cao nhất (°C)\"}"
+            }
+          ]
+        },
+        {
+          "name": "avg_temperature_c",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "avg_temperature_c"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Nhiệt độ trung bình trong ngày của kho lạnh trên xe, thể hiện mức nhiệt bảo quản thông thường.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhiệt độ trung bình (°C)\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"a0c78aba-7f62-43b8-b4db-f3fcda495215\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"agg_vehicle_daily\"}"
+        }
+      ]
+    },
+    {
+      "name": "dim_date",
+      "description": "Lịch 2013-01-01 → 2016-12-31. Số đo cảm biến có từ 20/12/2015 (kho lạnh) và 01/01/2016 (xe) đến 31/05/2016. Cờ is_in_sales_data_range là phạm vi dữ liệu bán hàng, không phải phạm vi cảm biến.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "date_key",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "date_key"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "date",
+          "description": "Ngày cụ thể trên lịch mà dòng dữ liệu mô tả, dùng để gắn số liệu báo cáo với từng ngày.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày\"}"
+            }
+          ]
+        },
+        {
+          "name": "year",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "year"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Năm dương lịch mà ngày đó thuộc về, dùng để xem và so sánh số liệu theo từng năm.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Năm\"}"
+            }
+          ]
+        },
+        {
+          "name": "quarter",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "quarter"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Quý mà ngày đó thuộc về, dùng để theo dõi số liệu theo từng quý.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Quý (trong năm)\"}"
+            }
+          ]
+        },
+        {
+          "name": "month",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "month"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Tháng mà ngày đó thuộc về, dùng để theo dõi số liệu theo từng tháng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tháng (trong năm)\"}"
+            }
+          ]
+        },
+        {
+          "name": "day_of_month",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "day_of_month"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Ngày thứ mấy trong tháng, dùng để soi số liệu theo từng mốc ngày trong tháng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Ngày trong tháng\"}"
+            }
+          ]
+        },
+        {
+          "name": "year_month",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "year_month"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Kỳ tháng dạng gộp (năm và tháng), dùng để sắp xếp hoặc lọc số liệu theo các tháng liên tiếp.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Kỳ tháng (YYYY-MM)\"}"
+            }
+          ]
+        },
+        {
+          "name": "year_quarter",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "year_quarter"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Kỳ quý dạng gộp (năm và quý), dùng để nhóm số liệu theo từng quý và sắp xếp đúng thứ tự thời gian.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Kỳ quý (YYYY-Qn)\"}"
+            }
+          ]
+        },
+        {
+          "name": "iso_weekday",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "iso_weekday"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Thứ mấy trong tuần của ngày đó, dùng để so sánh số liệu giữa các ngày trong tuần.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thứ trong tuần (ISO)\"}"
+            }
+          ]
+        },
+        {
+          "name": "weekday_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "weekday_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Tên gọi thứ trong tuần (thứ Hai, thứ Ba...), giúp hiển thị và nhóm số liệu theo ngày trong-weeko một cách dễ hiểu.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên thứ trong tuần\"}"
+            }
+          ]
+        },
+        {
+          "name": "iso_week",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "iso_week"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Ngày đó nằm trong tuần thứ mấy của năm, dùng để theo dõi số liệu theo từng tuần.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tuần ISO trong năm\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_weekend",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_weekend"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Cho biết ngày đó có phải ngày cuối tuần hay ngày làm việc, dùng để so sánh tình hình kinh doanh giữa cuối tuần và ngày thường.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Cuối tuần\"}"
+            }
+          ]
+        },
+        {
+          "name": "holiday_name",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "holiday_name"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "text",
+          "description": "Tên ngày lễ nếu ngày đó là ngày lễ, dùng để phân tích biến động số liệu trong các dịp lễ.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Tên ngày lễ\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_in_sales_data_range",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_in_sales_data_range"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "true với các ngày từ 01/01/2013 đến 31/05/2016 (khoảng có dữ liệu bán hàng, mua hàng, công nợ, giao hàng); false với 01/06/2016–31/12/2016. Dùng để biết kỳ được hỏi nằm ngoài dữ liệu hay chưa trọn.",
+          "ai_context": {
+            "synonyms": [
+              "\"phạm vi dữ liệu\"",
+              "\"khoảng có dữ liệu\"",
+              "\"ngày có số liệu\"",
+              "phạm vi dữ liệu",
+              "khoảng có dữ liệu",
+              "ngày có số liệu"
+            ]
+          },
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": \"\", \"format\": \"\", \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Có dữ liệu bán hàng\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"db3b9393-1c05-4f66-96dd-5bfab3c8e4c2\"}, \"grain\": \"\", \"default_time_field\": null, \"display_name\": \"dim_date\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_coldroom_reading",
+      "description": "Chuỗi nhiệt độ kho lạnh đầy đủ (4 cảm biến).",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "reading_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "reading_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int8",
+          "description": "Mã số phân biệt mỗi lần đo nhiệt độ được ghi vào hệ thống.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã lần đo\"}"
+            }
+          ]
+        },
+        {
+          "name": "sensor_number",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "sensor_number"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số hiệu của cảm biến nhiệt đo; dùng để phân biệt các thiết bị đo và soi số liệu theo từng điểm đo trong kho.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số hiệu cảm biến\"}"
+            }
+          ]
+        },
+        {
+          "name": "recorded_at",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "recorded_at"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "timestamp",
+          "description": "Thời điểm thực tế cảm biến đo và ghi lại nhiệt độ của kho lạnh.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thời điểm đo\"}"
+            }
+          ]
+        },
+        {
+          "name": "temperature_c",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "temperature_c"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Nhiệt độ ghi nhận được của kho lạnh tại thời điểm đo, dùng để giám sát điều kiện bảo quản và phát hiện nhiệt độ vượt ngưỡng.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhiệt độ (°C)\"}"
+            }
+          ]
+        },
+        {
+          "name": "is_latest",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "is_latest"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "bool",
+          "description": "Cho biết đây có phải là lần đo gần nhất hay không; dùng để lấy nhanh nhiệt độ hiện tại của kho mà không phải truy vấn toàn bộ lịch sử.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Là lần đo mới nhất\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"602bfc31-a145-44ea-ad5a-9ed15aef370b\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"fact_coldroom_reading\"}"
+        }
+      ]
+    },
+    {
+      "name": "fact_vehicle_reading",
+      "description": "Nhiệt độ xe lạnh và tọa độ.",
+      "source": null,
+      "primary_key": [],
+      "fields": [
+        {
+          "name": "reading_id",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "reading_id"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int8",
+          "description": "Số định danh riêng cho mỗi lần ghi nhận số liệu trên xe, dùng phân biệt các lần đo.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Mã bản ghi\"}"
+            }
+          ]
+        },
+        {
+          "name": "vehicle_registration",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "vehicle_registration"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "varchar",
+          "description": "Biển số của xe được gắn cảm biến, cho biết số liệu nhiệt độ và vị trí thuộc về xe nào.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Biển số xe\"}"
+            }
+          ]
+        },
+        {
+          "name": "chiller_sensor_number",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "chiller_sensor_number"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "int4",
+          "description": "Số hiệu cảm biến nhiệt độ (khoang lạnh) trên xe đã thực hiện phép đo.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Số hiệu cảm biến lạnh\"}"
+            }
+          ]
+        },
+        {
+          "name": "recorded_at",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "recorded_at"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": true
+          },
+          "datatype": "timestamp",
+          "description": "Thời điểm xe đo và ghi lại nhiệt độ cùng vị trí.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"time_dimension\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Thời điểm ghi nhận\"}"
+            }
+          ]
+        },
+        {
+          "name": "temperature_c",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "temperature_c"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Nhiệt độ trong khoang lạnh của xe tại thời điểm đo, dùng theo dõi việc duy trì chuỗi lạnh.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Nhiệt độ (°C)\"}"
+            }
+          ]
+        },
+        {
+          "name": "latitude",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "latitude"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Vĩ độ cho biết vị trí của xe khi đo nhiệt độ, chủ yếu dùng hiển thị trên bản đồ.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Vĩ độ\"}"
+            }
+          ]
+        },
+        {
+          "name": "longitude",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "longitude"
+              }
+            ]
+          },
+          "dimension": {
+            "is_time": false
+          },
+          "datatype": "numeric",
+          "description": "Kinh độ cho biết vị trí của xe khi đo nhiệt độ, chủ yếu dùng hiển thị trên bản đồ.",
+          "ai_context": {},
+          "custom_extensions": [
+            {
+              "vendor_name": "DMP_CORE",
+              "data": "{\"kind\": \"attribute\", \"unit\": null, \"format\": null, \"time_grains\": null, \"value_list_id\": null, \"conformed_dimension\": null, \"conformed_codelist\": null, \"codelist_version_pin\": null, \"glossary_term_id\": null, \"display_name\": \"Kinh độ\"}"
+            }
+          ]
+        }
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"binding_type\": \"catalog_dataset\", \"binding_ref\": {\"dataset_id\": \"f603e238-e1fa-4d05-8cca-6cfeb4dbd7cc\"}, \"grain\": null, \"default_time_field\": null, \"display_name\": \"fact_vehicle_reading\"}"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "agg_coldroom_hourly - dim_date",
+      "from": "agg_coldroom_hourly",
+      "to": "dim_date",
+      "from_columns": [
+        "reading_date"
+      ],
+      "to_columns": [
+        "date_key"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    },
+    {
+      "name": "agg_vehicle_daily - dim_date",
+      "from": "agg_vehicle_daily",
+      "to": "dim_date",
+      "from_columns": [
+        "reading_date"
+      ],
+      "to_columns": [
+        "date_key"
+      ],
+      "custom_extensions": [
+        {
+          "vendor_name": "DMP_CORE",
+          "data": "{\"cardinality\": \"many_to_one\", \"join_type\": \"left\"}"
+        }
+      ]
+    }
+  ],
+  "metrics": [],
+  "custom_extensions": [
+    {
+      "vendor_name": "DMP_CORE",
+      "data": "{\"hierarchies\": [{\"name\": \"thoi_gian_date_key\", \"display_name\": \"Thời gian (date_key)\", \"description\": \"Năm → Quý → Tháng → Ngày trên cùng trục thời gian.\", \"kind\": \"level\", \"codelist_ref\": null, \"levels\": [{\"name\": \"nam\", \"display_name\": \"Năm\", \"field_ref\": \"dim_date.date_key\", \"label_field_ref\": null, \"grain\": \"year\", \"codelist_level\": null}, {\"name\": \"quy\", \"display_name\": \"Quý\", \"field_ref\": \"dim_date.date_key\", \"label_field_ref\": null, \"grain\": \"quarter\", \"codelist_level\": null}, {\"name\": \"thang\", \"display_name\": \"Tháng\", \"field_ref\": \"dim_date.date_key\", \"label_field_ref\": null, \"grain\": \"month\", \"codelist_level\": null}, {\"name\": \"ngay\", \"display_name\": \"Ngày\", \"field_ref\": \"dim_date.date_key\", \"label_field_ref\": null, \"grain\": \"day\", \"codelist_level\": null}]}, {\"name\": \"xe_cam_bien\", \"display_name\": \"Xe lạnh và cảm biến\", \"description\": \"Xe lạnh và cảm biến\", \"kind\": \"level\", \"codelist_ref\": null, \"levels\": [{\"name\": \"xe\", \"display_name\": \"Xe\", \"field_ref\": \"agg_vehicle_daily.vehicle_registration\", \"label_field_ref\": null, \"grain\": null, \"codelist_level\": null}, {\"name\": \"cam_bien\", \"display_name\": \"Cảm biến\", \"field_ref\": \"agg_vehicle_daily.chiller_sensor_number\", \"label_field_ref\": null, \"grain\": null, \"codelist_level\": null}]}], \"display_name\": \"Star Cảm biến nhiệt độ\"}"
+    }
+  ]
+}
