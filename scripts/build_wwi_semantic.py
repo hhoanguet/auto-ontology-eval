@@ -117,11 +117,14 @@ def split_synonyms(description):
 
 def build() -> dict:
     metrics, fields = {}, {}
+    time_fields: dict[str, dict[str, str]] = {}  # table -> {date column: description}
     for f in sorted(SRC.glob("*.ossie.json")):
         d = json.loads(f.read_text())
         model = d["name"].replace("start_", "star_")
         for ds in d["datasets"]:
             for fl in ds["fields"]:
+                if (fl.get("dimension") or {}).get("is_time"):
+                    time_fields.setdefault(ds["name"], {})[fl["name"]] = " ".join((fl.get("description") or "").split())
                 expr = fl["expression"]["dialects"][0]["expression"]
                 if expr != fl["name"]:
                     fields[f"{ds['name']}.{fl['name']}"] = {
@@ -146,6 +149,9 @@ def build() -> dict:
     for name, m in metrics.items():
         t = T.METRICS[name]
         m.update(base=f"gold.{t['base']}", date=t["date"], join=t["join"], note=t["note"])
+        # The other dates the layer marks as time fields on the same table: a
+        # question about another event (invoiced, delivered, due) filters by it.
+        m["other_dates"] = {c: desc for c, desc in time_fields.get(t["base"], {}).items() if c != t["date"]}
         m["sql"] = t["query"] or (
             f"SELECT {t['sql']} FROM gold.{t['base']} f {t['join']} WHERE f.{t['date']} BETWEEN :start AND :end".replace("  ", " ")
             if "::" not in t["date"] else

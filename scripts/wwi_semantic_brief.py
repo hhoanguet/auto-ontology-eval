@@ -26,7 +26,11 @@ HEADER = """\
 
 Các định nghĩa dưới đây là định nghĩa nghiệp vụ đã thống nhất cho dữ liệu WWI trong schema gold.
 Khi câu hỏi hỏi một chỉ số có trong danh sách, hãy dùng đúng công thức SQL của chỉ số đó
-(chỉ thay kỳ, bộ lọc, cách nhóm). Khi câu hỏi dùng một từ đồng nghĩa, hiểu theo khái niệm tương ứng.
+(chỉ thay kỳ, bộ lọc, cách nhóm).
+Chọn cột ngày lọc kỳ theo sự kiện mà câu hỏi gắn với kỳ đó (đặt, xuất hóa đơn, hẹn giao, giao xong, nhận
+hàng, tất toán...): lấy cột ngày của sự kiện ấy trong "Ngày khác" của chỉ số, thay cho ngày mặc định
+(không lọc thêm theo ngày mặc định; cột thời điểm thì so theo ::date). Chỉ dùng ngày mặc định khi câu hỏi
+không gắn kỳ với sự kiện nào khác. Khi câu hỏi dùng một từ đồng nghĩa, hiểu theo khái niệm tương ứng.
 Trong SQL mẫu, :start và :end là ngày đầu và cuối kỳ (cả hai đầu), f là bảng fact của chỉ số.
 """
 
@@ -87,7 +91,14 @@ def ontology_part(nodes) -> list[str]:
 
 
 def catalog_part(cat) -> list[str]:
-    out = ["\n### Chỉ số", cat["stock_group_note"]]
+    out = ["\n### Cột ngày của các bảng fact"]
+    dates: dict[str, dict[str, str]] = {}
+    for m in cat["metrics"].values():
+        dates.setdefault(m["base"], {}).update(m.get("other_dates", {}))
+    for table, cols in sorted(dates.items()):
+        if cols:
+            out.append(f"- {table}: " + "; ".join(f"{c} ({d})" if d else c for c, d in cols.items()))
+    out += ["\n### Chỉ số", cat["stock_group_note"]]
     by_model: dict[str, list] = {}
     for name, m in cat["metrics"].items():
         by_model.setdefault(m["model"], []).append((name, m))
@@ -103,7 +114,9 @@ def catalog_part(cat) -> list[str]:
             if m["description"]:
                 out.append(f"  - {clean(m['description'])}")
             if "BETWEEN :start" in m["sql"] and m["sql"].startswith("SELECT"):
-                out.append(f"  - Kỳ tính theo: {m['base']}.{m['date']}")
+                out.append(f"  - Kỳ tính theo (mặc định): {m['base']}.{m['date']}")
+                if m.get("other_dates"):
+                    out.append(f"  - Ngày khác: {', '.join(m['other_dates'])}")
             out.append(f"  - SQL: `{m['sql']}`")
             if m["note"]:
                 out.append(f"  - Lưu ý: {m['note']}")

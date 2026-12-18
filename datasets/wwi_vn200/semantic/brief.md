@@ -2,7 +2,11 @@
 
 Các định nghĩa dưới đây là định nghĩa nghiệp vụ đã thống nhất cho dữ liệu WWI trong schema gold.
 Khi câu hỏi hỏi một chỉ số có trong danh sách, hãy dùng đúng công thức SQL của chỉ số đó
-(chỉ thay kỳ, bộ lọc, cách nhóm). Khi câu hỏi dùng một từ đồng nghĩa, hiểu theo khái niệm tương ứng.
+(chỉ thay kỳ, bộ lọc, cách nhóm).
+Chọn cột ngày lọc kỳ theo sự kiện mà câu hỏi gắn với kỳ đó (đặt, xuất hóa đơn, hẹn giao, giao xong, nhận
+hàng, tất toán...): lấy cột ngày của sự kiện ấy trong "Ngày khác" của chỉ số, thay cho ngày mặc định
+(không lọc thêm theo ngày mặc định; cột thời điểm thì so theo ::date). Chỉ dùng ngày mặc định khi câu hỏi
+không gắn kỳ với sự kiện nào khác. Khi câu hỏi dùng một từ đồng nghĩa, hiểu theo khái niệm tương ứng.
 Trong SQL mẫu, :start và :end là ngày đầu và cuối kỳ (cả hai đầu), f là bảng fact của chỉ số.
 
 ### Phạm vi
@@ -65,204 +69,243 @@ WWI – Bán sỉ: Nhà nhập khẩu và bán sỉ hàng novelty tại Mỹ; d�
 - Dòng đơn mua — đặt mua từ → Nhà cung cấp
 - Dòng đơn hàng — đặt mặt hàng → Mặt hàng
 
+### Cột ngày của các bảng fact
+- gold.fact_customer_txn: finalization_date (Ngày giao dịch được hoàn tất đối chiếu, chốt sổ.)
+- gold.fact_delivery: ready_at (Thời điểm đơn hàng sẵn sàng bàn giao cho khâu vận chuyển, dùng làm mốc bắt đầu tính thời gian giao hàng.); first_attempt_at (Thời điểm lần giao đầu tiên diễn ra, dùng để đo thời gian từ lúc sẵn sàng đến khi bắt đầu giao hàng.); delivered_at (Thời điểm hàng được giao thành công tới khách; nếu để trống nghĩa là đơn chưa giao xong.)
+- gold.fact_delivery_event: event_at (Thời gian thực tế sự kiện giao hàng diễn ra.)
+- gold.fact_invoice_line: order_date (Ngày khách hàng đặt đơn hàng.); invoice_date (Ngày xuất hóa đơn; mốc thời gian mặc định của doanh thu, lợi nhuận gộp và số lượng bán.)
+- gold.fact_order: expected_delivery_date (Ngày dự kiến nhận hàng của khách, dùng làm mốc chuẩn để đánh giá việc giao hàng đúng hẹn.); invoice_date (Ngày hóa đơn được lập, dùng làm mốc thống kê doanh thu theo ngày xuất hóa đơn.); confirmed_delivery_at (Thời điểm đơn hàng được xác nhận giao xong, dùng đánh giá tốc độ và tiến độ giao hàng.); order_date (Ngày khách đặt đơn. Dùng thống kê số đơn và giá trị đặt hàng theo thời gian; doanh thu tính theo ngày xuất hóa đơn (fact_invoice_line.invoice_date), không theo cột này.)
+- gold.fact_purchase_order_line: expected_delivery_date (Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.); last_receipt_date (Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này.)
+- gold.fact_stock_movement: occurred_at (Thời điểm chính xác hàng được nhập hoặc xuất kho.)
+
 ### Chỉ số
 Lọc theo nhóm hàng: f.stock_item_id IN (SELECT b.stock_item_id FROM gold.bridge_stock_item_stock_group b JOIN gold.dim_stock_group g ON g.stock_group_id = b.stock_group_id WHERE g.stock_group_name = '...'); một mặt hàng có thể thuộc nhiều nhóm.
 
 #### star_congno
 - `ap_invoiced_amount_inc_tax` — Phải trả phát sinh (USD)
   - Tổng hóa đơn NCC gồm thuế
-  - Kỳ tính theo: gold.fact_supplier_txn.transaction_date
+  - Kỳ tính theo (mặc định): gold.fact_supplier_txn.transaction_date
   - SQL: `SELECT SUM(f.transaction_amount) FILTER (WHERE f.transaction_type_id = 5) FROM gold.fact_supplier_txn f WHERE f.transaction_date BETWEEN :start AND :end`
 - `ap_open_balance` — Phải trả còn lại (USD); còn gọi: AP còn treo, công nợ phải trả còn lại
   - Số phải trả chưa tất toán tại cuối dữ liệu.
-  - Kỳ tính theo: gold.fact_supplier_txn.transaction_date
+  - Kỳ tính theo (mặc định): gold.fact_supplier_txn.transaction_date
   - SQL: `SELECT SUM(f.outstanding_balance) FILTER (WHERE NOT f.is_finalized) FROM gold.fact_supplier_txn f WHERE f.transaction_date BETWEEN :start AND :end`
 - `ap_payment_issued` — Tiền đã trả (USD)
   - Tổng tiền đã thanh toán cho NCC
-  - Kỳ tính theo: gold.fact_supplier_txn.transaction_date
+  - Kỳ tính theo (mặc định): gold.fact_supplier_txn.transaction_date
   - SQL: `SELECT SUM(f.payment_issued_amount) FROM gold.fact_supplier_txn f WHERE f.transaction_date BETWEEN :start AND :end`
 - `ap_purchase_amount_ex_tax` — Giá trị hóa đơn NCC (trước thuế) (USD)
   - Tổng giá trị hóa đơn NCC trước thuế
-  - Kỳ tính theo: gold.fact_supplier_txn.transaction_date
+  - Kỳ tính theo (mặc định): gold.fact_supplier_txn.transaction_date
   - SQL: `SELECT SUM(f.purchase_amount_ex_tax) FROM gold.fact_supplier_txn f WHERE f.transaction_date BETWEEN :start AND :end`
 - `ar_invoiced_amount` — Phải thu phát sinh (USD); còn gọi: AR phát sinh, ghi nợ phải thu
   - Tổng tiền ghi nợ phải thu từ hóa đơn bán hàng, gồm thuế. Gắn với khách nhận hóa đơn (bill-to): trụ sở chuỗi với khách thuộc chuỗi, chính khách đó với khách lẻ; không phải cửa hàng mua. Từ đồng nghĩa: AR phát sinh, ghi nợ phải thu, phải thu phát sinh.
-  - Kỳ tính theo: gold.fact_customer_txn.transaction_date
+  - Kỳ tính theo (mặc định): gold.fact_customer_txn.transaction_date
+  - Ngày khác: finalization_date
   - SQL: `SELECT SUM(f.invoiced_amount) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end`
   - Lưu ý: Gắn với khách nhận hóa đơn: fact_customer_txn.customer_id là khách nhận hóa đơn (bill-to).
 - `ar_net_movement` — Biến động phải thu ròng (USD)
   - Phát sinh trừ tiền đã thu trong kỳ
-  - Kỳ tính theo: gold.fact_customer_txn.transaction_date
+  - Kỳ tính theo (mặc định): gold.fact_customer_txn.transaction_date
+  - Ngày khác: finalization_date
   - SQL: `SELECT SUM(f.transaction_amount) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end`
 - `ar_open_balance` — Phải thu còn lại (USD); còn gọi: AR còn lại, công nợ phải thu hiện tại
   - Số phải thu chưa tất toán tại cuối dữ liệu.
-  - Kỳ tính theo: gold.fact_customer_txn.transaction_date
+  - Kỳ tính theo (mặc định): gold.fact_customer_txn.transaction_date
+  - Ngày khác: finalization_date
   - SQL: `SELECT SUM(f.outstanding_balance) FILTER (WHERE NOT f.is_finalized) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end`
 - `ar_payment_received` — Tiền đã thu (USD)
   - Tổng tiền khách đã trả
-  - Kỳ tính theo: gold.fact_customer_txn.transaction_date
+  - Kỳ tính theo (mặc định): gold.fact_customer_txn.transaction_date
+  - Ngày khác: finalization_date
   - SQL: `SELECT SUM(f.payment_received_amount) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end`
 - `collection_rate` — Tỷ lệ thu tiền (%)
   - Tiền đã thu trên tiền đã xuất hóa đơn
-  - Kỳ tính theo: gold.fact_customer_txn.transaction_date
+  - Kỳ tính theo (mặc định): gold.fact_customer_txn.transaction_date
+  - Ngày khác: finalization_date
   - SQL: `SELECT 100.0 * SUM(f.payment_received_amount) / NULLIF(SUM(f.invoiced_amount), 0) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end`
 - `overdue_balance` — Phải thu quá hạn (USD)
   - Phần phải thu chưa tất toán đã quá hạn thanh toán (tính đến 31/05/2016)
-  - Kỳ tính theo: gold.fact_customer_txn.transaction_date
+  - Kỳ tính theo (mặc định): gold.fact_customer_txn.transaction_date
+  - Ngày khác: finalization_date
   - SQL: `SELECT COALESCE(SUM(f.outstanding_balance) FILTER (WHERE NOT f.is_finalized AND DATE '2016-05-31' > f.transaction_date + c.payment_days), 0) FROM gold.fact_customer_txn f JOIN gold.dim_customer c ON c.customer_id = f.customer_id WHERE f.transaction_date BETWEEN :start AND :end`
   - Lưu ý: Tính tại 31/05/2016: chưa tất toán và đã qua hạn (ngày bút toán + số ngày được nợ).
 
 #### star_dathang
 - `aov` — Giá trị đơn trung bình (USD/đơn); còn gọi: AOV, giá trị đơn bình quân
   - Giá trị bình quân một đơn, trước thuế.
-  - Kỳ tính theo: gold.fact_order.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order.order_date
+  - Ngày khác: expected_delivery_date, invoice_date, confirmed_delivery_at
   - SQL: `SELECT SUM(f.order_value_ex_tax) / NULLIF(COUNT(DISTINCT f.order_id), 0) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end`
   - Lưu ý: Giá trị đặt bình quân mỗi đơn, trước thuế.
 - `avg_delay_days` — Chênh lệch ngày giao bình quân (ngày)
   - Trung bình (ngày giao thực tế − ngày hẹn) trên mọi đơn đã giao, gồm cả đơn đúng hẹn (0) và giao sớm (âm). Không phải độ trễ của riêng đơn trễ.
-  - Kỳ tính theo: gold.fact_order.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order.order_date
+  - Ngày khác: expected_delivery_date, invoice_date, confirmed_delivery_at
   - SQL: `SELECT AVG(f.delivery_delay_days) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end`
 - `backorder_rate` — Tỷ lệ đơn phải tách đơn bù (%)
   - Tỷ lệ đơn gốc phải tách đơn bù trên tổng số đơn (gồm cả đơn bù). Mỗi đơn gốc tách đúng một đơn bù nên con số bằng tỷ lệ đơn bù.
-  - Kỳ tính theo: gold.fact_order.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order.order_date
+  - Ngày khác: expected_delivery_date, invoice_date, confirmed_delivery_at
   - SQL: `SELECT 100.0 * COUNT(*) FILTER (WHERE f.has_backorder) / NULLIF(COUNT(DISTINCT f.order_id), 0) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end`
 - `backordered_order_count` — Số đơn phải tách đơn bù (đơn)
   - Số đơn gốc không giao đủ một lần, phải tạo đơn bù
-  - Kỳ tính theo: gold.fact_order.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order.order_date
+  - Ngày khác: expected_delivery_date, invoice_date, confirmed_delivery_at
   - SQL: `SELECT COUNT(*) FILTER (WHERE f.has_backorder) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end`
 - `invoiced_order_count` — Số đơn đã xuất hóa đơn (đơn)
   - Số đơn đã có hóa đơn
-  - Kỳ tính theo: gold.fact_order.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order.order_date
+  - Ngày khác: expected_delivery_date, invoice_date, confirmed_delivery_at
   - SQL: `SELECT COUNT(*) FILTER (WHERE f.is_invoiced) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end`
 - `invoiced_rate` — Tỷ lệ đơn đã xuất hóa đơn (%)
   - Tỷ lệ đơn đã chuyển thành hóa đơn
-  - Kỳ tính theo: gold.fact_order.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order.order_date
+  - Ngày khác: expected_delivery_date, invoice_date, confirmed_delivery_at
   - SQL: `SELECT 100.0 * COUNT(*) FILTER (WHERE f.is_invoiced) / NULLIF(COUNT(DISTINCT f.order_id), 0) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end`
 - `lines_per_order` — Số dòng bình quân / đơn (dòng / đơn)
   - Số mặt hàng bình quân trên một đơn
-  - Kỳ tính theo: gold.fact_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order_line.order_date
   - SQL: `SELECT COUNT(*)::numeric / NULLIF(COUNT(DISTINCT f.order_id), 0) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `median_delay_days` — Chênh lệch ngày giao trung vị (ngày)
   - Trung vị (ngày giao thực tế − ngày hẹn) trên mọi đơn đã giao, gồm đơn đúng hẹn.
-  - Kỳ tính theo: gold.fact_order.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order.order_date
+  - Ngày khác: expected_delivery_date, invoice_date, confirmed_delivery_at
   - SQL: `SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY f.delivery_delay_days) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end`
 - `on_time_rate` — Tỷ lệ giao đúng hẹn (%); còn gọi: OTD, on-time delivery, tỷ lệ giao đúng hạn
   - Tỷ lệ đơn đã giao không muộn hơn ngày hẹn; kỳ tính theo ngày hẹn giao.
-  - Kỳ tính theo: gold.fact_order.expected_delivery_date
+  - Kỳ tính theo (mặc định): gold.fact_order.expected_delivery_date
+  - Ngày khác: order_date, invoice_date, confirmed_delivery_at
   - SQL: `SELECT 100.0 * COUNT(*) FILTER (WHERE f.delivery_delay_days <= 0) / NULLIF(COUNT(f.delivery_delay_days), 0) FROM gold.fact_order f WHERE f.expected_delivery_date BETWEEN :start AND :end`
   - Lưu ý: Mẫu số chỉ gồm đơn đã giao; kỳ tính theo ngày hẹn giao.
 - `order_count` — Số đơn hàng (đơn)
   - Tổng số đơn đặt hàng, gồm cả đơn bù
-  - Kỳ tính theo: gold.fact_order.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order.order_date
+  - Ngày khác: expected_delivery_date, invoice_date, confirmed_delivery_at
   - SQL: `SELECT COUNT(DISTINCT f.order_id) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end`
   - Lưu ý: Gồm cả đơn bù.
 - `order_line_count` — Số dòng đơn (dòng)
   - Số dòng hàng trên các đơn
-  - Kỳ tính theo: gold.fact_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order_line.order_date
   - SQL: `SELECT COUNT(*) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `order_value_ex_tax` — Giá trị đơn (chưa thuế) (USD)
   - Tổng giá trị hàng khách đặt, trước thuế; không phải doanh thu
-  - Kỳ tính theo: gold.fact_order.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order.order_date
+  - Ngày khác: expected_delivery_date, invoice_date, confirmed_delivery_at
   - SQL: `SELECT SUM(f.order_value_ex_tax) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end`
   - Lưu ý: Giá trị đặt hàng, không phải doanh thu.
 - `order_value_inc_tax` — Giá trị đơn (gồm thuế) (USD)
   - Tổng giá trị hàng đặt, đã gồm thuế
-  - Kỳ tính theo: gold.fact_order.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order.order_date
+  - Ngày khác: expected_delivery_date, invoice_date, confirmed_delivery_at
   - SQL: `SELECT SUM(f.order_value_inc_tax) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end`
 - `ordered_quantity` — Số lượng đặt (đơn vị hàng)
   - Tổng số lượng khách đặt
-  - Kỳ tính theo: gold.fact_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order_line.order_date
   - SQL: `SELECT SUM(f.quantity) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `original_order_count` — Số đơn khách tự đặt (đơn)
   - Số đơn khách tự đặt, không tính đơn bù
-  - Kỳ tính theo: gold.fact_order.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order.order_date
+  - Ngày khác: expected_delivery_date, invoice_date, confirmed_delivery_at
   - SQL: `SELECT COUNT(*) FILTER (WHERE NOT f.is_backorder_order) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end`
   - Lưu ý: Đơn khách tự đặt, không tính đơn bù.
 - `pick_fill_rate` — Tỷ lệ soạn đủ (%)
   - Số lượng đã soạn trên số lượng đặt
-  - Kỳ tính theo: gold.fact_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order_line.order_date
   - SQL: `SELECT 100.0 * SUM(f.picked_quantity) / NULLIF(SUM(f.quantity), 0) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `picked_quantity` — Số lượng đã soạn (đơn vị hàng)
   - Tổng số lượng kho đã soạn
-  - Kỳ tính theo: gold.fact_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order_line.order_date
   - SQL: `SELECT SUM(f.picked_quantity) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `short_pick_line_rate` — Tỷ lệ dòng soạn thiếu (%)
   - Tỷ lệ dòng đơn bị soạn thiếu
-  - Kỳ tính theo: gold.fact_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order_line.order_date
   - SQL: `SELECT 100.0 * COUNT(*) FILTER (WHERE f.is_short_picked) / NULLIF(COUNT(*), 0) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `short_picked_line_count` — Số dòng soạn thiếu (dòng)
   - Số dòng đơn soạn ít hơn số lượng đặt
-  - Kỳ tính theo: gold.fact_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_order_line.order_date
   - SQL: `SELECT COUNT(*) FILTER (WHERE f.is_short_picked) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end`
 
 #### star_doanhthu
 - `active_customer_count` — Số khách có mua (khách)
   - Số khách có ít nhất một hóa đơn trong kỳ
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT COUNT(DISTINCT f.customer_id) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
 - `avg_promo_discount_rate` — Mức giảm bình quân của khuyến mãi (%)
   - Mức giảm danh nghĩa bình quân trên doanh thu khuyến mãi
-  - Kỳ tính theo: gold.fact_promoted_sale.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_promoted_sale.invoice_date
   - SQL: `SELECT 100.0 * SUM(f.nominal_discount) / NULLIF(SUM(f.revenue_ex_tax), 0) FROM gold.fact_promoted_sale f WHERE f.invoice_date BETWEEN :start AND :end`
 - `avg_selling_price` — Giá bán bình quân (USD / đơn vị hàng)
   - Doanh thu bình quân trên mỗi đơn vị bán
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT SUM(f.revenue_ex_tax) / NULLIF(SUM(f.quantity), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
 - `cost_of_sales` — Giá vốn hàng bán (USD); còn gọi: COGS, giá vốn
   - Tổng giá vốn của hàng đã bán.
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT SUM(f.cost_of_sales) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
 - `gross_margin` — Biên lợi nhuận gộp (%); còn gọi: GP margin, biên gộp, tỷ suất lợi nhuận gộp
   - Lợi nhuận gộp trên doanh thu trước thuế.
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT 100.0 * SUM(f.gross_profit) / NULLIF(SUM(f.revenue_ex_tax), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
 - `gross_profit` — Lợi nhuận gộp (USD); còn gọi: GP, lãi gộp
   - Doanh thu trước thuế trừ giá vốn.
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT SUM(f.gross_profit) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
 - `invoice_count` — Số hóa đơn (hóa đơn)
   - Số hóa đơn khác nhau
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT COUNT(DISTINCT f.invoice_id) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
 - `item_sold_count` — Số mặt hàng có bán (mặt hàng)
   - Số mặt hàng có phát sinh bán
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT COUNT(DISTINCT f.stock_item_id) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
 - `nominal_discount` — Mức giảm khuyến mãi (danh nghĩa) (USD)
   - Doanh thu khuyến mãi × % giảm; chưa xác nhận đã trừ trong giá bán
-  - Kỳ tính theo: gold.fact_promoted_sale.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_promoted_sale.invoice_date
   - SQL: `SELECT SUM(f.nominal_discount) FROM gold.fact_promoted_sale f WHERE f.invoice_date BETWEEN :start AND :end`
 - `promoted_revenue` — Doanh thu có khuyến mãi (USD)
   - Doanh thu trước thuế của dòng thuộc phạm vi khuyến mãi
-  - Kỳ tính theo: gold.fact_promoted_sale.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_promoted_sale.invoice_date
   - SQL: `SELECT SUM(f.revenue_ex_tax) FROM gold.fact_promoted_sale f WHERE f.invoice_date BETWEEN :start AND :end`
 - `promoted_revenue_share` — Tỷ trọng doanh thu có khuyến mãi (%)
   - Phần doanh thu thuộc phạm vi khuyến mãi
-  - Kỳ tính theo: gold.fact_promoted_sale.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_promoted_sale.invoice_date
   - SQL: `SELECT 100.0 * (SELECT SUM(revenue_ex_tax) FROM gold.fact_promoted_sale WHERE invoice_date BETWEEN :start AND :end) / NULLIF((SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN :start AND :end), 0)`
   - Lưu ý: Hai fact: tổng từng bảng riêng rồi chia, không join.
 - `quantity_sold` — Số lượng bán (đơn vị hàng)
   - Tổng số lượng trên hóa đơn
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT SUM(f.quantity) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
 - `revenue` — Doanh thu (USD); còn gọi: doanh số, doanh thu thuần, sales, revenue
   - Doanh thu trước thuế theo ngày hóa đơn. Measure mặc định khi hỏi doanh thu.
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT SUM(f.revenue_ex_tax) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
   - Lưu ý: Measure mặc định khi hỏi doanh thu: trước thuế, theo ngày hóa đơn. Không dùng giá trị đơn đặt (fact_order).
 - `revenue_bill_to` — Doanh thu theo khách nhận hóa đơn (USD)
   - Doanh thu trước thuế gán cho khách nhận hóa đơn (bill-to) thay vì cửa hàng mua. Khách thuộc chuỗi: khách nhận hóa đơn là trụ sở chuỗi. Khách lẻ: trùng với khách mua. Số tiền gồm thuế ghi nợ cho khách nằm ở ar_invoiced_amount (star_congno).
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT SUM(f.revenue_ex_tax) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
   - Lưu ý: Theo khách nhận hóa đơn: nhóm hoặc lọc theo f.bill_to_customer_id thay vì f.customer_id. Trước thuế.
 - `revenue_by_order_date` — Doanh thu của đơn đặt trong kỳ (USD)
   - Doanh thu của các đơn đặt trong kỳ (lọc theo ngày đặt, không theo ngày xuất hóa đơn)
-  - Kỳ tính theo: gold.fact_invoice_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.order_date
+  - Ngày khác: invoice_date
   - SQL: `SELECT SUM(f.revenue_ex_tax) FROM gold.fact_invoice_line f WHERE f.order_date BETWEEN :start AND :end`
   - Lưu ý: Doanh thu (đã xuất hóa đơn, trước thuế) của các đơn đặt trong kỳ: lọc theo f.order_date.
 - `revenue_inc_tax` — Doanh thu gồm thuế (USD)
   - Doanh thu đã gồm thuế
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT SUM(f.revenue_inc_tax) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
 - `revenue_mom` — Tăng trưởng doanh thu so tháng trước (%)
   - Mức tăng giảm so với tháng liền trước
@@ -270,11 +313,13 @@ Lọc theo nhóm hàng: f.stock_item_id IN (SELECT b.stock_item_id FROM gold.bri
   - Lưu ý: So với tháng liền trước; :month_start là ngày đầu tháng đang xem.
 - `revenue_per_customer` — Doanh thu / khách (USD / khách)
   - Doanh thu bình quân trên mỗi khách có mua
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT SUM(f.revenue_ex_tax) / NULLIF(COUNT(DISTINCT f.customer_id), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
 - `revenue_per_invoice` — Doanh thu / hóa đơn (USD / hóa đơn)
   - Giá trị bình quân một hóa đơn
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT SUM(f.revenue_ex_tax) / NULLIF(COUNT(DISTINCT f.invoice_id), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
 - `revenue_pm` — Doanh thu tháng trước (USD)
   - Doanh thu của kỳ lùi một tháng
@@ -286,12 +331,14 @@ Lọc theo nhóm hàng: f.stock_item_id IN (SELECT b.stock_item_id FROM gold.bri
   - Lưu ý: Cùng kỳ năm trước.
 - `revenue_share` — Tỷ trọng doanh thu (%)
   - Phần doanh thu của mặt hàng trong tổng đang chọn; thay dim_stock_item bằng dimension cần so
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT 100.0 * SUM(f.revenue_ex_tax) FILTER (WHERE <điều kiện mặt hàng>) / NULLIF(SUM(f.revenue_ex_tax), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
   - Lưu ý: Tỷ trọng của các mặt hàng đang xét trên doanh thu mọi mặt hàng cùng kỳ, cùng các bộ lọc khác.
 - `revenue_yoy` — Tăng trưởng doanh thu so cùng kỳ (%)
   - Mức tăng giảm so với cùng kỳ năm trước
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT 100.0 * ((SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN :start AND :end) - (SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN (:start::date - interval '1 year')::date AND (:end::date - interval '1 year')::date)) / NULLIF((SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN (:start::date - interval '1 year')::date AND (:end::date - interval '1 year')::date), 0)`
   - Lưu ý: So cùng kỳ năm trước, cùng số ngày; năm 2016 chỉ có dữ liệu đến 31/05/2016.
 - `revenue_ytd` — Doanh thu lũy kế năm (USD)
@@ -300,151 +347,180 @@ Lọc theo nhóm hàng: f.stock_item_id IN (SELECT b.stock_item_id FROM gold.bri
   - Lưu ý: Lũy kế từ đầu năm đến :as_of.
 - `tax_amount` — Thuế bán hàng (USD)
   - Tổng thuế trên hóa đơn bán
-  - Kỳ tính theo: gold.fact_invoice_line.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_invoice_line.invoice_date
+  - Ngày khác: order_date
   - SQL: `SELECT SUM(f.tax_amount) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end`
 
 #### star_giaohang
 - `attempt_count` — Số lần giao (lần)
   - Tổng số lần giao hàng
-  - Kỳ tính theo: gold.fact_delivery.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_delivery.invoice_date
+  - Ngày khác: ready_at, first_attempt_at, delivered_at
   - SQL: `SELECT SUM(f.attempt_count) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end`
 - `attempts_per_shipment` — Số lần giao / hóa đơn (lần / hóa đơn)
   - Số lần giao bình quân cho mỗi hóa đơn
-  - Kỳ tính theo: gold.fact_delivery.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_delivery.invoice_date
+  - Ngày khác: ready_at, first_attempt_at, delivered_at
   - SQL: `SELECT SUM(f.attempt_count)::numeric / NULLIF(COUNT(DISTINCT f.invoice_id), 0) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end`
 - `avg_ready_to_delivered_hours` — Thời gian giao bình quân (giờ)
   - Thời gian bình quân từ sẵn sàng đến giao
-  - Kỳ tính theo: gold.fact_delivery.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_delivery.invoice_date
+  - Ngày khác: ready_at, first_attempt_at, delivered_at
   - SQL: `SELECT AVG(EXTRACT(EPOCH FROM (f.delivered_at - f.ready_at)) / 3600) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end`
 - `delivered_count` — Số hóa đơn đã giao (hóa đơn)
   - Số hóa đơn có xác nhận giao
-  - Kỳ tính theo: gold.fact_delivery.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_delivery.invoice_date
+  - Ngày khác: ready_at, first_attempt_at, delivered_at
   - SQL: `SELECT COUNT(*) FILTER (WHERE f.is_delivered) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end`
 - `delivered_with_status_count` — Số hóa đơn có ghi Delivered (hóa đơn)
   - Số hóa đơn có sự kiện mang status Delivered
-  - Kỳ tính theo: gold.fact_delivery.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_delivery.invoice_date
+  - Ngày khác: ready_at, first_attempt_at, delivered_at
   - SQL: `SELECT COUNT(*) FILTER (WHERE f.has_delivered_status) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end`
 - `delivered_within_1day_rate` — Tỷ lệ giao trong 1 ngày (%)
   - Tỷ lệ hóa đơn giao xong trong vòng 1 ngày sau ngày hóa đơn
-  - Kỳ tính theo: gold.fact_delivery.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_delivery.invoice_date
+  - Ngày khác: ready_at, first_attempt_at, delivered_at
   - SQL: `SELECT 100.0 * COUNT(*) FILTER (WHERE f.delivered_at::date - f.invoice_date <= 1) / NULLIF(COUNT(*) FILTER (WHERE f.is_delivered), 0) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end`
   - Lưu ý: Chỉ tính hóa đơn đã giao (DAX coi ô trống <= 1 là đúng; ở đây bỏ hóa đơn chưa giao khỏi tử số).
 - `delivery_success_rate` — Tỷ lệ giao thành công (%)
   - Tỷ lệ hóa đơn đã giao xong
-  - Kỳ tính theo: gold.fact_delivery.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_delivery.invoice_date
+  - Ngày khác: ready_at, first_attempt_at, delivered_at
   - SQL: `SELECT 100.0 * COUNT(*) FILTER (WHERE f.is_delivered) / NULLIF(COUNT(DISTINCT f.invoice_id), 0) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end`
 - `driver_attempt_count` — Số lần giao theo tài xế (lần)
   - Số lần giao, cắt được theo tài xế
-  - Kỳ tính theo: gold.fact_delivery_event.event_at::date
+  - Kỳ tính theo (mặc định): gold.fact_delivery_event.event_at::date
+  - Ngày khác: event_at
   - SQL: `SELECT COUNT(*) FILTER (WHERE f.event_name = 'DeliveryAttempt') FROM gold.fact_delivery_event f WHERE (f.event_at::date) BETWEEN :start AND :end`
   - Lưu ý: Lần giao hàng của tài xế (f.driver_person_id); «chuyến giao» là lần giao này.
 - `shipment_count` — Số lượt giao (hóa đơn)
   - Số hóa đơn cần giao
-  - Kỳ tính theo: gold.fact_delivery.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_delivery.invoice_date
+  - Ngày khác: ready_at, first_attempt_at, delivered_at
   - SQL: `SELECT COUNT(DISTINCT f.invoice_id) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end`
 - `status_recorded_rate` — Tỷ lệ có ghi trạng thái (%)
   - Chỉ số chất lượng dữ liệu giao hàng
-  - Kỳ tính theo: gold.fact_delivery.invoice_date
+  - Kỳ tính theo (mặc định): gold.fact_delivery.invoice_date
+  - Ngày khác: ready_at, first_attempt_at, delivered_at
   - SQL: `SELECT 100.0 * COUNT(*) FILTER (WHERE f.has_delivered_status) / NULLIF(COUNT(DISTINCT f.invoice_id), 0) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end`
 
 #### star_kho
 - `avg_daily_out` — Lượng xuất bình quân / ngày (đơn vị hàng / ngày)
   - Lượng xuất chia số ngày trong kỳ có biến động
-  - Kỳ tính theo: gold.fact_stock_movement.movement_date
+  - Kỳ tính theo (mặc định): gold.fact_stock_movement.movement_date
+  - Ngày khác: occurred_at
   - SQL: `SELECT SUM(f.quantity_out)::numeric / NULLIF(MAX(f.movement_date) - MIN(f.movement_date) + 1, 0) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end`
 - `below_reorder_rate` — Tỷ lệ mặt hàng dưới mức đặt lại (%)
   - Phần mặt hàng cần bổ sung trên tổng mặt hàng
-  - Kỳ tính theo: gold.snap_stock_holding.snapshot_date
+  - Kỳ tính theo (mặc định): gold.snap_stock_holding.snapshot_date
   - SQL: `SELECT 100.0 * COUNT(*) FILTER (WHERE f.is_below_reorder_level) / NULLIF(COUNT(*), 0) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end`
 - `items_below_reorder` — Số mặt hàng dưới mức đặt lại (mặt hàng); còn gọi: dưới ROP, dưới điểm đặt hàng lại, thiếu hàng cần đặt
   - Số mặt hàng cần đặt mua bổ sung.
-  - Kỳ tính theo: gold.snap_stock_holding.snapshot_date
+  - Kỳ tính theo (mặc định): gold.snap_stock_holding.snapshot_date
   - SQL: `SELECT COUNT(*) FILTER (WHERE f.is_below_reorder_level) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end`
 - `movement_count` — Số bút biến động (bút toán)
   - Số giao dịch kho
-  - Kỳ tính theo: gold.fact_stock_movement.movement_date
+  - Kỳ tính theo (mặc định): gold.fact_stock_movement.movement_date
+  - Ngày khác: occurred_at
   - SQL: `SELECT COUNT(*) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end`
 - `net_movement` — Biến động ròng (đơn vị hàng)
   - Nhập trừ xuất; không dùng để suy tồn kho
-  - Kỳ tính theo: gold.fact_stock_movement.movement_date
+  - Kỳ tính theo (mặc định): gold.fact_stock_movement.movement_date
+  - Ngày khác: occurred_at
   - SQL: `SELECT SUM(f.quantity) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end`
 - `quantity_in` — Tổng nhập kho (đơn vị hàng)
   - Tổng số lượng nhập (mua và điều chỉnh tăng)
-  - Kỳ tính theo: gold.fact_stock_movement.movement_date
+  - Kỳ tính theo (mặc định): gold.fact_stock_movement.movement_date
+  - Ngày khác: occurred_at
   - SQL: `SELECT SUM(f.quantity_in) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end`
 - `quantity_on_hand` — Tồn kho (đơn vị hàng); còn gọi: SOH, stock on hand, số tồn
   - Số lượng tồn tại 2016-05-31.
-  - Kỳ tính theo: gold.snap_stock_holding.snapshot_date
+  - Kỳ tính theo (mặc định): gold.snap_stock_holding.snapshot_date
   - SQL: `SELECT SUM(f.quantity_on_hand) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end`
   - Lưu ý: Chỉ có ảnh chụp ngày 31/05/2016.
 - `quantity_out` — Tổng xuất kho (đơn vị hàng)
   - Tổng số lượng xuất (bán và điều chỉnh giảm)
-  - Kỳ tính theo: gold.fact_stock_movement.movement_date
+  - Kỳ tính theo (mặc định): gold.fact_stock_movement.movement_date
+  - Ngày khác: occurred_at
   - SQL: `SELECT SUM(f.quantity_out) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end`
   - Lưu ý: Gồm mọi loại xuất, kể cả điều chỉnh giảm; xuất để bán là transaction_type_name = 'Stock Issue'.
 - `quantity_to_target` — Tổng số lượng cần bổ sung (đơn vị hàng)
   - Tổng số lượng cần nhập để đạt mục tiêu
-  - Kỳ tính theo: gold.snap_stock_holding.snapshot_date
+  - Kỳ tính theo (mặc định): gold.snap_stock_holding.snapshot_date
   - SQL: `SELECT SUM(f.quantity_to_target) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end`
 - `stock_value_at_cost` — Giá trị tồn kho (USD)
   - Giá trị hàng tồn theo giá vốn tại 2016-05-31
-  - Kỳ tính theo: gold.snap_stock_holding.snapshot_date
+  - Kỳ tính theo (mặc định): gold.snap_stock_holding.snapshot_date
   - SQL: `SELECT SUM(f.stock_value_at_cost) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end`
   - Lưu ý: Theo giá vốn; chỉ có ảnh chụp ngày 31/05/2016.
 
 #### star_muahang
 - `avg_po_value` — Giá trị đơn mua bình quân (USD / đơn mua)
   - Giá trị bình quân một đơn mua
-  - Kỳ tính theo: gold.fact_purchase_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_purchase_order_line.order_date
+  - Ngày khác: expected_delivery_date, last_receipt_date
   - SQL: `SELECT SUM(f.expected_amount_ex_tax) / NULLIF(COUNT(DISTINCT f.purchase_order_id), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `avg_receipt_lead_days` — Thời gian nhận hàng bình quân (ngày)
   - Số ngày bình quân từ đặt mua đến nhận hàng
-  - Kỳ tính theo: gold.fact_purchase_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_purchase_order_line.order_date
+  - Ngày khác: expected_delivery_date, last_receipt_date
   - SQL: `SELECT AVG(f.last_receipt_date - f.order_date) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `expected_amount_ex_tax` — Giá trị đặt mua (USD)
   - Tổng giá trị dự kiến của đơn mua, trước thuế
-  - Kỳ tính theo: gold.fact_purchase_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_purchase_order_line.order_date
+  - Ngày khác: expected_delivery_date, last_receipt_date
   - SQL: `SELECT SUM(f.expected_amount_ex_tax) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end`
   - Lưu ý: Giá trị đặt mua trước thuế, theo ngày đặt mua; khác giá trị hóa đơn NCC (ap_purchase_amount_ex_tax) và tiền đã trả.
 - `lines_per_po` — Số dòng / đơn mua (dòng / đơn mua)
   - Số mặt hàng bình quân trên một đơn mua
-  - Kỳ tính theo: gold.fact_purchase_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_purchase_order_line.order_date
+  - Ngày khác: expected_delivery_date, last_receipt_date
   - SQL: `SELECT COUNT(*)::numeric / NULLIF(COUNT(DISTINCT f.purchase_order_id), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `on_time_receipt_rate` — Tỷ lệ nhận đúng hạn (%)
   - Tỷ lệ dòng đơn mua nhận không trễ hạn
-  - Kỳ tính theo: gold.fact_purchase_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_purchase_order_line.order_date
+  - Ngày khác: expected_delivery_date, last_receipt_date
   - SQL: `SELECT 100.0 * COUNT(*) FILTER (WHERE f.last_receipt_date <= f.expected_delivery_date) / NULLIF(COUNT(f.last_receipt_date), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `ordered_outers` — Số thùng đặt mua (thùng)
   - Tổng số thùng đặt mua
-  - Kỳ tính theo: gold.fact_purchase_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_purchase_order_line.order_date
+  - Ngày khác: expected_delivery_date, last_receipt_date
   - SQL: `SELECT SUM(f.ordered_outers) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `ordered_units_total` — Tổng đơn vị đặt mua (đơn vị hàng)
   - Tổng số đơn vị đặt mua sau quy đổi
-  - Kỳ tính theo: gold.fact_purchase_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_purchase_order_line.order_date
+  - Ngày khác: expected_delivery_date, last_receipt_date
   - SQL: `SELECT SUM(f.ordered_outers * s.quantity_per_outer) FROM gold.fact_purchase_order_line f JOIN gold.dim_stock_item s ON s.stock_item_id = f.stock_item_id WHERE f.order_date BETWEEN :start AND :end`
 - `outstanding_outers` — Số thùng chưa nhận (thùng)
   - Số thùng đặt mà chưa nhận
-  - Kỳ tính theo: gold.fact_purchase_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_purchase_order_line.order_date
+  - Ngày khác: expected_delivery_date, last_receipt_date
   - SQL: `SELECT SUM(f.ordered_outers - f.received_outers) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `po_count` — Số đơn mua (đơn mua)
   - Số đơn mua hàng khác nhau
-  - Kỳ tính theo: gold.fact_purchase_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_purchase_order_line.order_date
+  - Ngày khác: expected_delivery_date, last_receipt_date
   - SQL: `SELECT COUNT(DISTINCT f.purchase_order_id) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `po_fill_rate` — Tỷ lệ nhận hàng (%)
   - Số thùng đã nhận trên số thùng đặt
-  - Kỳ tính theo: gold.fact_purchase_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_purchase_order_line.order_date
+  - Ngày khác: expected_delivery_date, last_receipt_date
   - SQL: `SELECT 100.0 * SUM(f.received_outers) / NULLIF(SUM(f.ordered_outers), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `po_line_count` — Số dòng đơn mua (dòng)
   - Số dòng mặt hàng trên các đơn mua
-  - Kỳ tính theo: gold.fact_purchase_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_purchase_order_line.order_date
+  - Ngày khác: expected_delivery_date, last_receipt_date
   - SQL: `SELECT COUNT(*) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `received_outers` — Số thùng đã nhận (thùng)
   - Tổng số thùng đã nhận
-  - Kỳ tính theo: gold.fact_purchase_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_purchase_order_line.order_date
+  - Ngày khác: expected_delivery_date, last_receipt_date
   - SQL: `SELECT SUM(f.received_outers) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end`
 - `supplier_share` — Tỷ trọng nhà cung cấp (%)
   - Phần giá trị đặt mua của mỗi nhà cung cấp trên tổng
-  - Kỳ tính theo: gold.fact_purchase_order_line.order_date
+  - Kỳ tính theo (mặc định): gold.fact_purchase_order_line.order_date
+  - Ngày khác: expected_delivery_date, last_receipt_date
   - SQL: `SELECT 100.0 * SUM(f.expected_amount_ex_tax) FILTER (WHERE <điều kiện nhà cung cấp>) / NULLIF(SUM(f.expected_amount_ex_tax), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end`
   - Lưu ý: Tỷ trọng giá trị đặt mua của NCC đang xét trên mọi NCC cùng kỳ.
 

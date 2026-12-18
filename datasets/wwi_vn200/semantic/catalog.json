@@ -17,6 +17,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT COUNT(DISTINCT f.customer_id) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "aov": {
@@ -37,6 +40,11 @@
    "date": "order_date",
    "join": "",
    "note": "Giá trị đặt bình quân mỗi đơn, trước thuế.",
+   "other_dates": {
+    "expected_delivery_date": "Ngày dự kiến nhận hàng của khách, dùng làm mốc chuẩn để đánh giá việc giao hàng đúng hẹn.",
+    "invoice_date": "Ngày hóa đơn được lập, dùng làm mốc thống kê doanh thu theo ngày xuất hóa đơn.",
+    "confirmed_delivery_at": "Thời điểm đơn hàng được xác nhận giao xong, dùng đánh giá tốc độ và tiến độ giao hàng."
+   },
    "sql": "SELECT SUM(f.order_value_ex_tax) / NULLIF(COUNT(DISTINCT f.order_id), 0) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
   },
   "ap_invoiced_amount_inc_tax": {
@@ -54,6 +62,7 @@
    "date": "transaction_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT SUM(f.transaction_amount) FILTER (WHERE f.transaction_type_id = 5) FROM gold.fact_supplier_txn f WHERE f.transaction_date BETWEEN :start AND :end"
   },
   "ap_open_balance": {
@@ -74,6 +83,7 @@
    "date": "transaction_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT SUM(f.outstanding_balance) FILTER (WHERE NOT f.is_finalized) FROM gold.fact_supplier_txn f WHERE f.transaction_date BETWEEN :start AND :end"
   },
   "ap_payment_issued": {
@@ -91,6 +101,7 @@
    "date": "transaction_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT SUM(f.payment_issued_amount) FROM gold.fact_supplier_txn f WHERE f.transaction_date BETWEEN :start AND :end"
   },
   "ap_purchase_amount_ex_tax": {
@@ -108,6 +119,7 @@
    "date": "transaction_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT SUM(f.purchase_amount_ex_tax) FROM gold.fact_supplier_txn f WHERE f.transaction_date BETWEEN :start AND :end"
   },
   "ar_invoiced_amount": {
@@ -128,6 +140,9 @@
    "date": "transaction_date",
    "join": "",
    "note": "Gắn với khách nhận hóa đơn: fact_customer_txn.customer_id là khách nhận hóa đơn (bill-to).",
+   "other_dates": {
+    "finalization_date": "Ngày giao dịch được hoàn tất đối chiếu, chốt sổ."
+   },
    "sql": "SELECT SUM(f.invoiced_amount) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end"
   },
   "ar_net_movement": {
@@ -145,6 +160,9 @@
    "date": "transaction_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "finalization_date": "Ngày giao dịch được hoàn tất đối chiếu, chốt sổ."
+   },
    "sql": "SELECT SUM(f.transaction_amount) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end"
   },
   "ar_open_balance": {
@@ -165,6 +183,9 @@
    "date": "transaction_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "finalization_date": "Ngày giao dịch được hoàn tất đối chiếu, chốt sổ."
+   },
    "sql": "SELECT SUM(f.outstanding_balance) FILTER (WHERE NOT f.is_finalized) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end"
   },
   "ar_payment_received": {
@@ -182,6 +203,9 @@
    "date": "transaction_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "finalization_date": "Ngày giao dịch được hoàn tất đối chiếu, chốt sổ."
+   },
    "sql": "SELECT SUM(f.payment_received_amount) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end"
   },
   "attempt_count": {
@@ -199,6 +223,11 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "ready_at": "Thời điểm đơn hàng sẵn sàng bàn giao cho khâu vận chuyển, dùng làm mốc bắt đầu tính thời gian giao hàng.",
+    "first_attempt_at": "Thời điểm lần giao đầu tiên diễn ra, dùng để đo thời gian từ lúc sẵn sàng đến khi bắt đầu giao hàng.",
+    "delivered_at": "Thời điểm hàng được giao thành công tới khách; nếu để trống nghĩa là đơn chưa giao xong."
+   },
    "sql": "SELECT SUM(f.attempt_count) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "attempts_per_shipment": {
@@ -216,6 +245,11 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "ready_at": "Thời điểm đơn hàng sẵn sàng bàn giao cho khâu vận chuyển, dùng làm mốc bắt đầu tính thời gian giao hàng.",
+    "first_attempt_at": "Thời điểm lần giao đầu tiên diễn ra, dùng để đo thời gian từ lúc sẵn sàng đến khi bắt đầu giao hàng.",
+    "delivered_at": "Thời điểm hàng được giao thành công tới khách; nếu để trống nghĩa là đơn chưa giao xong."
+   },
    "sql": "SELECT SUM(f.attempt_count)::numeric / NULLIF(COUNT(DISTINCT f.invoice_id), 0) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "avg_daily_out": {
@@ -233,6 +267,9 @@
    "date": "movement_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "occurred_at": "Thời điểm chính xác hàng được nhập hoặc xuất kho."
+   },
    "sql": "SELECT SUM(f.quantity_out)::numeric / NULLIF(MAX(f.movement_date) - MIN(f.movement_date) + 1, 0) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end"
   },
   "avg_delay_days": {
@@ -250,6 +287,11 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày dự kiến nhận hàng của khách, dùng làm mốc chuẩn để đánh giá việc giao hàng đúng hẹn.",
+    "invoice_date": "Ngày hóa đơn được lập, dùng làm mốc thống kê doanh thu theo ngày xuất hóa đơn.",
+    "confirmed_delivery_at": "Thời điểm đơn hàng được xác nhận giao xong, dùng đánh giá tốc độ và tiến độ giao hàng."
+   },
    "sql": "SELECT AVG(f.delivery_delay_days) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
   },
   "avg_po_value": {
@@ -267,6 +309,10 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.",
+    "last_receipt_date": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này."
+   },
    "sql": "SELECT SUM(f.expected_amount_ex_tax) / NULLIF(COUNT(DISTINCT f.purchase_order_id), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "avg_promo_discount_rate": {
@@ -284,6 +330,7 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT 100.0 * SUM(f.nominal_discount) / NULLIF(SUM(f.revenue_ex_tax), 0) FROM gold.fact_promoted_sale f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "avg_ready_to_delivered_hours": {
@@ -301,6 +348,11 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "ready_at": "Thời điểm đơn hàng sẵn sàng bàn giao cho khâu vận chuyển, dùng làm mốc bắt đầu tính thời gian giao hàng.",
+    "first_attempt_at": "Thời điểm lần giao đầu tiên diễn ra, dùng để đo thời gian từ lúc sẵn sàng đến khi bắt đầu giao hàng.",
+    "delivered_at": "Thời điểm hàng được giao thành công tới khách; nếu để trống nghĩa là đơn chưa giao xong."
+   },
    "sql": "SELECT AVG(EXTRACT(EPOCH FROM (f.delivered_at - f.ready_at)) / 3600) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "avg_receipt_lead_days": {
@@ -318,6 +370,10 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.",
+    "last_receipt_date": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này."
+   },
    "sql": "SELECT AVG(f.last_receipt_date - f.order_date) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "avg_selling_price": {
@@ -335,6 +391,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT SUM(f.revenue_ex_tax) / NULLIF(SUM(f.quantity), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "backorder_rate": {
@@ -352,6 +411,11 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày dự kiến nhận hàng của khách, dùng làm mốc chuẩn để đánh giá việc giao hàng đúng hẹn.",
+    "invoice_date": "Ngày hóa đơn được lập, dùng làm mốc thống kê doanh thu theo ngày xuất hóa đơn.",
+    "confirmed_delivery_at": "Thời điểm đơn hàng được xác nhận giao xong, dùng đánh giá tốc độ và tiến độ giao hàng."
+   },
    "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.has_backorder) / NULLIF(COUNT(DISTINCT f.order_id), 0) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
   },
   "backordered_order_count": {
@@ -369,6 +433,11 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày dự kiến nhận hàng của khách, dùng làm mốc chuẩn để đánh giá việc giao hàng đúng hẹn.",
+    "invoice_date": "Ngày hóa đơn được lập, dùng làm mốc thống kê doanh thu theo ngày xuất hóa đơn.",
+    "confirmed_delivery_at": "Thời điểm đơn hàng được xác nhận giao xong, dùng đánh giá tốc độ và tiến độ giao hàng."
+   },
    "sql": "SELECT COUNT(*) FILTER (WHERE f.has_backorder) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
   },
   "below_reorder_rate": {
@@ -386,6 +455,7 @@
    "date": "snapshot_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.is_below_reorder_level) / NULLIF(COUNT(*), 0) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end"
   },
   "collection_rate": {
@@ -403,6 +473,9 @@
    "date": "transaction_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "finalization_date": "Ngày giao dịch được hoàn tất đối chiếu, chốt sổ."
+   },
    "sql": "SELECT 100.0 * SUM(f.payment_received_amount) / NULLIF(SUM(f.invoiced_amount), 0) FROM gold.fact_customer_txn f WHERE f.transaction_date BETWEEN :start AND :end"
   },
   "cost_of_sales": {
@@ -423,6 +496,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT SUM(f.cost_of_sales) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "delivered_count": {
@@ -440,6 +516,11 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "ready_at": "Thời điểm đơn hàng sẵn sàng bàn giao cho khâu vận chuyển, dùng làm mốc bắt đầu tính thời gian giao hàng.",
+    "first_attempt_at": "Thời điểm lần giao đầu tiên diễn ra, dùng để đo thời gian từ lúc sẵn sàng đến khi bắt đầu giao hàng.",
+    "delivered_at": "Thời điểm hàng được giao thành công tới khách; nếu để trống nghĩa là đơn chưa giao xong."
+   },
    "sql": "SELECT COUNT(*) FILTER (WHERE f.is_delivered) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "delivered_with_status_count": {
@@ -457,6 +538,11 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "ready_at": "Thời điểm đơn hàng sẵn sàng bàn giao cho khâu vận chuyển, dùng làm mốc bắt đầu tính thời gian giao hàng.",
+    "first_attempt_at": "Thời điểm lần giao đầu tiên diễn ra, dùng để đo thời gian từ lúc sẵn sàng đến khi bắt đầu giao hàng.",
+    "delivered_at": "Thời điểm hàng được giao thành công tới khách; nếu để trống nghĩa là đơn chưa giao xong."
+   },
    "sql": "SELECT COUNT(*) FILTER (WHERE f.has_delivered_status) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "delivered_within_1day_rate": {
@@ -474,6 +560,11 @@
    "date": "invoice_date",
    "join": "",
    "note": "Chỉ tính hóa đơn đã giao (DAX coi ô trống <= 1 là đúng; ở đây bỏ hóa đơn chưa giao khỏi tử số).",
+   "other_dates": {
+    "ready_at": "Thời điểm đơn hàng sẵn sàng bàn giao cho khâu vận chuyển, dùng làm mốc bắt đầu tính thời gian giao hàng.",
+    "first_attempt_at": "Thời điểm lần giao đầu tiên diễn ra, dùng để đo thời gian từ lúc sẵn sàng đến khi bắt đầu giao hàng.",
+    "delivered_at": "Thời điểm hàng được giao thành công tới khách; nếu để trống nghĩa là đơn chưa giao xong."
+   },
    "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.delivered_at::date - f.invoice_date <= 1) / NULLIF(COUNT(*) FILTER (WHERE f.is_delivered), 0) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "delivery_success_rate": {
@@ -491,6 +582,11 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "ready_at": "Thời điểm đơn hàng sẵn sàng bàn giao cho khâu vận chuyển, dùng làm mốc bắt đầu tính thời gian giao hàng.",
+    "first_attempt_at": "Thời điểm lần giao đầu tiên diễn ra, dùng để đo thời gian từ lúc sẵn sàng đến khi bắt đầu giao hàng.",
+    "delivered_at": "Thời điểm hàng được giao thành công tới khách; nếu để trống nghĩa là đơn chưa giao xong."
+   },
    "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.is_delivered) / NULLIF(COUNT(DISTINCT f.invoice_id), 0) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "driver_attempt_count": {
@@ -508,6 +604,9 @@
    "date": "event_at::date",
    "join": "",
    "note": "Lần giao hàng của tài xế (f.driver_person_id); «chuyến giao» là lần giao này.",
+   "other_dates": {
+    "event_at": "Thời gian thực tế sự kiện giao hàng diễn ra."
+   },
    "sql": "SELECT COUNT(*) FILTER (WHERE f.event_name = 'DeliveryAttempt') FROM gold.fact_delivery_event f WHERE (f.event_at::date) BETWEEN :start AND :end"
   },
   "expected_amount_ex_tax": {
@@ -525,6 +624,10 @@
    "date": "order_date",
    "join": "",
    "note": "Giá trị đặt mua trước thuế, theo ngày đặt mua; khác giá trị hóa đơn NCC (ap_purchase_amount_ex_tax) và tiền đã trả.",
+   "other_dates": {
+    "expected_delivery_date": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.",
+    "last_receipt_date": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này."
+   },
    "sql": "SELECT SUM(f.expected_amount_ex_tax) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "gross_margin": {
@@ -546,6 +649,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT 100.0 * SUM(f.gross_profit) / NULLIF(SUM(f.revenue_ex_tax), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "gross_profit": {
@@ -566,6 +672,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT SUM(f.gross_profit) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "invoice_count": {
@@ -583,6 +692,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT COUNT(DISTINCT f.invoice_id) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "invoiced_order_count": {
@@ -600,6 +712,11 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày dự kiến nhận hàng của khách, dùng làm mốc chuẩn để đánh giá việc giao hàng đúng hẹn.",
+    "invoice_date": "Ngày hóa đơn được lập, dùng làm mốc thống kê doanh thu theo ngày xuất hóa đơn.",
+    "confirmed_delivery_at": "Thời điểm đơn hàng được xác nhận giao xong, dùng đánh giá tốc độ và tiến độ giao hàng."
+   },
    "sql": "SELECT COUNT(*) FILTER (WHERE f.is_invoiced) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
   },
   "invoiced_rate": {
@@ -617,6 +734,11 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày dự kiến nhận hàng của khách, dùng làm mốc chuẩn để đánh giá việc giao hàng đúng hẹn.",
+    "invoice_date": "Ngày hóa đơn được lập, dùng làm mốc thống kê doanh thu theo ngày xuất hóa đơn.",
+    "confirmed_delivery_at": "Thời điểm đơn hàng được xác nhận giao xong, dùng đánh giá tốc độ và tiến độ giao hàng."
+   },
    "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.is_invoiced) / NULLIF(COUNT(DISTINCT f.order_id), 0) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
   },
   "item_sold_count": {
@@ -634,6 +756,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT COUNT(DISTINCT f.stock_item_id) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "items_below_reorder": {
@@ -655,6 +780,7 @@
    "date": "snapshot_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT COUNT(*) FILTER (WHERE f.is_below_reorder_level) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end"
   },
   "lines_per_order": {
@@ -672,6 +798,7 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT COUNT(*)::numeric / NULLIF(COUNT(DISTINCT f.order_id), 0) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "lines_per_po": {
@@ -689,6 +816,10 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.",
+    "last_receipt_date": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này."
+   },
    "sql": "SELECT COUNT(*)::numeric / NULLIF(COUNT(DISTINCT f.purchase_order_id), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "median_delay_days": {
@@ -706,6 +837,11 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày dự kiến nhận hàng của khách, dùng làm mốc chuẩn để đánh giá việc giao hàng đúng hẹn.",
+    "invoice_date": "Ngày hóa đơn được lập, dùng làm mốc thống kê doanh thu theo ngày xuất hóa đơn.",
+    "confirmed_delivery_at": "Thời điểm đơn hàng được xác nhận giao xong, dùng đánh giá tốc độ và tiến độ giao hàng."
+   },
    "sql": "SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY f.delivery_delay_days) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
   },
   "movement_count": {
@@ -723,6 +859,9 @@
    "date": "movement_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "occurred_at": "Thời điểm chính xác hàng được nhập hoặc xuất kho."
+   },
    "sql": "SELECT COUNT(*) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end"
   },
   "net_movement": {
@@ -740,6 +879,9 @@
    "date": "movement_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "occurred_at": "Thời điểm chính xác hàng được nhập hoặc xuất kho."
+   },
    "sql": "SELECT SUM(f.quantity) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end"
   },
   "nominal_discount": {
@@ -757,6 +899,7 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT SUM(f.nominal_discount) FROM gold.fact_promoted_sale f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "on_time_rate": {
@@ -778,6 +921,11 @@
    "date": "expected_delivery_date",
    "join": "",
    "note": "Mẫu số chỉ gồm đơn đã giao; kỳ tính theo ngày hẹn giao.",
+   "other_dates": {
+    "order_date": "Ngày khách đặt đơn. Dùng thống kê số đơn và giá trị đặt hàng theo thời gian; doanh thu tính theo ngày xuất hóa đơn (fact_invoice_line.invoice_date), không theo cột này.",
+    "invoice_date": "Ngày hóa đơn được lập, dùng làm mốc thống kê doanh thu theo ngày xuất hóa đơn.",
+    "confirmed_delivery_at": "Thời điểm đơn hàng được xác nhận giao xong, dùng đánh giá tốc độ và tiến độ giao hàng."
+   },
    "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.delivery_delay_days <= 0) / NULLIF(COUNT(f.delivery_delay_days), 0) FROM gold.fact_order f WHERE f.expected_delivery_date BETWEEN :start AND :end"
   },
   "on_time_receipt_rate": {
@@ -795,6 +943,10 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.",
+    "last_receipt_date": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này."
+   },
    "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.last_receipt_date <= f.expected_delivery_date) / NULLIF(COUNT(f.last_receipt_date), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "order_count": {
@@ -812,6 +964,11 @@
    "date": "order_date",
    "join": "",
    "note": "Gồm cả đơn bù.",
+   "other_dates": {
+    "expected_delivery_date": "Ngày dự kiến nhận hàng của khách, dùng làm mốc chuẩn để đánh giá việc giao hàng đúng hẹn.",
+    "invoice_date": "Ngày hóa đơn được lập, dùng làm mốc thống kê doanh thu theo ngày xuất hóa đơn.",
+    "confirmed_delivery_at": "Thời điểm đơn hàng được xác nhận giao xong, dùng đánh giá tốc độ và tiến độ giao hàng."
+   },
    "sql": "SELECT COUNT(DISTINCT f.order_id) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
   },
   "order_line_count": {
@@ -829,6 +986,7 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT COUNT(*) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "order_value_ex_tax": {
@@ -846,6 +1004,11 @@
    "date": "order_date",
    "join": "",
    "note": "Giá trị đặt hàng, không phải doanh thu.",
+   "other_dates": {
+    "expected_delivery_date": "Ngày dự kiến nhận hàng của khách, dùng làm mốc chuẩn để đánh giá việc giao hàng đúng hẹn.",
+    "invoice_date": "Ngày hóa đơn được lập, dùng làm mốc thống kê doanh thu theo ngày xuất hóa đơn.",
+    "confirmed_delivery_at": "Thời điểm đơn hàng được xác nhận giao xong, dùng đánh giá tốc độ và tiến độ giao hàng."
+   },
    "sql": "SELECT SUM(f.order_value_ex_tax) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
   },
   "order_value_inc_tax": {
@@ -863,6 +1026,11 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày dự kiến nhận hàng của khách, dùng làm mốc chuẩn để đánh giá việc giao hàng đúng hẹn.",
+    "invoice_date": "Ngày hóa đơn được lập, dùng làm mốc thống kê doanh thu theo ngày xuất hóa đơn.",
+    "confirmed_delivery_at": "Thời điểm đơn hàng được xác nhận giao xong, dùng đánh giá tốc độ và tiến độ giao hàng."
+   },
    "sql": "SELECT SUM(f.order_value_inc_tax) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
   },
   "ordered_outers": {
@@ -880,6 +1048,10 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.",
+    "last_receipt_date": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này."
+   },
    "sql": "SELECT SUM(f.ordered_outers) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "ordered_quantity": {
@@ -897,6 +1069,7 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT SUM(f.quantity) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "ordered_units_total": {
@@ -914,6 +1087,10 @@
    "date": "order_date",
    "join": "JOIN gold.dim_stock_item s ON s.stock_item_id = f.stock_item_id",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.",
+    "last_receipt_date": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này."
+   },
    "sql": "SELECT SUM(f.ordered_outers * s.quantity_per_outer) FROM gold.fact_purchase_order_line f JOIN gold.dim_stock_item s ON s.stock_item_id = f.stock_item_id WHERE f.order_date BETWEEN :start AND :end"
   },
   "original_order_count": {
@@ -931,6 +1108,11 @@
    "date": "order_date",
    "join": "",
    "note": "Đơn khách tự đặt, không tính đơn bù.",
+   "other_dates": {
+    "expected_delivery_date": "Ngày dự kiến nhận hàng của khách, dùng làm mốc chuẩn để đánh giá việc giao hàng đúng hẹn.",
+    "invoice_date": "Ngày hóa đơn được lập, dùng làm mốc thống kê doanh thu theo ngày xuất hóa đơn.",
+    "confirmed_delivery_at": "Thời điểm đơn hàng được xác nhận giao xong, dùng đánh giá tốc độ và tiến độ giao hàng."
+   },
    "sql": "SELECT COUNT(*) FILTER (WHERE NOT f.is_backorder_order) FROM gold.fact_order f WHERE f.order_date BETWEEN :start AND :end"
   },
   "outstanding_outers": {
@@ -948,6 +1130,10 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.",
+    "last_receipt_date": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này."
+   },
    "sql": "SELECT SUM(f.ordered_outers - f.received_outers) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "overdue_balance": {
@@ -965,6 +1151,9 @@
    "date": "transaction_date",
    "join": "JOIN gold.dim_customer c ON c.customer_id = f.customer_id",
    "note": "Tính tại 31/05/2016: chưa tất toán và đã qua hạn (ngày bút toán + số ngày được nợ).",
+   "other_dates": {
+    "finalization_date": "Ngày giao dịch được hoàn tất đối chiếu, chốt sổ."
+   },
    "sql": "SELECT COALESCE(SUM(f.outstanding_balance) FILTER (WHERE NOT f.is_finalized AND DATE '2016-05-31' > f.transaction_date + c.payment_days), 0) FROM gold.fact_customer_txn f JOIN gold.dim_customer c ON c.customer_id = f.customer_id WHERE f.transaction_date BETWEEN :start AND :end"
   },
   "pick_fill_rate": {
@@ -982,6 +1171,7 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT 100.0 * SUM(f.picked_quantity) / NULLIF(SUM(f.quantity), 0) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "picked_quantity": {
@@ -999,6 +1189,7 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT SUM(f.picked_quantity) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "po_count": {
@@ -1016,6 +1207,10 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.",
+    "last_receipt_date": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này."
+   },
    "sql": "SELECT COUNT(DISTINCT f.purchase_order_id) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "po_fill_rate": {
@@ -1033,6 +1228,10 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.",
+    "last_receipt_date": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này."
+   },
    "sql": "SELECT 100.0 * SUM(f.received_outers) / NULLIF(SUM(f.ordered_outers), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "po_line_count": {
@@ -1050,6 +1249,10 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.",
+    "last_receipt_date": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này."
+   },
    "sql": "SELECT COUNT(*) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "promoted_revenue": {
@@ -1067,6 +1270,7 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT SUM(f.revenue_ex_tax) FROM gold.fact_promoted_sale f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "promoted_revenue_share": {
@@ -1084,6 +1288,7 @@
    "date": "invoice_date",
    "join": "",
    "note": "Hai fact: tổng từng bảng riêng rồi chia, không join.",
+   "other_dates": {},
    "sql": "SELECT 100.0 * (SELECT SUM(revenue_ex_tax) FROM gold.fact_promoted_sale WHERE invoice_date BETWEEN :start AND :end) / NULLIF((SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN :start AND :end), 0)"
   },
   "quantity_in": {
@@ -1101,6 +1306,9 @@
    "date": "movement_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "occurred_at": "Thời điểm chính xác hàng được nhập hoặc xuất kho."
+   },
    "sql": "SELECT SUM(f.quantity_in) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end"
   },
   "quantity_on_hand": {
@@ -1122,6 +1330,7 @@
    "date": "snapshot_date",
    "join": "",
    "note": "Chỉ có ảnh chụp ngày 31/05/2016.",
+   "other_dates": {},
    "sql": "SELECT SUM(f.quantity_on_hand) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end"
   },
   "quantity_out": {
@@ -1139,6 +1348,9 @@
    "date": "movement_date",
    "join": "",
    "note": "Gồm mọi loại xuất, kể cả điều chỉnh giảm; xuất để bán là transaction_type_name = 'Stock Issue'.",
+   "other_dates": {
+    "occurred_at": "Thời điểm chính xác hàng được nhập hoặc xuất kho."
+   },
    "sql": "SELECT SUM(f.quantity_out) FROM gold.fact_stock_movement f WHERE f.movement_date BETWEEN :start AND :end"
   },
   "quantity_sold": {
@@ -1156,6 +1368,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT SUM(f.quantity) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "quantity_to_target": {
@@ -1173,6 +1388,7 @@
    "date": "snapshot_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT SUM(f.quantity_to_target) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end"
   },
   "received_outers": {
@@ -1190,6 +1406,10 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "expected_delivery_date": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.",
+    "last_receipt_date": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này."
+   },
    "sql": "SELECT SUM(f.received_outers) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "revenue": {
@@ -1212,6 +1432,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "Measure mặc định khi hỏi doanh thu: trước thuế, theo ngày hóa đơn. Không dùng giá trị đơn đặt (fact_order).",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT SUM(f.revenue_ex_tax) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "revenue_bill_to": {
@@ -1229,6 +1452,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "Theo khách nhận hóa đơn: nhóm hoặc lọc theo f.bill_to_customer_id thay vì f.customer_id. Trước thuế.",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT SUM(f.revenue_ex_tax) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "revenue_by_order_date": {
@@ -1246,6 +1472,9 @@
    "date": "order_date",
    "join": "",
    "note": "Doanh thu (đã xuất hóa đơn, trước thuế) của các đơn đặt trong kỳ: lọc theo f.order_date.",
+   "other_dates": {
+    "invoice_date": "Ngày xuất hóa đơn; mốc thời gian mặc định của doanh thu, lợi nhuận gộp và số lượng bán."
+   },
    "sql": "SELECT SUM(f.revenue_ex_tax) FROM gold.fact_invoice_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "revenue_inc_tax": {
@@ -1263,6 +1492,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT SUM(f.revenue_inc_tax) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "revenue_mom": {
@@ -1280,6 +1512,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "So với tháng liền trước; :month_start là ngày đầu tháng đang xem.",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT 100.0 * ((SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE :month_start::date <= invoice_date AND invoice_date < (:month_start::date + interval '1 month')::date) - (SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE (:month_start::date - interval '1 month')::date <= invoice_date AND invoice_date < :month_start::date)) / NULLIF((SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE (:month_start::date - interval '1 month')::date <= invoice_date AND invoice_date < :month_start::date), 0)"
   },
   "revenue_per_customer": {
@@ -1297,6 +1532,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT SUM(f.revenue_ex_tax) / NULLIF(COUNT(DISTINCT f.customer_id), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "revenue_per_invoice": {
@@ -1314,6 +1552,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT SUM(f.revenue_ex_tax) / NULLIF(COUNT(DISTINCT f.invoice_id), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "revenue_pm": {
@@ -1331,6 +1572,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "Doanh thu cùng khoảng ngày lùi một tháng.",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN (:start::date - interval '1 month')::date AND (:end::date - interval '1 month')::date"
   },
   "revenue_py": {
@@ -1348,6 +1592,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "Cùng kỳ năm trước.",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN (:start::date - interval '1 year')::date AND (:end::date - interval '1 year')::date"
   },
   "revenue_share": {
@@ -1365,6 +1612,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "Tỷ trọng của các mặt hàng đang xét trên doanh thu mọi mặt hàng cùng kỳ, cùng các bộ lọc khác.",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT 100.0 * SUM(f.revenue_ex_tax) FILTER (WHERE <điều kiện mặt hàng>) / NULLIF(SUM(f.revenue_ex_tax), 0) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "revenue_yoy": {
@@ -1382,6 +1632,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "So cùng kỳ năm trước, cùng số ngày; năm 2016 chỉ có dữ liệu đến 31/05/2016.",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT 100.0 * ((SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN :start AND :end) - (SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN (:start::date - interval '1 year')::date AND (:end::date - interval '1 year')::date)) / NULLIF((SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN (:start::date - interval '1 year')::date AND (:end::date - interval '1 year')::date), 0)"
   },
   "revenue_ytd": {
@@ -1399,6 +1652,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "Lũy kế từ đầu năm đến :as_of.",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT SUM(revenue_ex_tax) FROM gold.fact_invoice_line WHERE invoice_date BETWEEN date_trunc('year', :as_of::date)::date AND :as_of"
   },
   "shipment_count": {
@@ -1416,6 +1672,11 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "ready_at": "Thời điểm đơn hàng sẵn sàng bàn giao cho khâu vận chuyển, dùng làm mốc bắt đầu tính thời gian giao hàng.",
+    "first_attempt_at": "Thời điểm lần giao đầu tiên diễn ra, dùng để đo thời gian từ lúc sẵn sàng đến khi bắt đầu giao hàng.",
+    "delivered_at": "Thời điểm hàng được giao thành công tới khách; nếu để trống nghĩa là đơn chưa giao xong."
+   },
    "sql": "SELECT COUNT(DISTINCT f.invoice_id) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "short_pick_line_rate": {
@@ -1433,6 +1694,7 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.is_short_picked) / NULLIF(COUNT(*), 0) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "short_picked_line_count": {
@@ -1450,6 +1712,7 @@
    "date": "order_date",
    "join": "",
    "note": "",
+   "other_dates": {},
    "sql": "SELECT COUNT(*) FILTER (WHERE f.is_short_picked) FROM gold.fact_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "status_recorded_rate": {
@@ -1467,6 +1730,11 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "ready_at": "Thời điểm đơn hàng sẵn sàng bàn giao cho khâu vận chuyển, dùng làm mốc bắt đầu tính thời gian giao hàng.",
+    "first_attempt_at": "Thời điểm lần giao đầu tiên diễn ra, dùng để đo thời gian từ lúc sẵn sàng đến khi bắt đầu giao hàng.",
+    "delivered_at": "Thời điểm hàng được giao thành công tới khách; nếu để trống nghĩa là đơn chưa giao xong."
+   },
    "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE f.has_delivered_status) / NULLIF(COUNT(DISTINCT f.invoice_id), 0) FROM gold.fact_delivery f WHERE f.invoice_date BETWEEN :start AND :end"
   },
   "stock_value_at_cost": {
@@ -1484,6 +1752,7 @@
    "date": "snapshot_date",
    "join": "",
    "note": "Theo giá vốn; chỉ có ảnh chụp ngày 31/05/2016.",
+   "other_dates": {},
    "sql": "SELECT SUM(f.stock_value_at_cost) FROM gold.snap_stock_holding f WHERE f.snapshot_date BETWEEN :start AND :end"
   },
   "supplier_share": {
@@ -1501,6 +1770,10 @@
    "date": "order_date",
    "join": "",
    "note": "Tỷ trọng giá trị đặt mua của NCC đang xét trên mọi NCC cùng kỳ.",
+   "other_dates": {
+    "expected_delivery_date": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này.",
+    "last_receipt_date": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này."
+   },
    "sql": "SELECT 100.0 * SUM(f.expected_amount_ex_tax) FILTER (WHERE <điều kiện nhà cung cấp>) / NULLIF(SUM(f.expected_amount_ex_tax), 0) FROM gold.fact_purchase_order_line f WHERE f.order_date BETWEEN :start AND :end"
   },
   "tax_amount": {
@@ -1518,6 +1791,9 @@
    "date": "invoice_date",
    "join": "",
    "note": "",
+   "other_dates": {
+    "order_date": "Ngày khách hàng đặt đơn hàng."
+   },
    "sql": "SELECT SUM(f.tax_amount) FROM gold.fact_invoice_line f WHERE f.invoice_date BETWEEN :start AND :end"
   }
  },
