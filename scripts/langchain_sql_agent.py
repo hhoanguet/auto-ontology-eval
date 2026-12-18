@@ -107,9 +107,17 @@ def read_env(path: Path) -> dict[str, str]:
 
 
 def build_agent(
-    dsn: dict[str, Any], model: ChatOpenAI, log: list[dict], top_k: int = TOP_K
+    dsn: dict[str, Any],
+    model: ChatOpenAI,
+    log: list[dict],
+    top_k: int = TOP_K,
+    brief: str = "",
 ):
-    """The tutorial's agent over one Postgres database; ``log`` records each query."""
+    """The tutorial's agent over one Postgres database; ``log`` records each query.
+
+    ``brief`` (business definitions, e.g. a semantic layer rendered as text) is
+    appended to the system prompt when given.
+    """
 
     def connect():
         return psycopg.connect(**dsn, autocommit=False)
@@ -213,14 +221,21 @@ def build_agent(
 
     tools = [sql_db_list_tables, sql_db_schema, sql_db_query, sql_db_query_checker]
     system_prompt = SYSTEM_PROMPT_TEMPLATE.format(dialect=DIALECT, top_k=top_k)
+    if brief:
+        system_prompt += "\n\n" + brief
     return create_agent(model, tools, system_prompt=system_prompt)
 
 
 def answer(
-    item: dict, dsn: dict, model: ChatOpenAI, recursion_limit: int, top_k: int
+    item: dict,
+    dsn: dict,
+    model: ChatOpenAI,
+    recursion_limit: int,
+    top_k: int,
+    brief: str = "",
 ) -> dict:
     log: list[dict] = []
-    agent = build_agent(dsn, model, log, top_k)
+    agent = build_agent(dsn, model, log, top_k, brief)
     question = item["question"]
     if item.get("evidence"):
         question += f"\n\nHint: {item['evidence']}"
@@ -267,7 +282,13 @@ def main() -> None:
         f"(tutorial default {TOP_K})",
     )
     p.add_argument("--only", nargs="*", help="question ids to run")
+    p.add_argument(
+        "--brief",
+        type=Path,
+        help="text file appended to the system prompt (e.g. a semantic layer brief)",
+    )
     args = p.parse_args()
+    brief = args.brief.read_text() if args.brief else ""
 
     env = read_env(args.env)
     dsn = dict(
@@ -291,7 +312,9 @@ def main() -> None:
     results: dict[str, dict] = {}
     with cf.ThreadPoolExecutor(args.workers) as ex:
         futures = {
-            ex.submit(answer, i, dsn, model, args.recursion_limit, args.top_k): str(
+            ex.submit(
+                answer, i, dsn, model, args.recursion_limit, args.top_k, brief
+            ): str(
                 i["question_id"]
             )
             for i in items
