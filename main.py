@@ -273,6 +273,7 @@ def stage_benchmark(
     sql_examples_min_score: float | None = None,
     value_anchors_csv: str | None = None,
     reuse_control: bool = False,
+    skip_control: bool = False,
     evidence: bool = True,
 ) -> None:
     """Run the NeMo Gym benchmark: both arms over the dataset, then compare.
@@ -292,6 +293,9 @@ def stage_benchmark(
 
     *evidence* ``False`` leaves each question's evidence out of both arms, as
     the BEAVER leaderboard's Setting 0 does.
+
+    *skip_control* runs the ontology arm alone and skips the comparison, for
+    benchmarks whose control is run and scored outside this pipeline.
     """
     from auto_ontology_eval.gym.compare import compare
     from auto_ontology_eval.gym.tasks import (
@@ -351,6 +355,9 @@ def stage_benchmark(
         label = RUN_LABEL[arm]
         out = base / label / f"{database_name}.jsonl"
         outputs[label] = out
+        if label == "control" and skip_control:
+            logger.info("Skipping the control arm (--skip-control)")
+            continue
         if label == "control" and reuse_control:
             control_tasks = task_file(root, "schema_only")
             if _control_can_be_reused(out, control_tasks):
@@ -392,6 +399,8 @@ def stage_benchmark(
         if label == "control":
             _record_control_tasks(out, task_file(root, "schema_only"))
 
+    if skip_control:
+        return
     logger.info("Comparing arms")
     status = compare(root / outputs["control"], root / outputs["treatment"])
     if status:
@@ -757,6 +766,14 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "--skip-control",
+        action="store_true",
+        help=(
+            "Run only the ontology arm and skip the comparison, e.g. when the "
+            "control is run and scored outside this pipeline."
+        ),
+    )
+    parser.add_argument(
         "--no-evidence",
         action="store_true",
         help=(
@@ -884,6 +901,7 @@ def main(argv: list[str] | None = None) -> None:
             sql_examples_min_score=args.sql_examples_min_score,
             value_anchors_csv=args.value_anchors_csv,
             reuse_control=args.reuse_control,
+            skip_control=args.skip_control,
             evidence=not args.no_evidence,
         )
 
