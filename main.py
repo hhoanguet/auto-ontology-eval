@@ -313,6 +313,10 @@ def stage_benchmark(
         raise SystemExit(f"No benchmark dataset {database_name!r}; known: {known}")
 
     for arm in SERVER_FOR_ARM:
+        if skip_control and RUN_LABEL[arm] == "control":
+            # The control's tasks carry a schema dump, which needs the dataset's
+            # DDL; a run without the control has no use for either.
+            continue
         built = task_file(root, arm)
         # Gym's collate step writes <dataset>_metrics.json and
         # <dataset>_prepare.jsonl beside the task file and refuses to run when a
