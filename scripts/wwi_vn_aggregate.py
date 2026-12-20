@@ -36,9 +36,18 @@ MODEL = OUT.name
 SCORER = ROOT / "scripts/wwi_vn_score.py"
 RUNS = tuple(sorted(
     {int(f.stem[3:]) for f in OUT.glob("run[0-9].json")}
-    | {int(f.parts[-3][3:]) for f in OUT.glob("run[0-9]/treatment/*.jsonl")}
+    | {int(f.parts[-2][3:]) for f in OUT.glob("run[0-9]/treatment")}
 ))
 SCORE_DB = os.environ.get("WWI_SCORE_DB", "wideworldimporters")
+
+
+def rollouts_file(run: int) -> Path:
+    """The rollouts of an Auto Ontology run: <dataset>.jsonl, beside Gym's side files."""
+    [path] = [
+        f for f in (OUT / f"run{run}/treatment").glob("*.jsonl")
+        if not f.stem.endswith(("_failures", "_materialized_inputs")) and f.stem != "rollout_verdicts"
+    ]
+    return path
 BASE_RUNS = tuple(sorted(int(f.stem[10:]) for f in V1.glob("scored_run[0-9].json"))) if V1 else ()
 LEVELS = ("Mạnh", "Vừa", "Đối chứng")
 
@@ -55,7 +64,7 @@ def score(run: int) -> list:
                 }
             }
         else:
-            [rollouts] = (OUT / f"run{run}/treatment").glob("*.jsonl")
+            rollouts = rollouts_file(run)
             recs = [json.loads(line) for line in rollouts.open()]
             cands = {f"{MODEL}_r{run}": {r["id"]: r.get("extracted_sql") or "" for r in recs}}
         cpath = OUT / f"cands_run{run}.json"
@@ -86,7 +95,7 @@ def main() -> None:
         if (OUT / f"run{run}.json").exists():
             errors += [f"r{run} {q}" for q, v in json.loads((OUT / f"run{run}.json").read_text()).items() if not v.get("answer")]
         else:
-            [rollouts] = (OUT / f"run{run}/treatment").glob("*.jsonl")
+            rollouts = rollouts_file(run)
             errors += [f"r{run} {r['id']}" for r in map(json.loads, rollouts.open()) if not r.get("extracted_sql")]
     v1 = [{} for _ in BASE_RUNS]
     for i, run in enumerate(BASE_RUNS):
