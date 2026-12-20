@@ -128,6 +128,9 @@ DATASETS: dict[str, DatasetSpec] = {
     # scoring is answer-based against answer_key.json. Replaces the earlier
     # wwi_vn75 and wwi_vn195 sets (195-question v1 workbook).
     "wwi_vn200": DatasetSpec("wwi_vn200", "postgres", "wideworldimporters"),
+    # The same questions over the wwi_gold database (the gold-layer schema with
+    # definitions as comments), built by scripts/build_wwi_vn200_gold.py.
+    "wwi_vn200_gold": DatasetSpec("wwi_vn200_gold", "postgres", "wwi_vn200_gold"),
     # BEAVER. Gold SQL is MySQL dialect and each db_id is its own physical
     # database. Seeded by scripts/seed/seed_beaverbench.py; not committed.
     "beaverbench": DatasetSpec("beaverbench", "mysql", "beaverbench"),

@@ -1,0 +1,1690 @@
+{
+ "bridge_stock_item_stock_group": {
+  "description": "Bảng cầu n–n, dùng khi lọc / gộp doanh số theo nhóm hàng.",
+  "columns": [
+   {
+    "name": "stock_item_stock_group_id",
+    "description": "Số thứ tự định danh riêng cho mỗi lần gán một hàng hóa vào một nhóm hàng, phân biệt các lần gán khác nhau."
+   },
+   {
+    "name": "stock_item_id",
+    "description": "Mặt hàng kho nào đang được gán vào nhóm mặt hàng."
+   },
+   {
+    "name": "stock_group_id",
+    "description": "Nhóm mặt hàng mà mặt hàng kho được phân loại vào."
+   }
+  ]
+ },
+ "dim_customer": {
+  "description": "Bảng danh mục khách hàng (cửa hàng). Mỗi dòng một khách, kèm khách nhận hóa đơn (trụ sở), nhóm mua (chuỗi), loại khách và địa bàn giao hàng.",
+  "columns": [
+   {
+    "name": "customer_id",
+    "description": "Xác định từng khách hàng, dùng để gắn các giao dịch bán hàng, hóa đơn, công nợ với đúng khách hàng tương ứng."
+   },
+   {
+    "name": "customer_name",
+    "description": "Tên gọi của khách hàng dùng để tra cứu, hiển thị và đối chiếu khi xem báo cáo."
+   },
+   {
+    "name": "is_head_office",
+    "description": "Cho biết bản ghi khách hàng là trụ sở chính hay đơn vị thành viên; giúp phân tách doanh thu theo trụ sở và chi nhánh."
+   },
+   {
+    "name": "bill_to_customer_id",
+    "description": "Chỉ định khách hàng/tập đoàn mẹ sẽ nhận và thanh toán hóa đơn thay cho khách hàng này."
+   },
+   {
+    "name": "bill_to_customer_name",
+    "description": "Tên đơn vị sẽ nhận và thanh toán hóa đơn cho khách hàng này, dùng để tra cứu và hiển thị trên báo soát nợ."
+   },
+   {
+    "name": "customer_category_id",
+    "description": "Loại khách theo mô hình kinh doanh: Novelty Shop, Supermarket, Computer Store, Gift Store, Corporate. Không phải chuỗi hay khách lẻ (xem buying_group)."
+   },
+   {
+    "name": "customer_category_name",
+    "description": "Tên nhóm phân loại khách hàng, dùng để lọc và nhóm báo cáo theo loại khách."
+   },
+   {
+    "name": "buying_group_id",
+    "description": "Nhóm mua của khách, còn gọi là chuỗi (Tailspin Toys, Wingtip Toys). Trống nghĩa là khách không thuộc chuỗi, tức khách lẻ."
+   },
+   {
+    "name": "buying_group_name",
+    "description": "Tên nhóm mua (chuỗi) của khách: Tailspin Toys hoặc Wingtip Toys; trống nếu là khách lẻ. Dùng phân tích doanh thu theo chuỗi."
+   },
+   {
+    "name": "primary_contact_person_id",
+    "description": "Trỏ tới đầu mối liên hệ chính khi giao dịch với khách hàng này."
+   },
+   {
+    "name": "primary_contact_name",
+    "description": "Tên người đại diện/đầu mối chính để doanh nghiệp liên hệ công việc với khách hàng."
+   },
+   {
+    "name": "delivery_method_id",
+    "description": "Xác định cách giao hàng thường dùng cho khách hàng (ví dụ đường bộ, chuyển phát, tự đến lấy)."
+   },
+   {
+    "name": "delivery_method_name",
+    "description": "Tên cách thức giao hàng của khách hàng, dùng để nhóm và so sánh doanh thu theo kênh giao hàng."
+   },
+   {
+    "name": "credit_limit",
+    "description": "Mức nợ tối đa mà khách hàng được phép tích lũy tại một thời điểm khi mua chịu."
+   },
+   {
+    "name": "account_opened_date",
+    "description": "Ngày mở tài khoản khách trên hệ thống. Không phải ngày mua đầu tiên; «khách mới» theo giao dịch tính từ hóa đơn đầu tiên của khách."
+   },
+   {
+    "name": "standard_discount_pct",
+    "description": "Mức chiết khấu tiêu chuẩn được áp cho khách hàng khi bán hàng, dùng so sánh chính sách giá giữa các khách/nhóm khách."
+   },
+   {
+    "name": "is_on_credit_hold",
+    "description": "Cho biết khách hàng đang bị phong tỏa tín dụng (không được mua thêm chịu nợ do vượt/quá hạn mức), giúp theo dõi rủi ro công nợ."
+   },
+   {
+    "name": "payment_days",
+    "description": "Số ngày khách hàng được nợ sau khi nhận hàng/hóa đơn (ví dụ thanh toán trong 30 ngày), dùng phân nhóm khách theo điều khoản thanh toán."
+   },
+   {
+    "name": "delivery_city_id",
+    "description": "Xác định thành phố giao hàng chính của khách hàng để thống kê theo địa bàn giao."
+   },
+   {
+    "name": "delivery_city",
+    "description": "Thành phố nhận hàng chính của khách hàng, dùng để nhóm doanh thu theo khu vực giao hàng."
+   },
+   {
+    "name": "delivery_state_province",
+    "description": "Tỉnh/bang nhận hàng của khách hàng, dùng để phân tích doanh thu theo địa phương cấp tỉnh."
+   },
+   {
+    "name": "delivery_sales_territory",
+    "description": "Vùng bán hàng mà khách hàng thuộc về, dùng để so sánh kết quả kinh doanh giữa các vùng."
+   },
+   {
+    "name": "delivery_country",
+    "description": "Quốc gia nhận hàng của khách hàng, dùng để phân tích doanh thu và thị trường theo quốc gia."
+   },
+   {
+    "name": "delivery_continent",
+    "description": "Châu lục của thị trường mà khách hàng thuộc về, dùng cho phân tích tổng quan theo khu vực lớn."
+   },
+   {
+    "name": "delivery_latitude",
+    "description": "Toạ độ vĩ độ nơi giao hàng, dùng để định vị trên bản đồ phân tích bán hàng theo vùng miền."
+   },
+   {
+    "name": "delivery_longitude",
+    "description": "Toạ độ kinh độ nơi giao hàng, dùng để định vị trên bản đồ phân tích bán hàng theo vùng miền."
+   },
+   {
+    "name": "postal_city_id",
+    "description": "Xác định thành phố trong địa chỉ bưu chính của khách hàng dùng cho gửi thư, hóa đơn giấy."
+   },
+   {
+    "name": "postal_city",
+    "description": "Thành phố trong địa chỉ nhận thư/thanh toán của khách hàng, dùng để nhóm khách theo nơi gửi thư."
+   },
+   {
+    "name": "postal_state_province",
+    "description": "Tỉnh/bang trong địa chỉ nhận thư/thanh toán của khách hàng, dùng để nhóm khách theo địa phương nơi gửi thư."
+   }
+  ]
+ },
+ "dim_date": {
+  "description": "Lịch 2013-01-01 → 2016-12-31, có ngày lễ Mỹ. Dữ liệu giao dịch có từ 01/01/2013 đến 31/05/2016 (is_in_sales_data_range = true); các ngày sau đó chỉ có trên lịch, chưa có giao dịch. Ngày hẹn giao và hẹn nhận có thể sau 31/05/2016.",
+  "columns": [
+   {
+    "name": "date_key",
+    "description": "Ngày cụ thể trên lịch mà dòng dữ liệu mô tả, dùng để gắn số liệu báo cáo với từng ngày."
+   },
+   {
+    "name": "year",
+    "description": "Năm dương lịch mà ngày đó thuộc về, dùng để xem và so sánh số liệu theo từng năm."
+   },
+   {
+    "name": "quarter",
+    "description": "Quý mà ngày đó thuộc về, dùng để theo dõi số liệu theo từng quý."
+   },
+   {
+    "name": "month",
+    "description": "Tháng mà ngày đó thuộc về, dùng để theo dõi số liệu theo từng tháng."
+   },
+   {
+    "name": "day_of_month",
+    "description": "Ngày thứ mấy trong tháng, dùng để soi số liệu theo từng mốc ngày trong tháng."
+   },
+   {
+    "name": "year_month",
+    "description": "Kỳ tháng dạng gộp (năm và tháng), dùng để sắp xếp hoặc lọc số liệu theo các tháng liên tiếp."
+   },
+   {
+    "name": "year_quarter",
+    "description": "Kỳ quý dạng gộp (năm và quý), dùng để nhóm số liệu theo từng quý và sắp xếp đúng thứ tự thời gian."
+   },
+   {
+    "name": "iso_weekday",
+    "description": "Thứ mấy trong tuần của ngày đó, dùng để so sánh số liệu giữa các ngày trong tuần."
+   },
+   {
+    "name": "weekday_name",
+    "description": "Tên thứ trong tuần bằng tiếng Anh (Monday … Sunday), dùng nhóm số liệu theo thứ."
+   },
+   {
+    "name": "iso_week",
+    "description": "Ngày đó nằm trong tuần thứ mấy của năm, dùng để theo dõi số liệu theo từng tuần."
+   },
+   {
+    "name": "is_weekend",
+    "description": "Cho biết ngày đó có phải ngày cuối tuần hay ngày làm việc, dùng để so sánh tình hình kinh doanh giữa cuối tuần và ngày thường."
+   },
+   {
+    "name": "holiday_name",
+    "description": "Tên ngày lễ nếu ngày đó là ngày lễ, dùng để phân tích biến động số liệu trong các dịp lễ."
+   },
+   {
+    "name": "is_in_sales_data_range",
+    "description": "Cho biết ngày đó có nằm trong giai đoạn hệ thống ghi nhận dữ liệu bán hàng, thường dùng để giới hạn phạm vi thời gian của báo cáo cho đúng."
+   }
+  ]
+ },
+ "dim_delivery_method": {
+  "description": "Bảng danh mục Phương thức giao hàng.",
+  "columns": [
+   {
+    "name": "delivery_method_id",
+    "description": "Mã số đại diện cho một phương thức giao hàng, dùng để các bảng dữ liệu khác liên kết và tham chiếu tới phương thức giao hàng tương ứng."
+   },
+   {
+    "name": "delivery_method_name",
+    "description": "Tên phương thức giao hàng hiển thị cho người dùng, giúp nhận biết cách đơn hàng được giao (ví dụ giao tiêu chuẩn, giao nhanh, nhận tại cửa hàng)."
+   }
+  ]
+ },
+ "dim_employee": {
+  "description": "Bảng danh mục nhân viên",
+  "columns": [
+   {
+    "name": "person_id",
+    "description": "Mã số định danh riêng của từng nhân viên, dùng để nhận diện và liên kết với các dữ liệu khác."
+   },
+   {
+    "name": "full_name",
+    "description": "Họ và tên đầy đủ của nhân viên, dùng để hiển thị và nhận diện khi xem báo cáo."
+   },
+   {
+    "name": "preferred_name",
+    "description": "Tên viết tắt hoặc tên gọi quen thuộc mà nhân viên muốn được gọi trong giao tiếp nội bộ."
+   },
+   {
+    "name": "is_employee",
+    "description": "Cho biết người này có đang là nhân viên của tổ chức hay không, dùng để lọc danh sách nhân sự."
+   },
+   {
+    "name": "is_salesperson",
+    "description": "Cho biết nhân viên này có phải là nhân viên kinh doanh/bán hàng không, dùng để lọc đội ngũ bán hàng."
+   },
+   {
+    "name": "email_address",
+    "description": "Địa chỉ email dùng để liên hệ với nhân viên."
+   },
+   {
+    "name": "phone_number",
+    "description": "Số điện thoại dùng để liên hệ trực tiếp với nhân viên."
+   },
+   {
+    "name": "hire_date",
+    "description": "Ngày nhân viên được tuyển dụng chính thức, dùng để theo dõi thâm niên và phân tích theo thời gian vào làm."
+   },
+   {
+    "name": "job_title",
+    "description": "Chức danh công việc của nhân viên, dùng để nhóm và phân tích nhân sự theo vị trí."
+   },
+   {
+    "name": "commission_rate_pct",
+    "description": "Phần trăm doanh số mà nhân viên bán hàng được hưởng làm hoa hồng."
+   },
+   {
+    "name": "primary_sales_territory",
+    "description": "Khu vực thị trường chính mà nhân viên bán hàng đảm nhiệm, dùng để phân tích hiệu quả theo vùng."
+   },
+   {
+    "name": "other_languages",
+    "description": "Các ngoại ngữ nhân viên biết thêm (ngoài ngôn ngữ chính), dùng cho việc phân công phù hợp."
+   }
+  ]
+ },
+ "dim_geography": {
+  "description": "Bảng danh mục phân cấp địa lý.",
+  "columns": [
+   {
+    "name": "city_id",
+    "description": "Mã số định danh mỗi thành phố trong hệ thống."
+   },
+   {
+    "name": "city_name",
+    "description": "Tên gọi của thành phố mà bản ghi địa lý tham chiếu tới."
+   },
+   {
+    "name": "latitude",
+    "description": "Toạ độ vĩ độ xác định vị trí bắc–nam của thành phố trên bản đồ."
+   },
+   {
+    "name": "longitude",
+    "description": "Toạ độ kinh độ xác định vị trí đông–tây của thành phố trên bản đồ."
+   },
+   {
+    "name": "city_population",
+    "description": "Số dân của thành phố, dùng để đánh giá quy mô thị trường theo địa bàn."
+   },
+   {
+    "name": "state_province_id",
+    "description": "Mã số định danh tỉnh/bang mà thành phố trực thuộc."
+   },
+   {
+    "name": "state_province_code",
+    "description": "Ký hiệu viết tắt dùng để nhận diện tỉnh/bang (ví dụ mã bang của Hoa Kỳ hoặc mã tỉnh)."
+   },
+   {
+    "name": "state_province_name",
+    "description": "Tên gọi của tỉnh/bang mà thành phố trực thuộc."
+   },
+   {
+    "name": "sales_territory",
+    "description": "Khu vực (lãnh thổ) bán hàng mà địa bàn này thuộc về, dùng để quản lý và tổng hợp doanh số theo vùng kinh doanh."
+   },
+   {
+    "name": "state_province_population",
+    "description": "Số dân của tỉnh/bang, dùng để đánh giá quy mô thị trường theo cấp tỉnh/bang."
+   },
+   {
+    "name": "country_id",
+    "description": "Mã số định danh quốc gia mà địa bàn này thuộc về."
+   },
+   {
+    "name": "country_name",
+    "description": "Tên gọi của quốc gia mà địa bàn này thuộc về."
+   },
+   {
+    "name": "iso_alpha3_code",
+    "description": "Mã quốc tế 3 chữ cái dùng để nhận diện quốc gia một cách thống nhất (ví dụ VNM là Việt Nam)."
+   },
+   {
+    "name": "region",
+    "description": "Khu vực lớn trên thế giới mà quốc gia thuộc về, dùng để nhóm số liệu theo phạm vi khu vực."
+   },
+   {
+    "name": "subregion",
+    "description": "Phân khu vực chi tiết hơn (ví dụ Đông Nam Á) để nhóm số liệu ngân hẹp hơn theo khu vực địa lý."
+   },
+   {
+    "name": "continent",
+    "description": "Châu lục mà quốc gia thuộc về, dùng để nhóm số liệu ở cấp lớn nhất theo địa lý."
+   }
+  ]
+ },
+ "dim_invoice": {
+  "description": "Bảng danh mục hóa đơn bán. Mỗi hóa đơn gắn đúng 1 đơn đặt hàng.",
+  "columns": [
+   {
+    "name": "invoice_id",
+    "description": "Số hiệu của hóa đơn trong hệ thống, dùng để nhận diện và tra cứu từng hóa đơn."
+   },
+   {
+    "name": "customer_id",
+    "description": "Khách hàng mua hàng được ghi trên hóa đơn."
+   },
+   {
+    "name": "bill_to_customer_id",
+    "description": "Khách hàng chịu trách nhiệm thanh toán cho hóa đơn này (có thể khác khách hàng mua hàng)."
+   },
+   {
+    "name": "order_id",
+    "description": "Đơn hàng bán mà hóa đơn này được xuất cho."
+   },
+   {
+    "name": "delivery_method_id",
+    "description": "Cách thức giao hàng áp dụng cho hóa đơn (ví dụ giao bởi nhân viên, chuyển phát, khách tự lấy)."
+   },
+   {
+    "name": "contact_person_id",
+    "description": "Nhân viên/người phụ trách phần liên hệ với khách hàng cho hóa đơn này."
+   },
+   {
+    "name": "accounts_person_id",
+    "description": "Kế toán viên theo dõi và xử lý hóa đơn này."
+   },
+   {
+    "name": "salesperson_person_id",
+    "description": "Nhân viên bán hàng thực hiện giao dịch được xuất hóa đơn này."
+   },
+   {
+    "name": "packed_by_person_id",
+    "description": "Nhân viên phụ trách đóng gói hàng cho hóa đơn này."
+   },
+   {
+    "name": "invoice_date",
+    "description": "Ngày hóa đơn được phát hành, dùng để theo dõi doanh số theo thời gian."
+   },
+   {
+    "name": "customer_po_number",
+    "description": "Số tham chiếu đơn mua hàng của khách hàng ghi trên hóa đơn để đối chiếu."
+   },
+   {
+    "name": "is_credit_note",
+    "description": "Cho biết hóa đơn là hóa đơn bán thông thường hay phiếu điều chỉnh giảm/giảm trừ giá trị."
+   },
+   {
+    "name": "credit_note_reason",
+    "description": "Lý do立 phiếu điều chỉnh giảm, ví dụ khách trả hàng hoặc điều chỉnh giá."
+   },
+   {
+    "name": "total_dry_items",
+    "description": "Tổng số mặt hàng loại thông thường/khô có trong hóa đơn."
+   },
+   {
+    "name": "total_chiller_items",
+    "description": "Tổng số mặt hàng loại lạnh (bảo quản mát) có trong hóa đơn."
+   },
+   {
+    "name": "delivery_run",
+    "description": "Mã tuyến giao (delivery run). Hiện trống ở mọi hóa đơn nên không dùng được; số lần giao lấy từ fact_delivery_event (event_name = DeliveryAttempt)."
+   },
+   {
+    "name": "run_position",
+    "description": "Thứ tự điểm dừng giao hàng của hóa đơn trên tuyến."
+   },
+   {
+    "name": "confirmed_delivery_at",
+    "description": "Thời điểm hàng được giao thành công và xác nhận."
+   },
+   {
+    "name": "confirmed_received_by",
+    "description": "Tên người ký nhận hàng tại nơi giao."
+   }
+  ]
+ },
+ "dim_order": {
+  "description": "Bảng danh mục Đơn đặt hàng.",
+  "columns": [
+   {
+    "name": "order_id",
+    "description": "Mã số của đơn hàng, dùng để nhận diện và tra cứu một đơn hàng cụ thể."
+   },
+   {
+    "name": "order_date",
+    "description": "Ngày khách hàng đặt đơn hàng."
+   },
+   {
+    "name": "expected_delivery_date",
+    "description": "Ngày dự kiến đơn hàng được giao đến khách."
+   },
+   {
+    "name": "customer_id",
+    "description": "Mã khách hàng đặt đơn hàng, dùng để gom các đơn theo từng khách."
+   },
+   {
+    "name": "salesperson_person_id",
+    "description": "Mã nhân viên bán hàng phụ trách đơn hàng này."
+   },
+   {
+    "name": "customer_po_number",
+    "description": "Số PO (đơn đặt hàng chính thức) mà khách hàng dùng để tham chiếu khi đặt mua."
+   },
+   {
+    "name": "allows_backorder",
+    "description": "Cho biết khách có đồng ý nhận hàng thiếu theo dạng chờ hàng (backorder) hay không."
+   },
+   {
+    "name": "backorder_order_id",
+    "description": "Mã đơn bù được tách ra từ đơn này khi thiếu hàng (ghi trên đơn gốc)."
+   },
+   {
+    "name": "has_backorder",
+    "description": "Đánh dấu đơn này có phần hàng phải chờ bổ sung (backorder) hay không."
+   },
+   {
+    "name": "is_backorder_order",
+    "description": "Đánh dấu đơn hàng này được tạo ra để xử lý phần hàng thiếu từ một đơn trước đó."
+   },
+   {
+    "name": "comments",
+    "description": "Ghi chú thêm về đơn hàng (yêu cầu đặc biệt, thông tin phối hợp nội bộ...)."
+   },
+   {
+    "name": "delivery_instructions",
+    "description": "Hướng dẫn cụ thể cách giao hàng cho đơn này (địa điểm giao, yêu cầu khi giao...)."
+   }
+  ]
+ },
+ "dim_package_type": {
+  "description": "Bảng danh mục đơn vị đóng gói (Each, Carton, Box, Packet...).",
+  "columns": [
+   {
+    "name": "package_type_id",
+    "description": "Mã số duy nhất của mỗi loại gói, dùng để phân biệt và tra cứu các loại gói với nhau."
+   },
+   {
+    "name": "package_type_name",
+    "description": "Tên gọi của loại gói giúp người dùng dễ nhận biết khi xem báo cáo (thay vì xem mã số)."
+   }
+  ]
+ },
+ "dim_payment_method": {
+  "description": "Bảng danh mục Phương thức thanh toán.",
+  "columns": [
+   {
+    "name": "payment_method_id",
+    "description": "Số hiệu định danh mỗi phương thức thanh toán, giúp phân biệt các kênh thanh toán với nhau khi phân tích dữ liệu."
+   },
+   {
+    "name": "payment_method_name",
+    "description": "Tên gọi của phương thức thanh toán để người dùng nhận biết từng kênh chi trả (ví dụ tiền mặt, chuyển khoản, ví điện tử)."
+   }
+  ]
+ },
+ "dim_person": {
+  "description": "Bảng danh mục người (nhân viên và liên hệ), không gồm thông tin đăng nhập.",
+  "columns": [
+   {
+    "name": "person_id",
+    "description": "Mã định danh riêng của mỗi cá nhân (nhân viên/người liên quan) trong hệ thống báo cáo."
+   },
+   {
+    "name": "full_name",
+    "description": "Họ tên đầy đủ của cá nhân dùng để hiển thị trong báo cáo."
+   },
+   {
+    "name": "preferred_name",
+    "description": "Tên mà cá nhân muốn được xưng hô thay vì họ tên đầy đủ."
+   },
+   {
+    "name": "is_employee",
+    "description": "Cho biết cá nhân này có phải là nhân viên của công ty hay không."
+   },
+   {
+    "name": "is_salesperson",
+    "description": "Cho biết cá nhân có đảm nhận vai trò bán hàng hay không."
+   },
+   {
+    "name": "email_address",
+    "description": "Địa chỉ email dùng để liên hệ với cá nhân."
+   },
+   {
+    "name": "phone_number",
+    "description": "Số điện thoại dùng để liên hệ với cá nhân."
+   },
+   {
+    "name": "hire_date",
+    "description": "Ngày chính thức vào làm việc của nhân viên."
+   },
+   {
+    "name": "job_title",
+    "description": "Chức danh/vị trí công việc mà cá nhân đảm nhận."
+   },
+   {
+    "name": "commission_rate_pct",
+    "description": "Tỉ lệ phần trăm hoa hồng mà nhân viên bán hàng được hưởng trên doanh số."
+   },
+   {
+    "name": "primary_sales_territory",
+    "description": "Khu vực/địa bàn bán hàng chính được giao cho nhân viên."
+   },
+   {
+    "name": "other_languages",
+    "description": "Các ngôn ngữ khác (ngoài tiếng mẹ đẻ) mà cá nhân nói được."
+   }
+  ]
+ },
+ "dim_purchase_order": {
+  "description": "Bảng danh mục đơn mua hàng từ nhà cung cấp.",
+  "columns": [
+   {
+    "name": "purchase_order_id",
+    "description": "Số hiệu định danh duy nhất của mỗi đơn đặt hàng mua hàng, dùng để phân biệt các đơn hàng với nhau."
+   },
+   {
+    "name": "supplier_id",
+    "description": "Mã nhà cung cấp mà doanh nghiệp đặt mua hàng, dùng để tra cứu và phân loại đơn hàng theo từng nhà cung cấp."
+   },
+   {
+    "name": "order_date",
+    "description": "Ngày doanh nghiệp đặt đơn mua hàng với nhà cung cấp."
+   },
+   {
+    "name": "delivery_method_id",
+    "description": "Cách thức giao nhận hàng của đơn mua (ví dụ giao tận nơi, tự đến lấy, chuyển phát...)."
+   },
+   {
+    "name": "contact_person_id",
+    "description": "Mã người phụ trách hoặc người liên hệ cho đơn đặt hàng mua này."
+   },
+   {
+    "name": "expected_delivery_date",
+    "description": "Ngày dự kiến nhà cung cấp giao hàng cho doanh nghiệp."
+   },
+   {
+    "name": "supplier_reference",
+    "description": "Số tham chiếu của nhà cung cấp gắn cho đơn đặt hàng, dùng để đối chiếu khi trao đổi về đơn này."
+   },
+   {
+    "name": "is_order_finalized",
+    "description": "Cho biết đơn đặt hàng đã được xác nhận chốt hay vẫn đang ở trạng thái nháp/chưa hoàn tất."
+   },
+   {
+    "name": "comments",
+    "description": "Ghi chú, diễn giải thêm về đơn đặt hàng mua (yêu cầu đặc biệt, lưu ý giao nhận...)."
+   }
+  ]
+ },
+ "dim_salesperson": {
+  "description": "Bảng danh mục nhân viên bán hàng.",
+  "columns": [
+   {
+    "name": "person_id",
+    "description": "Mã số định danh riêng của từng nhân viên bán hàng."
+   },
+   {
+    "name": "full_name",
+    "description": "Họ tên đầy đủ của nhân viên bán hàng."
+   },
+   {
+    "name": "preferred_name",
+    "description": "Tên gọi mà nhân viên muốn được gọi trong giao tiếp."
+   },
+   {
+    "name": "is_employee",
+    "description": "Cho biết người này có phải nhân viên chính thức của công ty hay không."
+   },
+   {
+    "name": "is_salesperson",
+    "description": "Cho biết người này có phải nhân viên kinh doanh/bán hàng hay không."
+   },
+   {
+    "name": "email_address",
+    "description": "Địa chỉ email dùng để liên hệ với nhân viên bán hàng."
+   },
+   {
+    "name": "phone_number",
+    "description": "Số điện thoại dùng để liên hệ với nhân viên bán hàng."
+   },
+   {
+    "name": "hire_date",
+    "description": "Ngày nhân viên chính thức vào làm việc tại công ty."
+   },
+   {
+    "name": "job_title",
+    "description": "Chức danh/vị trí công việc của nhân viên bán hàng."
+   },
+   {
+    "name": "commission_rate_pct",
+    "description": "Tỷ lệ phần trăm hoa hồng mà nhân viên được hưởng trên doanh số."
+   },
+   {
+    "name": "primary_sales_territory",
+    "description": "Khu vực/vùng thị trường chính mà nhân viên bán hàng phụ trách."
+   },
+   {
+    "name": "other_languages",
+    "description": "Các ngôn ngữ khác (ngoài tiếng Việt) mà nhân viên bán hàng có thể giao tiếp."
+   }
+  ]
+ },
+ "dim_special_deal": {
+  "description": "Bảng danh mục Khuyến mãi.",
+  "columns": [
+   {
+    "name": "special_deal_id",
+    "description": "Số hiệu định danh riêng của mỗi chương trình ưu đãi đặc biệt."
+   },
+   {
+    "name": "deal_description",
+    "description": "Diễn giải ngắn gọn nội dung điều kiện và phạm vi áp dụng của ưu đãi."
+   },
+   {
+    "name": "start_date",
+    "description": "Ngày đầu tiên ưu đãi đặc biệt có hiệu lực áp dụng."
+   },
+   {
+    "name": "end_date",
+    "description": "Ngày cuối cùng ưu đãi đặc biệt còn có hiệu lực áp dụng."
+   },
+   {
+    "name": "discount_pct",
+    "description": "Mức giảm giá theo phần trăm trên giá bán khi áp dụng ưu đãi này."
+   },
+   {
+    "name": "discount_amount",
+    "description": "Số tiền được giảm trừ trực tiếp trên giá bán khi áp dụng ưu đãi này."
+   },
+   {
+    "name": "special_unit_price",
+    "description": "Giá bán đặc biệt cho mỗi đơn vị hàng hoá áp dụng cho đối tượng được ưu đãi (ưu tiên theo điều khoản này thay vì giá niêm yết)."
+   },
+   {
+    "name": "customer_id",
+    "description": "Mã khách hàng được hưởng ưu đãi đặc biệt (để trống nếu áp dụng cho nhóm khách hàng)."
+   },
+   {
+    "name": "buying_group_id",
+    "description": "Mã nhóm mua hàng được hưởng ưu đãi đặc biệt (để trống nếu áp dụng cho khách hàng cụ thể)."
+   },
+   {
+    "name": "buying_group_name",
+    "description": "Tên nhóm khách hàng mua chung được áp dụng ưu đãi."
+   },
+   {
+    "name": "customer_category_id",
+    "description": "Mã loại khách được hưởng ưu đãi (cùng danh mục với dim_customer.customer_category_id); trống nếu ưu đãi áp dụng theo nhóm mua hoặc khách cụ thể."
+   },
+   {
+    "name": "stock_group_id",
+    "description": "Mã nhóm hàng mà ưu đãi đặc biệt áp dụng cho cả nhóm (để trống nếu áp dụng cho từng mặt hàng)."
+   },
+   {
+    "name": "stock_group_name",
+    "description": "Tên nhóm hàng hoá được áp dụng ưu đãi, dùng để nhận biết khi xem báo cáo."
+   },
+   {
+    "name": "stock_item_id",
+    "description": "Mã mặt hàng mà ưu đãi đặc biệt này áp dụng (để trống nếu áp dụng cho nhóm hàng hoặc toàn bộ)."
+   }
+  ]
+ },
+ "dim_stock_group": {
+  "description": "Bảng danh mục nhóm hàng.",
+  "columns": [
+   {
+    "name": "stock_group_id",
+    "description": "Mã số định danh mỗi nhóm hàng tồn kho, dùng để các bảng dữ liệu khác tham chiếu tới nhóm khi tổng hợp báo cáo."
+   },
+   {
+    "name": "stock_group_name",
+    "description": "Tên gọi của nhóm hàng tồn kho, dùng để hiển thị và phân loại hàng hoá khi xem báo cáo."
+   }
+  ]
+ },
+ "dim_stock_item": {
+  "description": "Bảng danh mục mặt hàng, kèm danh sách nhóm hàng và tồn kho hiện tại.",
+  "columns": [
+   {
+    "name": "stock_item_id",
+    "description": "Mã số dùng để nhận diện riêng từng mặt hàng trong danh mục."
+   },
+   {
+    "name": "stock_item_name",
+    "description": "Tên gọi đầy đủ của mặt hàng để hiển thị và tra cứu."
+   },
+   {
+    "name": "brand",
+    "description": "Thương hiệu mà mặt hàng thuộc về, dùng để so sánh và lọc theo nhãn hàng."
+   },
+   {
+    "name": "size",
+    "description": "Kích thước hay quy cách sản phẩm (ví dụ S/M/L hoặc con số đo)."
+   },
+   {
+    "name": "color_id",
+    "description": "Mã màu của mặt hàng, dùng để nhóm sản phẩm theo màu."
+   },
+   {
+    "name": "color_name",
+    "description": "Tên màu hiển thị của sản phẩm để nhận biết và lọc theo màu."
+   },
+   {
+    "name": "unit_package_id",
+    "description": "Mã cách đóng gói cơ bản của mặt hàng khi bán (ví dụ cái, hộp)."
+   },
+   {
+    "name": "unit_package_name",
+    "description": "Tên đơn vị bán cơ bản của sản phẩm (cái, hộp, chai...)."
+   },
+   {
+    "name": "outer_package_id",
+    "description": "Mã cách đóng gói lớn khi nhập/kho vận của mặt hàng."
+   },
+   {
+    "name": "outer_package_name",
+    "description": "Tên loại bao bì/đóng thùng lớn của sản phẩm khi nhập kho hoặc vận chuyển."
+   },
+   {
+    "name": "quantity_per_outer",
+    "description": "Số sản phẩm lẻ có trong một thùng/đóng gói lớn, dùng quy đổi khi nhập xuất hàng."
+   },
+   {
+    "name": "supplier_id",
+    "description": "Mã nhà cung cấp chính của mặt hàng, dùng nhóm sản phẩm theo nguồn cung."
+   },
+   {
+    "name": "supplier_name",
+    "description": "Tên nhà cung cấp để nhận biết nguồn hàng của sản phẩm."
+   },
+   {
+    "name": "is_chiller_stock",
+    "description": "Xác định sản phẩm có phải hàng giữ lạnh (tủ mát) khi lưu kho hay không."
+   },
+   {
+    "name": "lead_time_days",
+    "description": "Thời gian chờ từ khi đặt hàng đến khi nhà cung cấp giao, tính theo ngày."
+   },
+   {
+    "name": "tax_rate_pct",
+    "description": "Mức thuế (%) áp dụng khi mua/bán mặt hàng này."
+   },
+   {
+    "name": "unit_price",
+    "description": "Giá WWI bán một đơn vị hàng cho khách, trước thuế. Là «giá» mặc định khi hỏi mặt hàng đắt hay rẻ. Giá vốn là last_cost_price; giá bán lẻ đề xuất cho người tiêu dùng là recommended_retail_price."
+   },
+   {
+    "name": "recommended_retail_price",
+    "description": "Giá bán lẻ đề xuất cho người tiêu dùng cuối (cửa hàng bán lại), không phải giá WWI bán cho khách; giá WWI bán là unit_price."
+   },
+   {
+    "name": "typical_weight_per_unit_kg",
+    "description": "Cân nặng thông thường của một sản phẩm lẻ để tính toán vận chuyển, Logistics."
+   },
+   {
+    "name": "country_of_manufacture",
+    "description": "Nước nơi sản phẩm được sản xuất, dùng phân loại nguồn gốc hàng hoá."
+   },
+   {
+    "name": "tags",
+    "description": "Các thẻ phân loại linh hoạt của sản phẩm (ví dụ: khuyến mãi, hàng mới, thuần chay...)."
+   },
+   {
+    "name": "stock_group_names",
+    "description": "Phân nhóm mặt hàng theo chủng loại để quản lý và phân tích theo nhóm hàng."
+   },
+   {
+    "name": "quantity_on_hand",
+    "description": "Số sản phẩm đang còn trong kho tại thời điểm cập nhật, dùng theo dõi và cảnh báo tồn."
+   },
+   {
+    "name": "reorder_level",
+    "description": "Mức tồn khi chạm tới cần đặt mua thêm để không đứt hàng."
+   },
+   {
+    "name": "target_stock_level",
+    "description": "Số lượng sản phẩm mong muốn giữ trong kho để đáp ứng nhu cầu."
+   },
+   {
+    "name": "last_cost_price",
+    "description": "Giá vốn cuối cùng áp dụng cho sản phẩm, dùng tính giá thành và định giá tồn kho."
+   }
+  ]
+ },
+ "dim_stock_item_history": {
+  "description": "Bảng danh mục lịch sử thay đổi mặt hàng (giá, tên...).",
+  "columns": [
+   {
+    "name": "stock_item_id",
+    "description": "Mã của mặt hàng trong kho, dùng để nhận biết mặt hàng qua các lần thay đổi thông tin."
+   },
+   {
+    "name": "stock_item_name",
+    "description": "Tên gọi của mặt hàng tồn kho để hiển thị và tra cứu."
+   },
+   {
+    "name": "supplier_id",
+    "description": "Nhà cung cấp đang cung ứng mặt hàng, dùng để nhóm hàng theo nguồn cung."
+   },
+   {
+    "name": "color_id",
+    "description": "Màu sắc của mặt hàng, dùng để nhóm và lọc hàng theo màu."
+   },
+   {
+    "name": "brand",
+    "description": "Thương hiệu của mặt hàng, dùng để so sánh và nhóm hàng theo nhãn hàng."
+   },
+   {
+    "name": "size",
+    "description": "Kích cỡ/quy cách đóng gói của mặt hàng (ví dụ 50mm, 100mm)."
+   },
+   {
+    "name": "is_chiller_stock",
+    "description": "Đánh dấu mặt hàng có cần lưu trữ trong điều kiện lạnh hay không."
+   },
+   {
+    "name": "tax_rate_pct",
+    "description": "Thuế suất (% ) áp dụng cho mặt hàng tại thời điểm của phiên bản."
+   },
+   {
+    "name": "unit_price",
+    "description": "Đơn giá bán chuẩn của một đơn vị mặt hàng, trước thuế, có hiệu lực trong phiên bản này."
+   },
+   {
+    "name": "recommended_retail_price",
+    "description": "Mức giá bán lẻ được khuyến nghị cho mặt hàng, dùng làm chuẩn so sánh khi định giá bán."
+   },
+   {
+    "name": "valid_from",
+    "description": "Thời điểm từ khi thông tin của phiên bản này được áp dụng cho mặt hàng."
+   },
+   {
+    "name": "valid_to",
+    "description": "Thời điểm thôi áp dụng thông tin của phiên bản này; nếu chưa có thời điểm kết thúc nghĩa là thông tin vẫn đang dùng."
+   },
+   {
+    "name": "is_current",
+    "description": "Cho biết đây có phải là thông tin mới nhất còn đang áp dụng của mặt hàng hay không."
+   }
+  ]
+ },
+ "dim_supplier": {
+  "description": "Bảng danh mục nhà cung cấp.",
+  "columns": [
+   {
+    "name": "supplier_id",
+    "description": "Mã số định danh riêng của từng nhà cung cấp trong hệ thống."
+   },
+   {
+    "name": "supplier_name",
+    "description": "Tên gọi đầy đủ của nhà cung cấp dùng để hiển thị và tra cứu khi lập báo cáo."
+   },
+   {
+    "name": "supplier_category_id",
+    "description": "Mã hạng mục nhà cung cấp, ví dụ Clothing Supplier, Toy Supplier, Packaging Supplier, Courier Services Supplier."
+   },
+   {
+    "name": "supplier_category_name",
+    "description": "Tên nhóm ngành hoặc loại hình của nhà cung cấp, dùng để gom nhóm và lọc khi phân tích."
+   },
+   {
+    "name": "payment_days",
+    "description": "Số ngày được phép trả tiền cho nhà cung cấp theo thỏa thuận (điều khoản công nợ)."
+   },
+   {
+    "name": "primary_contact_person_id",
+    "description": "Mã số của người đầu mối liên hệ chính khi làm việc với nhà cung cấp."
+   },
+   {
+    "name": "primary_contact_name",
+    "description": "Tên người phụ trách liên hệ, giải quyết công việc của nhà cung cấp."
+   },
+   {
+    "name": "delivery_city_id",
+    "description": "Mã thành phố/tỉnh nơi nhà cung cấp giao hàng, dùng để phân tích theo khu vực giao hàng."
+   },
+   {
+    "name": "delivery_city",
+    "description": "Tên thành phố/tỉnh nơi nhận hàng từ nhà cung cấp."
+   },
+   {
+    "name": "delivery_state_province",
+    "description": "Tên tiểu bang/tỉnh thành của khu vực giao hàng từ nhà cung cấp."
+   },
+   {
+    "name": "delivery_country",
+    "description": "Quốc gia nơi nhà cung cấp giao hàng, dùng để phân tích theo phạm vi quốc gia."
+   }
+  ]
+ },
+ "dim_transaction_type": {
+  "description": "Bảng danh mục Loại giao dịch.",
+  "columns": [
+   {
+    "name": "transaction_type_id",
+    "description": "Mã số định danh riêng của mỗi loại giao dịch, dùng để liên kết với các bảng giao dịch chi tiết."
+   },
+   {
+    "name": "transaction_type_name",
+    "description": "Tên hiển thị của loại giao dịch để người dùng nghiệp vụ nhận biết khi phân loại, lọc và xem báo cáo."
+   },
+   {
+    "name": "transaction_domain",
+    "description": "Lĩnh vực (nhóm nghiệp vụ) của giao dịch, dùng để gom các loại giao dịch tương tự về một nhóm khi phân tích."
+   }
+  ]
+ },
+ "fact_coldroom_reading": {
+  "description": "Chuỗi nhiệt độ kho lạnh đầy đủ (4 cảm biến).",
+  "columns": [
+   {
+    "name": "reading_id",
+    "description": "Mã số phân biệt mỗi lần đo nhiệt độ được ghi vào hệ thống."
+   },
+   {
+    "name": "sensor_number",
+    "description": "Số hiệu của cảm biến nhiệt đo; dùng để phân biệt các thiết bị đo và soi số liệu theo từng điểm đo trong kho."
+   },
+   {
+    "name": "recorded_at",
+    "description": "Thời điểm thực tế cảm biến đo và ghi lại nhiệt độ của kho lạnh."
+   },
+   {
+    "name": "temperature_c",
+    "description": "Nhiệt độ kho lạnh tại thời điểm đo (°C). Dữ liệu chưa có ngưỡng nhiệt chuẩn; muốn đếm lần vượt ngưỡng cần doanh nghiệp cung cấp ngưỡng."
+   },
+   {
+    "name": "is_latest",
+    "description": "Cho biết đây có phải là lần đo gần nhất hay không; dùng để lấy nhanh nhiệt độ hiện tại của kho mà không phải truy vấn toàn bộ lịch sử."
+   }
+  ]
+ },
+ "fact_customer_txn": {
+  "description": "Công nợ phải thu, tách tiền xuất hóa đơn và tiền khách trả.",
+  "columns": [
+   {
+    "name": "customer_transaction_id",
+    "description": "Mã số riêng xác định từng giao dịch khách hàng, dùng để tra cứu một giao dịch cụ thể."
+   },
+   {
+    "name": "transaction_date",
+    "description": "Ngày ghi bút toán công nợ (ghi nợ khi xuất hóa đơn, ghi có khi thu tiền). Không dùng để tính doanh thu."
+   },
+   {
+    "name": "customer_id",
+    "description": "Khách nhận hóa đơn (bill-to, luôn là trụ sở) mà bút toán ghi nợ hoặc thu tiền. Muốn ra cửa hàng mua phải đi invoice_id → dim_invoice.customer_id."
+   },
+   {
+    "name": "transaction_type_id",
+    "description": "Mã loại nghiệp vụ của giao dịch, giúp phân loại các dòng tiền theo nghiệp vụ."
+   },
+   {
+    "name": "transaction_type_name",
+    "description": "Tên loại giao dịch hiển thị cho người dùng; tập giá trị cụ thể thuộc danh mục của tổ chức, chưa suy ra được từ tên cột."
+   },
+   {
+    "name": "invoice_id",
+    "description": "Hóa đơn gắn với giao dịch, dùng để đối chiếu giao dịch với hóa đơn."
+   },
+   {
+    "name": "payment_method_id",
+    "description": "Phương thức thanh toán của giao dịch (mã), giúp phân tích theo kênh thanh toán."
+   },
+   {
+    "name": "amount_excluding_tax",
+    "description": "Số tiền của giao dịch trước thuế."
+   },
+   {
+    "name": "tax_amount",
+    "description": "Số tiền thuế được tính trên giao dịch."
+   },
+   {
+    "name": "transaction_amount",
+    "description": "Tổng số tiền của giao dịch sau thuế."
+   },
+   {
+    "name": "invoiced_amount",
+    "description": "Số tiền đã xuất hóa đơn trên giao dịch này, dùng để so khớp giữa giao dịch và hóa đơn."
+   },
+   {
+    "name": "payment_received_amount",
+    "description": "Số tiền khách hàng đã thanh toán cho giao dịch này."
+   },
+   {
+    "name": "outstanding_balance",
+    "description": "Số tiền khách hàng còn nợ lại trên giao dịch; là số dư tại thời điểm nên không cộng dồn theo thời gian."
+   },
+   {
+    "name": "is_finalized",
+    "description": "Cho biết giao dịch đã được hoàn tất hay chưa, dùng để lọc dữ liệu đã chốt."
+   },
+   {
+    "name": "finalization_date",
+    "description": "Ngày giao dịch được hoàn tất đối chiếu, chốt sổ."
+   }
+  ]
+ },
+ "fact_delivery": {
+  "description": "Kết quả giao hàng của từng hóa đơn: số lần giao, thời điểm sẵn sàng, giao thành công.",
+  "columns": [
+   {
+    "name": "invoice_id",
+    "description": "Mã hóa đơn của đơn hàng đang được giao, dùng để liên kết thông tin giao hàng với hóa đơn tương ứng."
+   },
+   {
+    "name": "order_id",
+    "description": "Mã đơn hàng mà lần giao hàng này thuộc về, dùng để đối chiếu với thông tin đơn hàng."
+   },
+   {
+    "name": "invoice_date",
+    "description": "Ngày lập hóa đơn, dùng để theo dõi và thống kê hoạt động giao hàng theo thời gian."
+   },
+   {
+    "name": "customer_id",
+    "description": "Mã khách hàng của đơn hàng được giao, dùng để nhóm kết quả giao hàng theo từng khách hàng."
+   },
+   {
+    "name": "delivery_method_id",
+    "description": "Mã phương thức giao hàng được áp dụng (ví dụ giao nhanh, giao tiêu chuẩn), dùng để so sánh hiệu quả giữa các phương thức."
+   },
+   {
+    "name": "attempt_count",
+    "description": "Số lần nhân viên/tài xế đã thử giao hàng cho khách, phản ánh mức độ thuận lợi của việc giao hàng."
+   },
+   {
+    "name": "ready_at",
+    "description": "Thời điểm đơn hàng sẵn sàng bàn giao cho khâu vận chuyển, dùng làm mốc bắt đầu tính thời gian giao hàng."
+   },
+   {
+    "name": "first_attempt_at",
+    "description": "Thời điểm lần giao đầu tiên diễn ra, dùng để đo thời gian từ lúc sẵn sàng đến khi bắt đầu giao hàng."
+   },
+   {
+    "name": "delivered_at",
+    "description": "Thời điểm hàng được giao thành công tới khách; nếu để trống nghĩa là đơn chưa giao xong."
+   },
+   {
+    "name": "is_delivered",
+    "description": "Hóa đơn đã giao xong: có thời điểm xác nhận giao (delivered_at). Là cờ chuẩn cho số hóa đơn đã giao và tỷ lệ giao thành công."
+   },
+   {
+    "name": "has_delivered_status",
+    "description": "Có ít nhất một sự kiện giao mang status «Delivered». Chỉ dùng đo chất lượng dữ liệu; «đã giao xong» dùng is_delivered (có thời điểm xác nhận giao)."
+   },
+   {
+    "name": "confirmed_received_by",
+    "description": "Họ tên người trực tiếp nhận và xác nhận đã nhận được hàng (có thể là khách hàng hoặc người nhận thay)."
+   }
+  ]
+ },
+ "fact_delivery_event": {
+  "description": "Sự kiện giao hàng.",
+  "columns": [
+   {
+    "name": "delivery_event_id",
+    "description": "Mã số riêng của từng sự kiện giao hàng, dùng để phân biệt các sự kiện với nhau."
+   },
+   {
+    "name": "invoice_id",
+    "description": "Hóa đơn/đơn hàng mà sự kiện giao nhận này phát sinh, dùng liên kết dữ liệu giao hàng với đơn bán."
+   },
+   {
+    "name": "event_seq",
+    "description": "Sự kiện này là bước thứ mấy trong trình tự các sự kiện giao một đơn hàng."
+   },
+   {
+    "name": "event_name",
+    "description": "Loại sự kiện giao hàng: «Ready for collection» (hàng sẵn sàng) hoặc «DeliveryAttempt» (một lần giao). Đếm lần giao theo tài xế dùng DeliveryAttempt."
+   },
+   {
+    "name": "event_at",
+    "description": "Thời gian thực tế sự kiện giao hàng diễn ra."
+   },
+   {
+    "name": "con_note",
+    "description": "Số vận đơn của kiện hàng đang được giao, dùng theo dõi hành trình giao của từng lô hàng."
+   },
+   {
+    "name": "driver_person_id",
+    "description": "Tài xế phụ trách việc giao hàng tại thời điểm sự kiện."
+   },
+   {
+    "name": "latitude",
+    "description": "Vị trí (vĩ độ) nơi diễn ra sự kiện giao hàng, dùng định vị và giám sát lộ trình."
+   },
+   {
+    "name": "longitude",
+    "description": "Vị trí (kinh độ) nơi diễn ra sự kiện giao hàng, dùng định vị và giám sát lộ trình."
+   },
+   {
+    "name": "status",
+    "description": "Kết quả ghi trên sự kiện: «Delivered» hoặc trống. Trống không có nghĩa là giao thất bại (hóa đơn vẫn có thời điểm giao xong); chỉ dùng đo chất lượng dữ liệu."
+   }
+  ]
+ },
+ "fact_invoice_line": {
+  "description": "Doanh thu trước/sau thuế, lợi nhuận gộp, giá vốn.",
+  "columns": [
+   {
+    "name": "invoice_line_id",
+    "description": "Số định danh riêng của mỗi dòng hàng trên hóa đơn, dùng để tra cứu một dòng cụ thể."
+   },
+   {
+    "name": "invoice_id",
+    "description": "Hóa đơn mà dòng hàng này thuộc về."
+   },
+   {
+    "name": "invoice_date",
+    "description": "Ngày xuất hóa đơn; mốc thời gian mặc định của doanh thu, lợi nhuận gộp và số lượng bán."
+   },
+   {
+    "name": "order_id",
+    "description": "Đơn hàng gốc liên quan đến dòng hàng được xuất hóa đơn này."
+   },
+   {
+    "name": "order_date",
+    "description": "Ngày khách hàng đặt đơn hàng."
+   },
+   {
+    "name": "customer_id",
+    "description": "Khách hàng mua hàng trên dòng hóa đơn này."
+   },
+   {
+    "name": "bill_to_customer_id",
+    "description": "Khách hàng hoặc đơn vị sẽ thanh toán hóa đơn (có thể khác người đặt hàng)."
+   },
+   {
+    "name": "salesperson_person_id",
+    "description": "Nhân viên bán hàng thực hiện giao dịch này."
+   },
+   {
+    "name": "packed_by_person_id",
+    "description": "Nhân viên phụ trách đóng gói mặt hàng của dòng này."
+   },
+   {
+    "name": "delivery_method_id",
+    "description": "Cách thức giao hàng áp dụng cho mặt hàng (vd chuyển phát, tự đến lấy)."
+   },
+   {
+    "name": "stock_item_id",
+    "description": "Mặt hàng cụ thể được bán trên dòng hóa đơn này."
+   },
+   {
+    "name": "package_type_id",
+    "description": "Loại bao bì hoặc kiện hàng dùng cho mặt hàng này."
+   },
+   {
+    "name": "quantity",
+    "description": "Số lượng mặt hàng bán ra trên dòng hóa đơn."
+   },
+   {
+    "name": "unit_price",
+    "description": "Giá bán cho một đơn vị mặt hàng (chưa gồm thuế)."
+   },
+   {
+    "name": "tax_rate_pct",
+    "description": "Phần trăm thuế được tính trên giá trị dòng hàng này."
+   },
+   {
+    "name": "revenue_ex_tax",
+    "description": "Doanh thu của dòng hàng trước khi cộng thuế."
+   },
+   {
+    "name": "tax_amount",
+    "description": "Thuế bán hàng (sales tax) trên dòng hóa đơn, khách trả thêm ngoài giá trước thuế."
+   },
+   {
+    "name": "revenue_inc_tax",
+    "description": "Tổng số tiền khách hàng phải thanh toán cho dòng hàng này (đã gồm thuế)."
+   },
+   {
+    "name": "gross_profit",
+    "description": "Lợi nhuận gộp lời được trên dòng hàng này sau khi trừ giá vốn."
+   },
+   {
+    "name": "cost_of_sales",
+    "description": "Chi phí vốn của số hàng đã bán trên dòng hóa đơn này."
+   }
+  ]
+ },
+ "fact_order": {
+  "description": "Đơn đặt hàng với giá trị đơn, cờ backorder, trạng thái xuất hóa đơn, độ trễ giao hàng.",
+  "columns": [
+   {
+    "name": "order_id",
+    "description": "Số hiệu của đơn hàng, dùng để nhận diện và tra cứu một đơn hàng cụ thể."
+   },
+   {
+    "name": "order_date",
+    "description": "Ngày khách đặt đơn. Dùng thống kê số đơn và giá trị đặt hàng theo thời gian; doanh thu tính theo ngày xuất hóa đơn (fact_invoice_line.invoice_date), không theo cột này."
+   },
+   {
+    "name": "customer_id",
+    "description": "Mã khách đặt đơn (cửa hàng mua), dùng nhóm số đơn và giá trị đặt hàng theo khách."
+   },
+   {
+    "name": "salesperson_person_id",
+    "description": "Mã nhân viên bán hàng phụ trách đơn, dùng nhóm số đơn và giá trị đặt hàng theo nhân viên."
+   },
+   {
+    "name": "picked_by_person_id",
+    "description": "Mã nhân viên lấy/soạn hàng cho đơn, dùng theo dõi khối lượng công việc kho theo người."
+   },
+   {
+    "name": "contact_person_id",
+    "description": "Mã người liên hệ gắn với đơn hàng (người được liên hệ về đơn này)."
+   },
+   {
+    "name": "expected_delivery_date",
+    "description": "Ngày dự kiến nhận hàng của khách, dùng làm mốc chuẩn để đánh giá việc giao hàng đúng hẹn."
+   },
+   {
+    "name": "allows_backorder",
+    "description": "Cho biết đơn hàng có cho phép chờ bổ sung hàng khi thiếu hay không."
+   },
+   {
+    "name": "backorder_order_id",
+    "description": "Mã của đơn hàng giao chờ phát sinh từ đơn này, dùng để liên kết và tra cứu chuỗi đơn hàng."
+   },
+   {
+    "name": "has_backorder",
+    "description": "Cho biết đơn này có đơn chờ bổ sung hàng đi kèm hay không, dùng phân loại mức độ đáp ứng hàng."
+   },
+   {
+    "name": "is_backorder_order",
+    "description": "Phân biệt đơn phát sinh do thiếu hàng từ đơn gốc, phục vụ thống kê tình trạng thiếu hàng."
+   },
+   {
+    "name": "line_count",
+    "description": "Số loại mặt hàng trong đơn, dùng đo quy mô đơn hàng."
+   },
+   {
+    "name": "total_quantity",
+    "description": "Tổng số lượng sản phẩm khách đặt trong đơn."
+   },
+   {
+    "name": "total_picked_quantity",
+    "description": "Tổng số lượng hàng đã lấy để giao cho đơn, so với tổng đặt cho biết mức đáp ứng hàng."
+   },
+   {
+    "name": "order_value_ex_tax",
+    "description": "Giá trị hàng khách đặt trong đơn, trước thuế. Không phải doanh thu: doanh thu là giá trị đã xuất hóa đơn (fact_invoice_line.revenue_ex_tax)."
+   },
+   {
+    "name": "order_tax",
+    "description": "Số tiền thuế tính trên đơn hàng."
+   },
+   {
+    "name": "order_value_inc_tax",
+    "description": "Tổng giá trị khách cần thanh toán cho đơn hàng (gồm thuế)."
+   },
+   {
+    "name": "invoice_id",
+    "description": "Mã hóa đơn gắn với đơn hàng, dùng để tra cứu chứng từ kế toán."
+   },
+   {
+    "name": "invoice_date",
+    "description": "Ngày hóa đơn được lập, dùng làm mốc thống kê doanh thu theo ngày xuất hóa đơn."
+   },
+   {
+    "name": "confirmed_delivery_at",
+    "description": "Thời điểm đơn hàng được xác nhận giao xong, dùng đánh giá tốc độ và tiến độ giao hàng."
+   },
+   {
+    "name": "is_invoiced",
+    "description": "Cho biết đơn đã lập hóa đơn hay chưa, dùng theo dõi tình trạng xuất hóa đơn."
+   },
+   {
+    "name": "delivery_delay_days",
+    "description": "Số ngày đơn hàng giao sớm/trễ so với cam kết, dùng đo chất lượng giao hàng đúng hẹn."
+   }
+  ]
+ },
+ "fact_order_line": {
+  "description": "Dòng đơn với ngày, khách, nhân viên bán hàng và thành tiền.",
+  "columns": [
+   {
+    "name": "order_line_id",
+    "description": "Số định danh riêng của mỗi dòng hàng, dùng để quản lý và tham chiếu đến một dòng cụ thể trong đơn hàng."
+   },
+   {
+    "name": "order_id",
+    "description": "Mã số của đơn hàng mà dòng dữ liệu này tham chiếu tới."
+   },
+   {
+    "name": "order_date",
+    "description": "Ngày khách hàng đặt đơn hàng."
+   },
+   {
+    "name": "customer_id",
+    "description": "Mã khách đặt đơn (cửa hàng mua), dùng nhóm lượng đặt và lượng soạn theo khách hàng."
+   },
+   {
+    "name": "salesperson_person_id",
+    "description": "Mã nhân viên bán hàng phụ trách đơn hàng."
+   },
+   {
+    "name": "picked_by_person_id",
+    "description": "Mã nhân viên phụ trách lấy/soạn hàng cho đơn hàng."
+   },
+   {
+    "name": "stock_item_id",
+    "description": "Mã mặt hàng được đặt trong dòng này, dùng phân tích lượng đặt và lượng soạn theo sản phẩm."
+   },
+   {
+    "name": "package_type_id",
+    "description": "Mã kiểu đóng gói của hàng hóa trong dòng này, dùng thống kê theo hình thức đóng gói."
+   },
+   {
+    "name": "quantity",
+    "description": "Số lượng khách hàng đặt mua của mặt hàng trong dòng này."
+   },
+   {
+    "name": "unit_price",
+    "description": "Giá bán cho một đơn vị sản phẩm, chưa bao gồm thuế."
+   },
+   {
+    "name": "tax_rate_pct",
+    "description": "Tỷ lệ thuế (%) tính trên thành tiền chưa thuế của dòng hàng."
+   },
+   {
+    "name": "line_amount_ex_tax",
+    "description": "Tổng tiền của dòng hàng trước khi cộng thuế."
+   },
+   {
+    "name": "line_tax",
+    "description": "Số thuế khách phải trả thêm cho dòng hàng này."
+   },
+   {
+    "name": "picked_quantity",
+    "description": "Số lượng hàng thực tế đã được lấy để giao cho dòng này, so với số lượng đặt."
+   },
+   {
+    "name": "is_short_picked",
+    "description": "Cờ cho biết dòng hàng có bị lấy thiếu hàng hay không, dùng theo dõi chất lượng fulfillment."
+   }
+  ]
+ },
+ "fact_promoted_sale": {
+  "description": "Dòng hóa đơn thuộc phạm vi khuyến mãi (nhóm mua × nhóm hàng × thời gian), kèm mức giảm danh nghĩa.",
+  "columns": [
+   {
+    "name": "invoice_line_id",
+    "description": "Dòng hóa đơn tương ứng với lần bán hàng được tính khuyến mãi này."
+   },
+   {
+    "name": "special_deal_id",
+    "description": "Chương trình khuyến mãi được áp dụng cho lần bán này."
+   },
+   {
+    "name": "deal_description",
+    "description": "Tên/mô tả nội dung của chương trình khuyến mãi để người đọc hiểu ưu đãi là gì."
+   },
+   {
+    "name": "invoice_date",
+    "description": "Ngày bán hàng, dùng để xem doanh số khuyến mãi theo thời gian."
+   },
+   {
+    "name": "customer_id",
+    "description": "Khách hàng đã mua hàng trong giao dịch khuyến mãi này."
+   },
+   {
+    "name": "stock_item_id",
+    "description": "Mặt hàng được bán trong giao dịch khuyến mãi này."
+   },
+   {
+    "name": "quantity",
+    "description": "Số lượng sản phẩm khách mua trong lần bán này."
+   },
+   {
+    "name": "revenue_ex_tax",
+    "description": "Tiền bán hàng thực thu (chưa tính thuế) của lần bán này."
+   },
+   {
+    "name": "discount_pct",
+    "description": "Mức giảm giá theo phần trăm mà khuyến mãi áp dụng cho lần bán này."
+   },
+   {
+    "name": "discount_amount",
+    "description": "Số tiền được giảm giá cho khách trên lần bán này."
+   },
+   {
+    "name": "nominal_discount",
+    "description": "Giá trị chiết khấu danh nghĩa của khuyến mãi cho lần bán này."
+   }
+  ]
+ },
+ "fact_purchase_order_line": {
+  "description": "Dòng đơn mua với ngày đặt, nhà cung cấp, giá trị dự kiến, tỷ lệ nhận hàng.",
+  "columns": [
+   {
+    "name": "purchase_order_line_id",
+    "description": "Số định danh riêng của mỗi dòng hàng trong đơn đặt hàng."
+   },
+   {
+    "name": "purchase_order_id",
+    "description": "Mã của đơn đặt hàng chứa dòng hàng này."
+   },
+   {
+    "name": "order_date",
+    "description": "Ngày doanh nghiệp đặt hàng với nhà cung cấp."
+   },
+   {
+    "name": "expected_delivery_date",
+    "description": "Ngày nhà cung cấp hẹn giao hàng cho dòng hàng này."
+   },
+   {
+    "name": "supplier_id",
+    "description": "Mã nhà cung cấp bán hàng cho dòng đơn mua này."
+   },
+   {
+    "name": "delivery_method_id",
+    "description": "Mã cách thức giao nhận hàng của dòng đơn (vd chuyển nhanh, đường biển...)."
+   },
+   {
+    "name": "stock_item_id",
+    "description": "Mã mặt hàng được đặt mua trên dòng đơn này."
+   },
+   {
+    "name": "package_type_id",
+    "description": "Mã loại bao bì mà nhà cung cấp dùng để đóng gói hàng."
+   },
+   {
+    "name": "ordered_outers",
+    "description": "Số thùng hàng đã đặt mua ở dòng đơn này."
+   },
+   {
+    "name": "received_outers",
+    "description": "Số thùng hàng thực tế đã nhận của dòng đơn này."
+   },
+   {
+    "name": "expected_unit_price_per_outer",
+    "description": "Giá dự kiến phải trả cho mỗi thùng hàng của dòng đơn."
+   },
+   {
+    "name": "expected_amount_ex_tax",
+    "description": "Tổng số tiền dự kiến trả cho dòng hàng này (chưa tính thuế)."
+   },
+   {
+    "name": "fill_rate",
+    "description": "Mức độ nhà cung cấp giao đủ số hàng đã đặt của dòng đơn."
+   },
+   {
+    "name": "last_receipt_date",
+    "description": "Ngày gần nhất doanh nghiệp nhận được hàng của dòng đơn này."
+   },
+   {
+    "name": "is_order_line_finalized",
+    "description": "Cho biết dòng đơn mua đã hoàn tất hay vẫn đang mở."
+   }
+  ]
+ },
+ "fact_stock_movement": {
+  "description": "Biến động kho tách số lượng nhập và xuất.",
+  "columns": [
+   {
+    "name": "stock_transaction_id",
+    "description": "Mã số của giao dịch kho (phiếu nhập/xuất) gắn với lần vận động hàng này."
+   },
+   {
+    "name": "occurred_at",
+    "description": "Thời điểm chính xác hàng được nhập hoặc xuất kho."
+   },
+   {
+    "name": "movement_date",
+    "description": "Ngày kê khai của lần vận động hàng (thường dùng để đối chiếu sổ kho theo ngày)."
+   },
+   {
+    "name": "stock_item_id",
+    "description": "Mã hàng hóa/vật tư của dòng vận động kho này."
+   },
+   {
+    "name": "transaction_type_id",
+    "description": "Mã loại của giao dịch kho cho biết đây là nhập hàng, xuất hàng hay hình thức vận động khác."
+   },
+   {
+    "name": "transaction_type_name",
+    "description": "Tên loại giao dịch kho hiển thị cho người dùng (giá trị cụ thể tùy danh mục của hệ thống)."
+   },
+   {
+    "name": "customer_id",
+    "description": "Mã khách hàng gắn với lần xuất/nhập hàng (nếu có)."
+   },
+   {
+    "name": "invoice_id",
+    "description": "Mã hóa đơn bán hàng gắn với lần xuất/nhập hàng này (nếu có)."
+   },
+   {
+    "name": "supplier_id",
+    "description": "Mã nhà cung cấp của hàng nhập kho trong lần vận động này (nếu có)."
+   },
+   {
+    "name": "purchase_order_id",
+    "description": "Mã đơn hàng mua mà lần nhập hàng này thực hiện (nếu có)."
+   },
+   {
+    "name": "quantity",
+    "description": "Số lượng hàng thực tế được vận động trong lần giao dịch này."
+   },
+   {
+    "name": "quantity_in",
+    "description": "Số lượng hàng nhập thêm vào kho trong lần giao dịch này."
+   },
+   {
+    "name": "quantity_out",
+    "description": "Số lượng xuất khỏi kho, gồm xuất bán (transaction_type_name = Stock Issue) và điều chỉnh giảm. So với số lượng bán thì lọc Stock Issue."
+   }
+  ]
+ },
+ "fact_supplier_txn": {
+  "description": "Công nợ phải trả, tách tiền mua hàng và tiền đã trả nhà cung cấp.",
+  "columns": [
+   {
+    "name": "supplier_transaction_id",
+    "description": "Số hiệu định danh riêng của mỗi giao dịch với nhà cung cấp, dùng để tra cứu và phân biệt các giao dịch."
+   },
+   {
+    "name": "transaction_date",
+    "description": "Ngày mà giao dịch mua hàng/thanh toán với nhà cung cấp được ghi nhận."
+   },
+   {
+    "name": "supplier_id",
+    "description": "Mã nhà cung cấp liên quan đến giao dịch, dùng để nhóm và theo dõi giao dịch theo từng nhà cung cấp."
+   },
+   {
+    "name": "transaction_type_id",
+    "description": "Mã của loại giao dịch với nhà cung cấp (ví dụ mua hàng, thanh toán), giúp phân loại các dòng giao dịch."
+   },
+   {
+    "name": "transaction_type_name",
+    "description": "Tên gọi đầy đủ của loại giao dịch (ví dụ mua hàng, thanh toán), thuận tiện để đọc và lọc báo cáo."
+   },
+   {
+    "name": "purchase_order_id",
+    "description": "Mã đơn mua hàng mà giao dịch này liên quan đến, dùng để đối chiếu giao dịch với đơn hàng gốc."
+   },
+   {
+    "name": "payment_method_id",
+    "description": "Mã của phương thức thanh toán dùng cho giao dịch (ví dụ chuyển khoản, tiền mặt)."
+   },
+   {
+    "name": "amount_excluding_tax",
+    "description": "Giá trị tiền của giao dịch với nhà cung cấp trước khi cộng thuế."
+   },
+   {
+    "name": "tax_amount",
+    "description": "Số tiền thuế (ví dụ thuế GTGT đầu vào) được tính trên giá trị giao dịch."
+   },
+   {
+    "name": "transaction_amount",
+    "description": "Tổng số tiền của giao dịch với nhà cung cấp sau khi cộng thuế."
+   },
+   {
+    "name": "purchase_amount_ex_tax",
+    "description": "Giá trị hàng hóa/dịch vụ mua vào của nhà cung cấp tính trước thuế."
+   },
+   {
+    "name": "payment_issued_amount",
+    "description": "Số tiền doanh nghiệp đã trả cho nhà cung cấp trong giao dịch này."
+   },
+   {
+    "name": "outstanding_balance",
+    "description": "Khoản tiền doanh nghiệp còn nợ (hoặc còn được hoàn) nhà cung cấp sau giao dịch này."
+   },
+   {
+    "name": "is_finalized",
+    "description": "Cho biết giao dịch này đã hoàn tất/khóa sổ hay vẫn còn mở để điều chỉnh."
+   }
+  ]
+ },
+ "fact_vehicle_reading": {
+  "description": "Nhiệt độ xe lạnh và tọa độ.",
+  "columns": [
+   {
+    "name": "reading_id",
+    "description": "Số định danh riêng cho mỗi lần ghi nhận số liệu trên xe, dùng phân biệt các lần đo."
+   },
+   {
+    "name": "vehicle_registration",
+    "description": "Biển số của xe được gắn cảm biến, cho biết số liệu nhiệt độ và vị trí thuộc về xe nào."
+   },
+   {
+    "name": "chiller_sensor_number",
+    "description": "Số hiệu cảm biến nhiệt độ (khoang lạnh) trên xe đã thực hiện phép đo."
+   },
+   {
+    "name": "recorded_at",
+    "description": "Thời điểm xe đo và ghi lại nhiệt độ cùng vị trí."
+   },
+   {
+    "name": "temperature_c",
+    "description": "Nhiệt độ trong khoang lạnh của xe tại thời điểm đo, dùng theo dõi việc duy trì chuỗi lạnh."
+   },
+   {
+    "name": "latitude",
+    "description": "Vĩ độ cho biết vị trí của xe khi đo nhiệt độ, chủ yếu dùng hiển thị trên bản đồ."
+   },
+   {
+    "name": "longitude",
+    "description": "Kinh độ cho biết vị trí của xe khi đo nhiệt độ, chủ yếu dùng hiển thị trên bản đồ."
+   }
+  ]
+ },
+ "snap_stock_holding": {
+  "description": "Tồn kho tại 2016-05-31. Không cộng qua thời gian.",
+  "columns": [
+   {
+    "name": "snapshot_date",
+    "description": "Ngày ghi nhận số liệu tồn kho, dùng theo dõi tình trạng kho theo từng mốc thời gian."
+   },
+   {
+    "name": "stock_item_id",
+    "description": "Mặt hàng mà số liệu tồn kho này áp dụng."
+   },
+   {
+    "name": "quantity_on_hand",
+    "description": "Số lượng tồn kho thực tế của mặt hàng tại thời điểm chụp số liệu."
+   },
+   {
+    "name": "bin_location",
+    "description": "Vị trí lưu trữ mặt hàng trong kho, giúp định vị hàng khi xuất/nhập và kiểm kê."
+   },
+   {
+    "name": "last_stocktake_quantity",
+    "description": "Số lượng đếm thực tế ở lần kiểm kê gần nhất, dùng đối chiếu với tồn kho sổ sách."
+   },
+   {
+    "name": "last_cost_price",
+    "description": "Giá vốn gần nhất của mặt hàng, làm căn cứ tính giá trị kho."
+   },
+   {
+    "name": "reorder_level",
+    "description": "Mức tồn kho mà khi xuống dưới thì cần đặt mua thêm hàng."
+   },
+   {
+    "name": "target_stock_level",
+    "description": "Mức tồn kho lý tưởng cần đạt để đảm bảo cung ứng, dùng so sánh với tồn thực tế."
+   },
+   {
+    "name": "is_below_reorder_level",
+    "description": "Đánh dấu mặt hàng sắp hết hàng, cần bổ sung đặt mua."
+   },
+   {
+    "name": "stock_value_at_cost",
+    "description": "Tổng giá trị tiền của hàng tồn, tính theo giá vốn gần nhất, phục vụ định giá kho."
+   },
+   {
+    "name": "quantity_to_target",
+    "description": "Số lượng cần nhập thêm để mặt hàng đạt mức tồn kho mục tiêu."
+   }
+  ]
+ }
+}
