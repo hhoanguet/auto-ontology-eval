@@ -4,14 +4,15 @@ Answers are graded against answer_key.json by a blind LLM judge (JUDGE below,
 through OpenRouter with DEFAULT_MODELS_API_KEY from the env file). Keep the
 judge fixed across runs so scores stay comparable when the agent model changes.
 
-For each (question, candidate SQL): execute the SQL on wideworldimporters, then
+For each (question, candidate SQL): execute the SQL on DATABASE (default
+wideworldimporters; wwi_gold for runs on the gold schema), then
   * numeric check: for single-number answers with a numeric tolerance, does any
     cell in the first row match the expected number within tolerance?
   * LLM judge: blind (no arm label), given the question, the answer key, its
     tolerance, the SQL and the result rows; returns correct / incorrect.
 
 Usage:
-  .venv/bin/python -I scripts/wwi_vn_score.py .env datasets/wwi_vn200/answer_key.json CANDIDATES.json OUT.json
+  .venv/bin/python -I scripts/wwi_vn_score.py .env datasets/wwi_vn200/answer_key.json CANDIDATES.json OUT.json [DATABASE]
 CANDIDATES.json: {"<label>": {"<qid>": "<sql>" | {"answer": "<text>", "queries": [...]}}, ...}
 A string is SQL, executed and graded on its rows. An object is an agent's final
 answer, graded as stated, with the queries it ran shown to the judge as context.
@@ -29,7 +30,7 @@ env = dict(l.split("=", 1) for l in open(sys.argv[1]).read().splitlines() if "="
 KEY = json.load(open(sys.argv[2]))
 CANDS = json.load(open(sys.argv[3]))
 OUT = sys.argv[4]
-DSN = dict(host=env["POSTGRES_HOST"], user=env["POSTGRES_USER"], password=env["POSTGRES_PASSWORD"], dbname="wideworldimporters")
+DSN = dict(host=env["POSTGRES_HOST"], user=env["POSTGRES_USER"], password=env["POSTGRES_PASSWORD"], dbname=sys.argv[5] if len(sys.argv) > 5 else "wideworldimporters")
 client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=env["DEFAULT_MODELS_API_KEY"])
 JUDGE = "openai/gpt-6-luna"
 MAX_ROWS = 25
