@@ -39,10 +39,21 @@ if [[ ! -f .env ]]; then
   exit 1
 fi
 
+# Which catalog and source databases to use can be set by the caller, as the
+# Python stages allow (load_dotenv does not override the environment): a run
+# against another catalog, e.g. main.py with POSTGRES_DATABASE and
+# CONNECTION_STRINGS set, must reach the server with those values, not .env's.
+_caller_catalog="${POSTGRES_DATABASE-}"
+_caller_sources="${CONNECTION_STRINGS-}"
+
 set -a
 # shellcheck disable=SC1091
 . ./.env
 set +a
+
+[[ -n "$_caller_catalog" ]] && export POSTGRES_DATABASE="$_caller_catalog"
+[[ -n "$_caller_sources" ]] && export CONNECTION_STRINGS="$_caller_sources"
+unset _caller_catalog _caller_sources
 
 # The schema-only arm imports auto_ontology_eval.gym.* (the shared executors and
 # grader) but deliberately does not install this project, since that would pull
