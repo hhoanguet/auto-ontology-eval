@@ -1,0 +1,3 @@
+# Gym builds this server its own venv from this file. The server subclasses
+# Gym's own inference_provider, which ships in the nemo-gym wheel.
+nemo-gym==0.7.0

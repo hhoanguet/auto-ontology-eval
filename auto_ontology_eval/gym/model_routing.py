@@ -16,7 +16,7 @@ change to Auto Ontology's defaults carries through without an edit here:
 
 * :func:`launch_env`, run by ``scripts/run_gym_arm.sh`` before Gym starts,
   resolves each role and exports it as ``AUTO_ONTOLOGY_GYM_<ROLE>_<FIELD>``. The
-  arm's config builds one ``inference_provider`` model server per role from
+  arm's config builds one ``lenient_inference_provider`` model server per role from
   those variables.
 * :func:`route_through_gym`, run inside the resources server before Auto
   Ontology is imported, repoints ``<ROLE>_ENDPOINT`` at that role's Gym server.

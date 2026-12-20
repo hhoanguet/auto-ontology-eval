@@ -64,10 +64,12 @@ auto_ontology_sql_environment_server:
 # counts every call a question makes, not just the ignored policy call. Built
 # from what Auto Ontology itself resolves, exported by run_gym_arm.sh; see
 # auto_ontology_eval/gym/model_routing.py. The key stays an interpolation so it
-# never lands in argv or in a resolved config dump.
+# never lands in argv or in a resolved config dump. The lenient server type is
+# Gym's inference_provider accepting a provider's own service tier; see
+# responses_api_models/lenient_inference_provider/app.py.
 auto_ontology_reasoning_model:
   responses_api_models:
-    inference_provider:
+    lenient_inference_provider:
       entrypoint: app.py
       base_url: ${oc.env:AUTO_ONTOLOGY_GYM_REASONING_ENDPOINT}
       api_key: ${oc.env:AUTO_ONTOLOGY_GYM_REASONING_API_KEY}
@@ -75,7 +77,7 @@ auto_ontology_reasoning_model:
 
 auto_ontology_non_reasoning_model:
   responses_api_models:
-    inference_provider:
+    lenient_inference_provider:
       entrypoint: app.py
       base_url: ${oc.env:AUTO_ONTOLOGY_GYM_NON_REASONING_ENDPOINT}
       api_key: ${oc.env:AUTO_ONTOLOGY_GYM_NON_REASONING_API_KEY}

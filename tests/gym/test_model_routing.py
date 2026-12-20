@@ -94,7 +94,7 @@ def test_route_through_gym_points_each_role_at_its_server(clean_env):
 def test_config_declares_a_server_per_role_from_launch_env():
     config = yaml.safe_load(_CONFIG.read_text())
     for role, server in model_routing.GYM_MODEL_SERVERS.items():
-        provider = config[server]["responses_api_models"]["inference_provider"]
+        provider = config[server]["responses_api_models"]["lenient_inference_provider"]
         assert provider["base_url"] == f"${{oc.env:AUTO_ONTOLOGY_GYM_{role}_ENDPOINT}}"
         assert provider["model"] == f"${{oc.env:AUTO_ONTOLOGY_GYM_{role}_MODEL}}"
         assert provider["api_key"] == f"${{oc.env:AUTO_ONTOLOGY_GYM_{role}_API_KEY}}"

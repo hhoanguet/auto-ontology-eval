@@ -1,0 +1,9 @@
+# The policy model for `gym eval run --model-type lenient_inference_provider`:
+# Gym's inference_provider config, served by this repo's lenient subclass.
+policy_model:
+  responses_api_models:
+    lenient_inference_provider:
+      entrypoint: app.py
+      base_url: ${policy_base_url}
+      api_key: ${policy_api_key}
+      model: ${policy_model_name}

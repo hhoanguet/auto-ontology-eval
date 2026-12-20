@@ -155,7 +155,7 @@ fi
 run_venvs=(
   "resources_servers/$SERVER/.venv"
   responses_api_agents/simple_agent/.venv
-  responses_api_models/inference_provider/.venv
+  responses_api_models/lenient_inference_provider/.venv
   environment_servers/legacy_agent/.venv
 )
 stale_venvs=()
@@ -218,7 +218,7 @@ set -m  # job control: the background job gets its own process group
 .venv/bin/gym eval run \
   --search-dir . \
   --resources-server "$SERVER" \
-  --model-type inference_provider \
+  --model-type lenient_inference_provider \
   --agent "${SERVER}_simple_agent" \
   --split validation \
   --output "$OUTPUT" \
