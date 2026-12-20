@@ -106,17 +106,83 @@ def read_env(path: Path) -> dict[str, str]:
     return env
 
 
+class SemanticIndex:
+    """Business-definition chunks to search (scripts/wwi_semantic_index.py).
+
+    Retrieval follows Auto Ontology's: ``search`` embeds the query with the
+    index's model, takes the ``pool`` chunks whose keys are closest by cosine
+    similarity, reranks them against the query with the index's rerank model,
+    and returns the best ``k``. The WWI index has 130 chunks, so the default
+    pool reranks all of them: text-embedding-3-small ranks Vietnamese queries
+    poorly ("OTD năm 2015" puts on_time_rate 50th), and the reranker does not.
+    """
+
+    def __init__(self, path: Path, env: dict[str, str], k: int = 6, pool: int = 200) -> None:
+        from openai import OpenAI
+
+        doc = json.loads(path.read_text())
+        self.prompt: str = doc["prompt"]
+        self.model: str = doc["embed_model"]
+        self.rerank_model: str = doc["rerank_model"]
+        self.rerank_url: str = doc["rerank_endpoint"]
+        self.api_key = env["DEFAULT_MODELS_API_KEY"]
+        self.chunks: list[dict] = [
+            {**c, "vector": _unit(c["vector"])} for c in doc["chunks"]
+        ]
+        self.k, self.pool = k, pool
+        self.client = OpenAI(base_url=env["DEFAULT_MODELS_ENDPOINT"], api_key=self.api_key)
+
+    def search(self, query: str) -> list[dict]:
+        import httpx
+
+        q = _unit(self.client.embeddings.create(model=self.model, input=[query]).data[0].embedding)
+        pool = sorted(
+            self.chunks,
+            key=lambda c: -sum(a * b for a, b in zip(q, c["vector"])),
+        )[: self.pool]
+        for attempt in range(4):
+            try:
+                r = httpx.post(
+                    self.rerank_url,
+                    json={
+                        "model": self.rerank_model,
+                        "query": query,
+                        "documents": [c["key"] for c in pool],
+                        "top_n": self.k,
+                    },
+                    headers={"Authorization": f"Bearer {self.api_key}"},
+                    timeout=30,
+                )
+                r.raise_for_status()
+                return [pool[int(x["index"])] for x in r.json()["results"]][: self.k]
+            except (httpx.HTTPError, KeyError, ValueError):
+                if attempt == 3:
+                    raise
+                time.sleep(2 * (attempt + 1))
+        return pool[: self.k]
+
+
+def _unit(v: list[float]) -> list[float]:
+    n = sum(x * x for x in v) ** 0.5 or 1.0
+    return [x / n for x in v]
+
+
 def build_agent(
     dsn: dict[str, Any],
     model: ChatOpenAI,
     log: list[dict],
     top_k: int = TOP_K,
     brief: str = "",
+    index: SemanticIndex | None = None,
+    searches: list[dict] | None = None,
 ):
     """The tutorial's agent over one Postgres database; ``log`` records each query.
 
     ``brief`` (business definitions, e.g. a semantic layer rendered as text) is
-    appended to the system prompt when given.
+    appended to the system prompt when given. With ``index``, the agent also
+    gets a ``semantic_search`` tool over it, the index's prompt is appended to
+    the system prompt, and ``searches`` records each search and the chunk ids
+    it returned.
     """
 
     def connect():
@@ -219,10 +285,21 @@ def build_agent(
         response = model.invoke(QUERY_CHECKER.format(query=query, dialect=DIALECT))
         return response.text.strip()
 
+    @tool
+    def semantic_search(query: str) -> str:
+        """Search the certified semantic layer: business concepts (definitions, synonyms, rules), relations, metrics with their SQL and date columns, and calculated fields. Input is search text in business words, e.g. a metric name, a concept, or words from the question."""
+        hits = index.search(query)
+        if searches is not None:
+            searches.append({"query": query, "ids": [h["id"] for h in hits]})
+        return "\n\n".join(h["text"] for h in hits)
+
     tools = [sql_db_list_tables, sql_db_schema, sql_db_query, sql_db_query_checker]
     system_prompt = SYSTEM_PROMPT_TEMPLATE.format(dialect=DIALECT, top_k=top_k)
     if brief:
         system_prompt += "\n\n" + brief
+    if index is not None:
+        tools.append(semantic_search)
+        system_prompt += "\n\n" + index.prompt
     return create_agent(model, tools, system_prompt=system_prompt)
 
 
@@ -233,9 +310,11 @@ def answer(
     recursion_limit: int,
     top_k: int,
     brief: str = "",
+    index: SemanticIndex | None = None,
 ) -> dict:
     log: list[dict] = []
-    agent = build_agent(dsn, model, log, top_k, brief)
+    searches: list[dict] = []
+    agent = build_agent(dsn, model, log, top_k, brief, index, searches)
     question = item["question"]
     if item.get("evidence"):
         question += f"\n\nHint: {item['evidence']}"
@@ -261,6 +340,8 @@ def answer(
     result["usage"] = usage.usage_metadata
     ok = [q["sql"] for q in log if q.get("ok")]
     result["queries"] = log
+    if index is not None:
+        result["searches"] = searches
     result["last_sql"] = ok[-1] if ok else None
     result["seconds"] = round(time.monotonic() - started, 1)
     return result
@@ -287,6 +368,18 @@ def main() -> None:
         type=Path,
         help="text file appended to the system prompt (e.g. a semantic layer brief)",
     )
+    p.add_argument(
+        "--semantic-index",
+        type=Path,
+        help="index JSON from scripts/wwi_semantic_index.py: adds a semantic_search tool",
+    )
+    p.add_argument("--search-k", type=int, default=6, help="chunks per semantic_search")
+    p.add_argument(
+        "--search-pool",
+        type=int,
+        default=200,
+        help="closest chunks by embedding that the reranker scores",
+    )
     args = p.parse_args()
     brief = args.brief.read_text() if args.brief else ""
 
@@ -297,6 +390,11 @@ def main() -> None:
         user=env["POSTGRES_USER"],
         password=env["POSTGRES_PASSWORD"],
         dbname=args.database,
+    )
+    index = (
+        SemanticIndex(args.semantic_index, env, args.search_k, args.search_pool)
+        if args.semantic_index
+        else None
     )
     model = ChatOpenAI(
         model=env["GYM_MODEL"],
@@ -313,7 +411,7 @@ def main() -> None:
     with cf.ThreadPoolExecutor(args.workers) as ex:
         futures = {
             ex.submit(
-                answer, i, dsn, model, args.recursion_limit, args.top_k, brief
+                answer, i, dsn, model, args.recursion_limit, args.top_k, brief, index
             ): str(
                 i["question_id"]
             )
