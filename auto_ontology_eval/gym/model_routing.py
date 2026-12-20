@@ -29,6 +29,11 @@ change to Auto Ontology's defaults carries through without an edit here:
   served but counted against no question.
 * :func:`captured_usage` reads one rollout's captured calls back, so ``verify``
   can report the question's token totals as rollout fields.
+* :func:`gym_safe_body`, applied by the same hook, drops from each request the
+  fields a provider put in its replies that Gym's chat-completions schema
+  forbids. Auto Ontology's clients send a reply back as the next turn's
+  history, so without this a model that returns its reasoning (DeepSeek
+  through OpenRouter) is refused from the second call of every question.
 
 Embedding and reranking are untouched: Gym has no server type for either, so
 retrieval still calls its endpoints directly.
@@ -36,6 +41,7 @@ retrieval still calls its endpoints directly.
 
 from __future__ import annotations
 
+import json
 import logging
 import os
 import shlex
@@ -44,6 +50,7 @@ from typing import Any
 __all__ = [
     "GYM_MODEL_SERVERS",
     "captured_usage",
+    "gym_safe_body",
     "launch_env",
     "route_through_gym",
     "tag_rollout_requests",
@@ -134,6 +141,50 @@ def with_rollout_prefix(url: str, rollout_id: str | None) -> str:
     return url
 
 
+# Fields of a reply that its client keeps in the history it sends back, and that
+# Gym's request schema (extra fields forbidden) refuses: the reasoning a model
+# returns beside its answer, and the position index of a streamed tool call.
+_REPLY_ONLY_MESSAGE_FIELDS = ("reasoning", "reasoning_content", "reasoning_details")
+
+
+def gym_safe_body(body: bytes | str | None) -> bytes | None:
+    """*body* without the reply-only fields Gym refuses, or None if it has none.
+
+    The reasoning is left out of the history rather than kept: reasoning models
+    are not given their earlier reasoning back (DeepSeek's API documents that
+    it is dropped), so the model sees what it would on a direct call.
+    """
+    if not body:
+        return None
+    try:
+        payload = json.loads(body)
+    except (TypeError, ValueError):
+        return None
+    messages = payload.get("messages") if isinstance(payload, dict) else None
+    if not isinstance(messages, list):
+        return None
+    changed = False
+    for message in messages:
+        if not isinstance(message, dict):
+            continue
+        for field in _REPLY_ONLY_MESSAGE_FIELDS:
+            if field in message:
+                del message[field]
+                changed = True
+        for call in message.get("tool_calls") or []:
+            if not isinstance(call, dict):
+                continue
+            for part in (call, call.get("function")):
+                if isinstance(part, dict) and "index" in part:
+                    del part["index"]
+                    changed = True
+    return json.dumps(payload).encode() if changed else None
+
+
+def _is_routed(url: str) -> bool:
+    return any(url.startswith(f"{root}/") for root in _routed_roots)
+
+
 def tag_rollout_requests() -> None:
     """Prefix every request to a routed server with the current rollout id.
 
@@ -141,7 +192,8 @@ def tag_rollout_requests() -> None:
     many places, some per call, and with two libraries: ``ChatOpenAI`` sends
     through httpx, ``ChatNVIDIA`` through requests. The rollout id comes from
     Gym's context variable, which ``asyncio.to_thread`` copies onto the thread
-    that makes the calls. Idempotent.
+    that makes the calls. The body of each such request is also passed through
+    :func:`gym_safe_body`. Idempotent.
     """
     import httpx
     import requests
@@ -150,21 +202,34 @@ def tag_rollout_requests() -> None:
     if getattr(httpx.Client.send, "_gym_rollout_tagged", False):
         return
 
-    def _tag_httpx(request: httpx.Request) -> None:
+    def _tag_httpx(request: httpx.Request) -> httpx.Request:
+        safe = gym_safe_body(request.content) if _is_routed(str(request.url)) else None
+        if safe is not None:
+            headers = request.headers.copy()
+            headers.pop("content-length", None)
+            request = httpx.Request(
+                request.method, request.url, headers=headers, content=safe,
+                extensions=request.extensions,
+            )
         tagged = with_rollout_prefix(str(request.url), current_rollout_id())
         if tagged != str(request.url):
             request.url = httpx.URL(tagged)
+        return request
 
     def _wrap(send: Any, tag: Any) -> Any:
         def wrapped(self: Any, request: Any, *args: Any, **kwargs: Any) -> Any:
-            tag(request)
-            return send(self, request, *args, **kwargs)
+            return send(self, tag(request), *args, **kwargs)
 
         wrapped._gym_rollout_tagged = True  # type: ignore[attr-defined]
         return wrapped
 
-    def _tag_requests(request: requests.PreparedRequest) -> None:
+    def _tag_requests(request: requests.PreparedRequest) -> requests.PreparedRequest:
+        safe = gym_safe_body(request.body) if _is_routed(str(request.url)) else None
+        if safe is not None:
+            request.body = safe
+            request.headers["Content-Length"] = str(len(safe))
         request.url = with_rollout_prefix(str(request.url), current_rollout_id())
+        return request
 
     httpx.Client.send = _wrap(httpx.Client.send, _tag_httpx)  # type: ignore[method-assign]
     httpx.AsyncClient.send = _wrap(httpx.AsyncClient.send, _tag_httpx)  # type: ignore[method-assign]

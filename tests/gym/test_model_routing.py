@@ -165,6 +165,78 @@ def test_both_http_stacks_carry_the_rollout(routed):
     ]
 
 
+def test_reply_only_fields_leave_the_history():
+    """A reply's reasoning and tool-call indexes are refused by Gym's schema."""
+    import json
+
+    body = {
+        "model": "m",
+        "messages": [
+            {"role": "user", "content": "q"},
+            {
+                "role": "assistant",
+                "content": None,
+                "reasoning": "thinking",
+                "reasoning_details": [{"text": "thinking"}],
+                "tool_calls": [
+                    {"id": "c1", "type": "function", "index": 0,
+                     "function": {"name": "f", "arguments": "{}", "index": 0}}
+                ],
+            },
+            {"role": "tool", "tool_call_id": "c1", "content": "r"},
+        ],
+    }
+    safe = json.loads(model_routing.gym_safe_body(json.dumps(body)))
+    assistant = safe["messages"][1]
+    assert set(assistant) == {"role", "content", "tool_calls"}
+    assert assistant["tool_calls"] == [
+        {"id": "c1", "type": "function", "function": {"name": "f", "arguments": "{}"}}
+    ]
+    assert safe["messages"][0] == body["messages"][0]
+    assert safe["messages"][2] == body["messages"][2]
+    # Nothing to drop, or not a chat request: sent as it was.
+    assert model_routing.gym_safe_body(json.dumps({"messages": [{"role": "user", "content": "q"}]})) is None
+    assert model_routing.gym_safe_body(b"not json") is None
+    assert model_routing.gym_safe_body(None) is None
+
+
+def test_both_http_stacks_send_a_gym_safe_body(routed):
+    import json
+
+    import httpx
+    import requests
+
+    model_routing.tag_rollout_requests()
+    reply = {"role": "assistant", "content": "a", "reasoning": "r"}
+    body = {"messages": [reply]}
+    seen = []
+    transport = httpx.MockTransport(
+        lambda request: (seen.append((str(request.url), json.loads(request.content))), httpx.Response(200))[1]
+    )
+
+    class Adapter(requests.adapters.BaseAdapter):
+        def send(self, request, **kwargs):
+            seen.append((request.url, json.loads(request.body)))
+            assert request.headers["Content-Length"] == str(len(request.body))
+            response = requests.Response()
+            response.status_code = 200
+            return response
+
+        def close(self):
+            pass
+
+    session = requests.Session()
+    session.mount("http://", Adapter())
+    session.mount("https://", Adapter())
+    httpx.Client(transport=transport).post("http://127.0.0.1:1111/v1/chat", json=body)
+    session.post("http://127.0.0.1:2222/v1/chat", json=body)
+    # A request to anything but a routed server goes out untouched.
+    session.post("https://openrouter.example/v1/chat", json=body)
+
+    clean = {"messages": [{"role": "assistant", "content": "a"}]}
+    assert [b for _, b in seen] == [clean, clean, body]
+
+
 def test_captured_usage_counts_only_auto_ontology_calls(monkeypatch, tmp_path):
     from types import SimpleNamespace
 
