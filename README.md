@@ -58,6 +58,7 @@ version in-process.
 | [BEAVER](https://beaverbench.github.io/)              | 100-question `dw` sample    | MySQL    | [datasets/beaverbench](./datasets/beaverbench/README.md)               |
 | [FDABench-Lite](https://github.com/fdabench/FDAbench) | 169                         | SQLite   | [datasets/fdabench](./datasets/fdabench/README.md)                     |
 | Wide World Importers                                  | 41                          | Postgres | [datasets/wideworldimporters](./datasets/wideworldimporters/README.md) |
+| Wide World Importers, Vietnamese (LangChain agent)    | 200                         | Postgres | [datasets/wwi_vn200](./datasets/wwi_vn200/README.md)                   |
 | BIRD-Interact                                         | ~300 (Lite), 600 (Full)     | Postgres | [scripts/bird_interact](./scripts/bird_interact/README.md)             |
 
 BIRD-Interact is multi-turn: the agent asks clarifying questions, then answers a
