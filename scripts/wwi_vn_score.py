@@ -30,7 +30,7 @@ env = dict(l.split("=", 1) for l in open(sys.argv[1]).read().splitlines() if "="
 KEY = json.load(open(sys.argv[2]))
 CANDS = json.load(open(sys.argv[3]))
 OUT = sys.argv[4]
-DSN = dict(host=env["POSTGRES_HOST"], user=env["POSTGRES_USER"], password=env["POSTGRES_PASSWORD"], dbname=sys.argv[5] if len(sys.argv) > 5 else "wideworldimporters")
+DSN = dict(host=env["POSTGRES_HOST"], port=int(env.get("POSTGRES_PORT", 5432)), user=env["POSTGRES_USER"], password=env["POSTGRES_PASSWORD"], dbname=sys.argv[5] if len(sys.argv) > 5 else "wideworldimporters")
 client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=env["DEFAULT_MODELS_API_KEY"])
 JUDGE = "openai/gpt-6-luna"
 MAX_ROWS = 25
