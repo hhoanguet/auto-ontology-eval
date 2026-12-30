@@ -21,7 +21,12 @@ LangChain stack (via Auto Ontology) is left alone:
 
     uv run --script scripts/langchain_sql_agent.py \\
         --dataset datasets/wwi_vn200/evaluation.json \\
-        --database wideworldimporters --out output/wwi-vn75/langchain.json
+        --database wwi_gold --top-k 1000000 --out output/wwi-baseline/run1.json
+
+That is the benchmark's baseline without a semantic layer. Keep --top-k high:
+the tutorial's default asks the agent for at most 5 rows. --brief (arm B1) or
+--semantic-index (arm B2) adds the semantic layer; datasets/wwi_vn200/README.md
+has the setup, the exact commands and the recorded scores.
 
 The model and its endpoint come from ``.env`` (GYM_MODEL, GYM_MODEL_URL,
 DEFAULT_MODELS_API_KEY), so this arm uses the same model as the other two.
